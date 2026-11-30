@@ -1,13 +1,15 @@
+from __future__ import annotations
+
 import argparse
 import json
 import os
 import re
 from collections import Counter, defaultdict
 from pathlib import Path
-import nltk
-from nltk.corpus import wordnet
-from nltk.stem import WordNetLemmatizer
-from nltk.tokenize import word_tokenize
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from nltk.stem import WordNetLemmatizer
 
 NRC_CATEGORIES = [
     "anger", "anticipation", "disgust", "fear", "joy",
@@ -64,6 +66,8 @@ def load_nrc_lexicon(lexicon_path: str | None = None) -> dict[str, list[str]]:
 
 
 def _to_wordnet_pos(treebank_tag: str) -> str:
+    from nltk.corpus import wordnet
+
     if treebank_tag.startswith("J"):
         return wordnet.ADJ
     if treebank_tag.startswith("V"):
@@ -74,8 +78,11 @@ def _to_wordnet_pos(treebank_tag: str) -> str:
 
 
 def lemmatize_text(text: str, lemmatizer: WordNetLemmatizer) -> list[str]:
+    from nltk import pos_tag
+    from nltk.tokenize import word_tokenize
+
     tokens = [t.lower() for t in word_tokenize(text) if re.match(r"^[a-zA-Z']+$", t)]
-    tagged = nltk.pos_tag(tokens)
+    tagged = pos_tag(tokens)
     return [lemmatizer.lemmatize(tok, _to_wordnet_pos(pos)) for tok, pos in tagged]
 
 
@@ -274,6 +281,85 @@ def normalize_live_rollouts(source_records: list[dict]) -> list[dict]:
     return records
 
 
+def normalize_verbosity_ablation(source_records: list[dict]) -> tuple[list[dict], list[str]]:
+    if not source_records:
+        raise ValueError("The ablation input contains no records")
+
+    first_generated = source_records[0].get("generated")
+    if not isinstance(first_generated, dict) or not first_generated:
+        raise ValueError("Ablation records must contain a non-empty generated mapping")
+    conditions = list(first_generated)
+    if not {"base_vanilla", "sft_vanilla"}.issubset(conditions):
+        raise ValueError(
+            "Ablation records must include base_vanilla and sft_vanilla conditions"
+        )
+
+    records = []
+    for index, source_record in enumerate(source_records):
+        generated = source_record.get("generated")
+        if not isinstance(generated, dict) or set(generated) != set(conditions):
+            raise ValueError(
+                f"Ablation record {index} has inconsistent generated conditions"
+            )
+        human_response = source_record.get("human_response")
+        if not isinstance(human_response, str):
+            raise ValueError(
+                f"Ablation record {index} is missing its human_response target"
+            )
+        if any(not isinstance(generated[condition], str) for condition in conditions):
+            raise ValueError(f"Ablation record {index} contains a non-text response")
+
+        records.append({
+            "human_response": human_response,
+            "base_response": generated["base_vanilla"],
+            "sft_response": generated["sft_vanilla"],
+        })
+    return records, conditions
+
+
+def evaluate_verbosity_ablation(
+    source_records: list[dict],
+    conditions: list[str],
+    lexicon: dict,
+    lemmatizer: WordNetLemmatizer,
+) -> dict:
+    human_stats = compute_nrc_stats(
+        [record["human_response"] for record in source_records],
+        lexicon,
+        lemmatizer,
+    )
+    condition_results = {}
+    for condition in conditions:
+        generated_stats = compute_nrc_stats(
+            [record["generated"][condition] for record in source_records],
+            lexicon,
+            lemmatizer,
+        )
+        per_category_dice = {
+            category: sorensen_dice(
+                generated_stats["freqs"][category], human_stats["freqs"][category]
+            )
+            for category in NRC_CATEGORIES
+        }
+        mean_dice = sum(per_category_dice.values()) / len(NRC_CATEGORIES)
+        condition_results[condition] = {
+            "generated": generated_stats,
+            "per_category_dice_vs_human": per_category_dice,
+            "mean_dice_vs_human": mean_dice,
+        }
+        print(
+            f"{condition}: avg words/turn="
+            f"{generated_stats['avg_words_per_turn']:.2f}, "
+            f"mean NRC Dice={mean_dice:.2f}"
+        )
+
+    return {
+        "n": len(source_records),
+        "human_reference": human_stats,
+        "conditions": condition_results,
+    }
+
+
 def evaluate_validation_references(
     source_records: list[dict],
     reference_file: str,
@@ -387,6 +473,9 @@ def evaluate_validation_references(
 
 
 def main():
+    import nltk
+    from nltk.stem import WordNetLemmatizer
+
     parser = argparse.ArgumentParser()
     parser.add_argument("--input-file", type=str, default="eval_outputs/esconv_val_generations.jsonl")
     parser.add_argument(
@@ -425,16 +514,31 @@ def main():
     with open(args.input_file, "r", encoding="utf-8") as f:
         source_records = [json.loads(line) for line in f if line.strip()]
 
-    records = normalize_live_rollouts(source_records)
-
-    if not records:
+    if not source_records:
         raise ValueError("The input file contains no evaluation responses")
 
-    report = {"overall": evaluate_subset(records, lexicon, lemmatizer, "OVERALL")}
-    if args.reference_file:
-        report["validation_reference_comparison"] = evaluate_validation_references(
-            source_records, args.reference_file, lexicon, lemmatizer
+    has_ablation_records = any("generated" in record for record in source_records)
+    if has_ablation_records:
+        if args.reference_file:
+            raise ValueError(
+                "Ablation records already contain their human_response targets. "
+                "Omit --reference-file; these record indices do not refer to "
+                "esconv_val.json."
+            )
+        records, conditions = normalize_verbosity_ablation(source_records)
+        report = {"overall": evaluate_subset(records, lexicon, lemmatizer, "OVERALL")}
+        report["ablation_comparison"] = evaluate_verbosity_ablation(
+            source_records, conditions, lexicon, lemmatizer
         )
+    else:
+        records = normalize_live_rollouts(source_records)
+        if not records:
+            raise ValueError("The input file contains no evaluation responses")
+        report = {"overall": evaluate_subset(records, lexicon, lemmatizer, "OVERALL")}
+        if args.reference_file:
+            report["validation_reference_comparison"] = evaluate_validation_references(
+                source_records, args.reference_file, lexicon, lemmatizer
+            )
 
     # Print Top-25 matched words for manual false-positive audit
     print("\n=== Top-25 NRC Matched Words (Spot-Check for Domain False Positives) ===")

@@ -115,6 +115,17 @@ sbatch sbatch/ablate_seeker_verbosity.sbatch <SEEKER_JOB_ID> [MAX_SAMPLES] [best
 
 The default is 100 held-out Seeker contexts, using the `final` adapter. Each context is evaluated with the same decoding settings under four conditions: base with the vanilla prompt, SFT with the vanilla prompt, SFT with the vanilla short-response wording removed, and SFT with a fixed elaborate persona. The script writes paired raw generations and word counts to `eval_outputs/seeker_verbosity_ablation_<job-id>.jsonl`, plus average/median lengths and short-response rates to a summary JSON. Set `MAX_SAMPLES` to `0` to use the full validation file. This is a one-turn diagnostic on held-out human conversation histories, not a multi-turn rollout.
 
+The ablation JSONL includes its human response targets and all four generated variants, so evaluate it without `--reference-file`:
+
+```bash
+python eval_nrc.py \
+  --input-file eval_outputs/seeker_verbosity_ablation_<job-id>.jsonl \
+  --report-file eval_outputs/nrc_verbosity_ablation_<job-id>.json \
+  --lexicon-path /path/to/NRC-Emotion-Lexicon-Wordlevel-v0.92.txt
+```
+
+The report includes the standard base-vs-SFT summary plus NRC statistics for every ablation condition. The ablation's record indices do not refer to `esconv_val.json`.
+
 NRC scoring only needs the generated JSONL and runs on CPU. To score an existing paired rollout without loading a model or requesting a GPU, submit:
 
 ```bash
