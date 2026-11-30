@@ -46,6 +46,18 @@ The seeker and supporter jobs read separate prepared datasets and write to separ
 | `seeker` | `data/esconv_sft_train.jsonl`, `data/esconv_sft_val.jsonl` | `checkpoints/<seeker-job-id>/seeker/` |
 | `supporter` | `data/esconv_supporter_sft_train.jsonl`, `data/esconv_supporter_sft_val.jsonl` | `checkpoints/<supporter-job-id>/supporter/` |
 
+### Retrain Seeker with fuller-response guidance
+
+To test the soft fuller-response instruction without overwriting the baseline data or adapter, prepare a separate Seeker dataset and submit a separate training job:
+
+```bash
+python prepare_datasets.py --response-style fuller
+NEW_SEEKER_JOB=$(sbatch --parsable sbatch/train_sft.sbatch seeker fuller)
+echo "Fuller-response Seeker job: $NEW_SEEKER_JOB"
+```
+
+This writes `data/esconv_sft_fuller_train.jsonl` and `data/esconv_sft_fuller_val.jsonl`, using the same deterministic dialogue split and human response targets as the baseline. The new adapter is saved under its own Slurm job ID.
+
 ## Generate complete conversations
 
 After both training jobs complete successfully and their `best` adapters exist, pass their Slurm job IDs to evaluation:
@@ -125,6 +137,15 @@ python eval_nrc.py \
 ```
 
 The report includes the standard base-vs-SFT summary plus NRC statistics for every ablation condition. The ablation's record indices do not refer to `esconv_val.json`.
+
+After the fuller-response adapter finishes training, compare it with the original adapter on the same held-out contexts:
+
+```bash
+sbatch sbatch/compare_seeker_sft_adapters.sbatch \
+  <OLD_SEEKER_JOB_ID> "$NEW_SEEKER_JOB" 100 final
+```
+
+This tests the old and retrained adapters against both the baseline and fuller prompts, plus the base model for each prompt. The comparison JSONL can be scored with `eval_nrc.py` without `--reference-file`; its human targets are included inline.
 
 NRC scoring only needs the generated JSONL and runs on CPU. To score an existing paired rollout without loading a model or requesting a GPU, submit:
 

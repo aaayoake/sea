@@ -11,8 +11,17 @@
 set -euo pipefail
 
 ROLE="${1:-}"
+PROMPT_VARIANT="${2:-baseline}"
 if [[ "$ROLE" != "seeker" && "$ROLE" != "supporter" ]]; then
-    echo "Usage: sbatch sbatch/train_sft.sbatch seeker|supporter" >&2
+    echo "Usage: sbatch sbatch/train_sft.sbatch seeker|supporter [baseline|fuller]" >&2
+    exit 2
+fi
+if [[ "$PROMPT_VARIANT" != "baseline" && "$PROMPT_VARIANT" != "fuller" ]]; then
+    echo "PROMPT_VARIANT must be baseline or fuller" >&2
+    exit 2
+fi
+if [[ "$ROLE" == "supporter" && "$PROMPT_VARIANT" != "baseline" ]]; then
+    echo "The fuller prompt variant is only available for the seeker role" >&2
     exit 2
 fi
 
@@ -42,7 +51,10 @@ if [[ ! -d "$HF_HOME" ]]; then
     exit 2
 fi
 
-if [[ "$ROLE" == "seeker" ]]; then
+if [[ "$ROLE" == "seeker" && "$PROMPT_VARIANT" == "fuller" ]]; then
+    TRAIN_FILE="data/esconv_sft_fuller_train.jsonl"
+    VAL_FILE="data/esconv_sft_fuller_val.jsonl"
+elif [[ "$ROLE" == "seeker" ]]; then
     TRAIN_FILE="data/esconv_sft_train.jsonl"
     VAL_FILE="data/esconv_sft_val.jsonl"
 else
@@ -61,6 +73,8 @@ done
 
 "$PYTHON" -u train_esconv_sft.py \
     --role "$ROLE" \
+    --train-file "$TRAIN_FILE" \
+    --val-file "$VAL_FILE" \
     --checkpoint-dir "$CHECKPOINT_DIR" \
     --model-id "$MODEL_ID" \
     --epochs 2 --batch-size 1 --grad-accum 16 --lr 1e-4 --max-seq-len 1024 --seed 42

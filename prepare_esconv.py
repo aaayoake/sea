@@ -367,7 +367,26 @@ def merge_consecutive_turns(dialogue: dict) -> list[dict]:
     return merged
 
 
-def build_system_prompt(emotion: str | None, problem: str, situation: str) -> str:
+FULLER_RESPONSE_GUIDANCE = (
+    "For open-ended messages, usually respond in 2-3 natural sentences and include "
+    "a relevant detail, feeling, or reaction. Brief replies are appropriate for direct "
+    "questions or when they fit the moment."
+)
+
+
+def build_system_prompt(
+    emotion: str | None,
+    problem: str,
+    situation: str,
+    response_style: str = "baseline",
+) -> str:
+    if response_style == "baseline":
+        response_guidance = "Keep responses conversational, usually 1-2 short sentences. "
+    elif response_style == "fuller":
+        response_guidance = FULLER_RESPONSE_GUIDANCE + " "
+    else:
+        raise ValueError("response_style must be 'baseline' or 'fuller'")
+
     emotion_context = (
         f"Primary Emotion: {emotion}\n"
         if emotion
@@ -381,7 +400,7 @@ def build_system_prompt(emotion: str | None, problem: str, situation: str) -> st
         f"{emotion_context}"
         f"Backstory (reveal gradually, do NOT dump all at once): {situation}\n"
         "Only share specific backstory details when directly prompted or relevant. "
-        "Keep responses conversational, usually 1-2 short sentences. "
+        f"{response_guidance}"
         "Express the situation freshly; do not copy stock example dialogue."
     )
 
