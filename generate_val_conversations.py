@@ -77,8 +77,8 @@ def main() -> None:
     parser.add_argument("--input-file", default="esconv_val.json")
     parser.add_argument("--output-file", default="eval_outputs/val_live_rollouts.jsonl")
     parser.add_argument("--num-conversations", type=int, default=50)
-    parser.add_argument("--min-turns", type=int, default=8)
-    parser.add_argument("--max-turns", type=int, default=12)
+    parser.add_argument("--min-turns", type=int, default=16)
+    parser.add_argument("--max-turns", type=int, default=24)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument(
         "--seeker-prompt",

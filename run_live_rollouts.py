@@ -284,13 +284,13 @@ def main():
     parser.add_argument(
         "--min-turns",
         type=int,
-        default=6,
+        default=16,
         help="Minimum supporter/seeker exchange rounds after the seeker's opening",
     )
     parser.add_argument(
         "--max-turns",
         type=int,
-        default=10,
+        default=24,
         help="Maximum supporter/seeker exchange rounds after the seeker's opening",
     )
     parser.add_argument("--seed", type=int, default=42)
