@@ -1,0 +1,8124 @@
+{
+  "overall": {
+    "n": 1027,
+    "avg_words_per_turn": {
+      "human": null,
+      "base": null,
+      "sft": 5.5783836416747805
+    },
+    "base_mean_dice_vs_human": null,
+    "sft_mean_dice_vs_human": null,
+    "per_category_dice_vs_human": null,
+    "emotion_frequencies": {
+      "sft": {
+        "anger": 0.011171234072263921,
+        "anticipation": 0.04538313841857217,
+        "disgust": 0.006109268633269331,
+        "fear": 0.016582300576016756,
+        "joy": 0.03054634316634666,
+        "sadness": 0.016233199511258508,
+        "surprise": 0.02600802932448944,
+        "trust": 0.032291848490137894,
+        "positive": 0.04869959853377553,
+        "negative": 0.02513527666259382
+      }
+    },
+    "top_matched_words": {
+      "human": [],
+      "sft": [
+        [
+          "good",
+          82
+        ],
+        [
+          "bye",
+          61
+        ],
+        [
+          "job",
+          27
+        ],
+        [
+          "hope",
+          24
+        ],
+        [
+          "time",
+          21
+        ],
+        [
+          "talk",
+          20
+        ],
+        [
+          "friend",
+          17
+        ],
+        [
+          "stress",
+          11
+        ],
+        [
+          "depressed",
+          10
+        ],
+        [
+          "study",
+          10
+        ],
+        [
+          "scar",
+          9
+        ],
+        [
+          "afraid",
+          8
+        ],
+        [
+          "school",
+          8
+        ],
+        [
+          "leave",
+          7
+        ],
+        [
+          "break",
+          6
+        ],
+        [
+          "lose",
+          6
+        ],
+        [
+          "start",
+          6
+        ],
+        [
+          "worry",
+          6
+        ],
+        [
+          "advice",
+          5
+        ],
+        [
+          "deal",
+          5
+        ],
+        [
+          "difficult",
+          5
+        ],
+        [
+          "child",
+          5
+        ],
+        [
+          "worried",
+          5
+        ],
+        [
+          "upset",
+          4
+        ],
+        [
+          "money",
+          4
+        ]
+      ]
+    }
+  },
+  "validation_reference_comparison": {
+    "n_conversations": 50,
+    "n_generated_seeker_turns": 1027,
+    "n_human_seeker_turns": 735,
+    "nrc": {
+      "generated_sft": {
+        "total_turns": 1027,
+        "total_words": 5729,
+        "avg_words_per_turn": 5.5783836416747805,
+        "freqs": {
+          "anger": 0.011171234072263921,
+          "anticipation": 0.04538313841857217,
+          "disgust": 0.006109268633269331,
+          "fear": 0.016582300576016756,
+          "joy": 0.03054634316634666,
+          "sadness": 0.016233199511258508,
+          "surprise": 0.02600802932448944,
+          "trust": 0.032291848490137894,
+          "positive": 0.04869959853377553,
+          "negative": 0.02513527666259382
+        },
+        "top_matched_words": [
+          [
+            "good",
+            82
+          ],
+          [
+            "bye",
+            61
+          ],
+          [
+            "job",
+            27
+          ],
+          [
+            "hope",
+            24
+          ],
+          [
+            "time",
+            21
+          ],
+          [
+            "talk",
+            20
+          ],
+          [
+            "friend",
+            17
+          ],
+          [
+            "stress",
+            11
+          ],
+          [
+            "depressed",
+            10
+          ],
+          [
+            "study",
+            10
+          ],
+          [
+            "scar",
+            9
+          ],
+          [
+            "afraid",
+            8
+          ],
+          [
+            "school",
+            8
+          ],
+          [
+            "leave",
+            7
+          ],
+          [
+            "break",
+            6
+          ],
+          [
+            "lose",
+            6
+          ],
+          [
+            "start",
+            6
+          ],
+          [
+            "worry",
+            6
+          ],
+          [
+            "advice",
+            5
+          ],
+          [
+            "deal",
+            5
+          ],
+          [
+            "difficult",
+            5
+          ],
+          [
+            "child",
+            5
+          ],
+          [
+            "worried",
+            5
+          ],
+          [
+            "upset",
+            4
+          ],
+          [
+            "money",
+            4
+          ]
+        ]
+      },
+      "human_reference": {
+        "total_turns": 735,
+        "total_words": 11496,
+        "avg_words_per_turn": 15.640816326530611,
+        "freqs": {
+          "anger": 0.011308281141266528,
+          "anticipation": 0.033054975643702154,
+          "disgust": 0.008002783576896311,
+          "fear": 0.018528183716075158,
+          "joy": 0.02627000695894224,
+          "sadness": 0.020789839944328464,
+          "surprise": 0.016092553931802367,
+          "trust": 0.032707028531663185,
+          "positive": 0.05001739735560195,
+          "negative": 0.03140222686151705
+        },
+        "top_matched_words": [
+          [
+            "good",
+            54
+          ],
+          [
+            "time",
+            52
+          ],
+          [
+            "job",
+            48
+          ],
+          [
+            "friend",
+            39
+          ],
+          [
+            "talk",
+            27
+          ],
+          [
+            "start",
+            25
+          ],
+          [
+            "leave",
+            21
+          ],
+          [
+            "pandemic",
+            19
+          ],
+          [
+            "guess",
+            18
+          ],
+          [
+            "kind",
+            17
+          ],
+          [
+            "bad",
+            17
+          ],
+          [
+            "advice",
+            15
+          ],
+          [
+            "worry",
+            14
+          ],
+          [
+            "break",
+            13
+          ],
+          [
+            "long",
+            13
+          ],
+          [
+            "worried",
+            13
+          ],
+          [
+            "true",
+            11
+          ],
+          [
+            "pretty",
+            11
+          ],
+          [
+            "learn",
+            10
+          ],
+          [
+            "problem",
+            9
+          ],
+          [
+            "happen",
+            9
+          ],
+          [
+            "lose",
+            9
+          ],
+          [
+            "depression",
+            9
+          ],
+          [
+            "hope",
+            8
+          ],
+          [
+            "school",
+            8
+          ]
+        ]
+      },
+      "per_category_dice": {
+        "anger": 99.39034686602085,
+        "anticipation": 84.2829434105436,
+        "disgust": 86.58228501831235,
+        "fear": 94.45782882437574,
+        "joy": 92.47340563416265,
+        "sadness": 87.69241936892803,
+        "surprise": 76.44812820685748,
+        "trust": 99.3612504391637,
+        "positive": 98.6650740230151,
+        "negative": 88.91541046510723
+      },
+      "mean_dice": 90.82690922564868
+    },
+    "per_conversation": [
+      {
+        "source_index": 163,
+        "problem": "breakup with partner",
+        "situation": "my partner broke up with me. i have no idea how am going to handle it.",
+        "generated_sft": {
+          "total_turns": 18,
+          "total_words": 63,
+          "avg_words_per_turn": 3.5,
+          "freqs": {
+            "anger": 0.047619047619047616,
+            "anticipation": 0.047619047619047616,
+            "disgust": 0.0,
+            "fear": 0.031746031746031744,
+            "joy": 0.031746031746031744,
+            "sadness": 0.047619047619047616,
+            "surprise": 0.047619047619047616,
+            "trust": 0.031746031746031744,
+            "positive": 0.047619047619047616,
+            "negative": 0.047619047619047616
+          },
+          "top_matched_words": [
+            [
+              "good",
+              2
+            ],
+            [
+              "partner",
+              1
+            ],
+            [
+              "break",
+              1
+            ],
+            [
+              "ready",
+              1
+            ],
+            [
+              "devastate",
+              1
+            ],
+            [
+              "upset",
+              1
+            ],
+            [
+              "depressed",
+              1
+            ]
+          ]
+        },
+        "human_reference": {
+          "total_turns": 21,
+          "total_words": 325,
+          "avg_words_per_turn": 15.476190476190476,
+          "freqs": {
+            "anger": 0.009230769230769232,
+            "anticipation": 0.03076923076923077,
+            "disgust": 0.003076923076923077,
+            "fear": 0.018461538461538463,
+            "joy": 0.03076923076923077,
+            "sadness": 0.015384615384615385,
+            "surprise": 0.024615384615384615,
+            "trust": 0.036923076923076927,
+            "positive": 0.06153846153846154,
+            "negative": 0.018461538461538463
+          },
+          "top_matched_words": [
+            [
+              "break",
+              3
+            ],
+            [
+              "learn",
+              3
+            ],
+            [
+              "good",
+              2
+            ],
+            [
+              "hurt",
+              2
+            ],
+            [
+              "time",
+              2
+            ],
+            [
+              "happy",
+              2
+            ],
+            [
+              "pandemic",
+              2
+            ],
+            [
+              "kind",
+              2
+            ],
+            [
+              "partner",
+              2
+            ],
+            [
+              "lie",
+              1
+            ],
+            [
+              "avoid",
+              1
+            ],
+            [
+              "system",
+              1
+            ],
+            [
+              "sudden",
+              1
+            ],
+            [
+              "daily",
+              1
+            ],
+            [
+              "contact",
+              1
+            ],
+            [
+              "medical",
+              1
+            ],
+            [
+              "assistance",
+              1
+            ],
+            [
+              "grateful",
+              1
+            ],
+            [
+              "word",
+              1
+            ],
+            [
+              "enjoy",
+              1
+            ],
+            [
+              "heal",
+              1
+            ],
+            [
+              "lucky",
+              1
+            ],
+            [
+              "hope",
+              1
+            ]
+          ]
+        },
+        "nrc": {
+          "per_category_dice": {
+            "anger": 32.47422680412372,
+            "anticipation": 78.50467289719627,
+            "disgust": 0.0,
+            "fear": 73.54085603112843,
+            "joy": 98.4375,
+            "sadness": 48.83720930232558,
+            "surprise": 68.15415821501014,
+            "trust": 92.46088193456615,
+            "positive": 87.24832214765101,
+            "negative": 55.87583148558759
+          },
+          "mean_dice": 63.553365881758886
+        }
+      },
+      {
+        "source_index": 28,
+        "problem": "ongoing depression",
+        "situation": "Coronavirus is making me very panicked about leaving the house and I'm almost scared to do anything these days.",
+        "generated_sft": {
+          "total_turns": 17,
+          "total_words": 68,
+          "avg_words_per_turn": 4.0,
+          "freqs": {
+            "anger": 0.014705882352941176,
+            "anticipation": 0.014705882352941176,
+            "disgust": 0.014705882352941176,
+            "fear": 0.04411764705882353,
+            "joy": 0.029411764705882353,
+            "sadness": 0.029411764705882353,
+            "surprise": 0.0,
+            "trust": 0.014705882352941176,
+            "positive": 0.029411764705882353,
+            "negative": 0.04411764705882353
+          },
+          "top_matched_words": [
+            [
+              "scar",
+              1
+            ],
+            [
+              "pandemic",
+              1
+            ],
+            [
+              "avoid",
+              1
+            ],
+            [
+              "companion",
+              1
+            ],
+            [
+              "glad",
+              1
+            ]
+          ]
+        },
+        "human_reference": {
+          "total_turns": 12,
+          "total_words": 331,
+          "avg_words_per_turn": 27.583333333333332,
+          "freqs": {
+            "anger": 0.00906344410876133,
+            "anticipation": 0.045317220543806644,
+            "disgust": 0.006042296072507553,
+            "fear": 0.030211480362537766,
+            "joy": 0.00906344410876133,
+            "sadness": 0.03927492447129909,
+            "surprise": 0.01812688821752266,
+            "trust": 0.02416918429003021,
+            "positive": 0.04229607250755287,
+            "negative": 0.04229607250755287
+          },
+          "top_matched_words": [
+            [
+              "leave",
+              5
+            ],
+            [
+              "start",
+              4
+            ],
+            [
+              "worry",
+              3
+            ],
+            [
+              "thought",
+              2
+            ],
+            [
+              "watch",
+              2
+            ],
+            [
+              "manage",
+              2
+            ],
+            [
+              "time",
+              2
+            ],
+            [
+              "anxiety",
+              1
+            ],
+            [
+              "panic",
+              1
+            ],
+            [
+              "vaccine",
+              1
+            ],
+            [
+              "completely",
+              1
+            ],
+            [
+              "change",
+              1
+            ],
+            [
+              "fact",
+              1
+            ],
+            [
+              "sick",
+              1
+            ],
+            [
+              "partner",
+              1
+            ],
+            [
+              "provide",
+              1
+            ],
+            [
+              "scar",
+              1
+            ],
+            [
+              "frustration",
+              1
+            ],
+            [
+              "quiet",
+              1
+            ],
+            [
+              "build",
+              1
+            ],
+            [
+              "sense",
+              1
+            ],
+            [
+              "problem",
+              1
+            ],
+            [
+              "guidance",
+              1
+            ],
+            [
+              "friend",
+              1
+            ],
+            [
+              "deal",
+              1
+            ]
+          ]
+        },
+        "nrc": {
+          "per_category_dice": {
+            "anger": 76.26168224299066,
+            "anticipation": 49.00074019245004,
+            "disgust": 58.2441113490364,
+            "fear": 81.29109384339509,
+            "joy": 47.11316397228637,
+            "sadness": 85.64036222509702,
+            "surprise": 0.0,
+            "trust": 75.65714285714287,
+            "positive": 82.03221809169764,
+            "negative": 97.89203084832904
+          },
+          "mean_dice": 65.31325456224252
+        }
+      },
+      {
+        "source_index": 6,
+        "problem": "problems with friends",
+        "situation": "Me and my best friend are drifting apart. She never seems to want to hang out anymore.",
+        "generated_sft": {
+          "total_turns": 21,
+          "total_words": 122,
+          "avg_words_per_turn": 5.809523809523809,
+          "freqs": {
+            "anger": 0.0,
+            "anticipation": 0.06557377049180328,
+            "disgust": 0.0,
+            "fear": 0.0,
+            "joy": 0.03278688524590164,
+            "sadness": 0.0,
+            "surprise": 0.02459016393442623,
+            "trust": 0.03278688524590164,
+            "positive": 0.040983606557377046,
+            "negative": 0.0
+          },
+          "top_matched_words": [
+            [
+              "good",
+              3
+            ],
+            [
+              "bye",
+              3
+            ],
+            [
+              "time",
+              2
+            ],
+            [
+              "talk",
+              1
+            ],
+            [
+              "friend",
+              1
+            ]
+          ]
+        },
+        "human_reference": {
+          "total_turns": 11,
+          "total_words": 205,
+          "avg_words_per_turn": 18.636363636363637,
+          "freqs": {
+            "anger": 0.0,
+            "anticipation": 0.024390243902439025,
+            "disgust": 0.0,
+            "fear": 0.00975609756097561,
+            "joy": 0.03414634146341464,
+            "sadness": 0.00975609756097561,
+            "surprise": 0.014634146341463415,
+            "trust": 0.03414634146341464,
+            "positive": 0.03902439024390244,
+            "negative": 0.014634146341463415
+          },
+          "top_matched_words": [
+            [
+              "friend",
+              4
+            ],
+            [
+              "excuse",
+              1
+            ],
+            [
+              "pandemic",
+              1
+            ],
+            [
+              "grant",
+              1
+            ],
+            [
+              "time",
+              1
+            ],
+            [
+              "good",
+              1
+            ],
+            [
+              "talk",
+              1
+            ],
+            [
+              "break",
+              1
+            ],
+            [
+              "worry",
+              1
+            ],
+            [
+              "friendship",
+              1
+            ],
+            [
+              "happen",
+              1
+            ],
+            [
+              "guess",
+              1
+            ]
+          ]
+        },
+        "nrc": {
+          "per_category_dice": {
+            "anger": 100.0,
+            "anticipation": 54.222222222222214,
+            "disgust": 100.0,
+            "fear": 0.0,
+            "joy": 97.96893667861409,
+            "sadness": 0.0,
+            "surprise": 74.61773700305811,
+            "trust": 97.96893667861409,
+            "positive": 97.5512243878061,
+            "negative": 0.0
+          },
+          "mean_dice": 62.232905697031455
+        }
+      },
+      {
+        "source_index": 189,
+        "problem": "problems with friends",
+        "situation": "My friends got me banned from PlayStation because I got a girlfriend.",
+        "generated_sft": {
+          "total_turns": 20,
+          "total_words": 118,
+          "avg_words_per_turn": 5.9,
+          "freqs": {
+            "anger": 0.01694915254237288,
+            "anticipation": 0.01694915254237288,
+            "disgust": 0.01694915254237288,
+            "fear": 0.01694915254237288,
+            "joy": 0.03389830508474576,
+            "sadness": 0.03389830508474576,
+            "surprise": 0.01694915254237288,
+            "trust": 0.0423728813559322,
+            "positive": 0.06779661016949153,
+            "negative": 0.05084745762711865
+          },
+          "top_matched_words": [
+            [
+              "friend",
+              3
+            ],
+            [
+              "leave",
+              2
+            ],
+            [
+              "mad",
+              2
+            ],
+            [
+              "agree",
+              2
+            ],
+            [
+              "pretty",
+              1
+            ],
+            [
+              "ban",
+              1
+            ],
+            [
+              "refuse",
+              1
+            ],
+            [
+              "fair",
+              1
+            ],
+            [
+              "bye",
+              1
+            ],
+            [
+              "talk",
+              1
+            ],
+            [
+              "advice",
+              1
+            ]
+          ]
+        },
+        "human_reference": {
+          "total_turns": 52,
+          "total_words": 551,
+          "avg_words_per_turn": 10.596153846153847,
+          "freqs": {
+            "anger": 0.030852994555353903,
+            "anticipation": 0.014519056261343012,
+            "disgust": 0.029038112522686024,
+            "fear": 0.029038112522686024,
+            "joy": 0.029038112522686024,
+            "sadness": 0.025408348457350273,
+            "surprise": 0.016333938294010888,
+            "trust": 0.032667876588021776,
+            "positive": 0.036297640653357534,
+            "negative": 0.056261343012704176
+          },
+          "top_matched_words": [
+            [
+              "friend",
+              6
+            ],
+            [
+              "kind",
+              4
+            ],
+            [
+              "mad",
+              3
+            ],
+            [
+              "ban",
+              3
+            ],
+            [
+              "start",
+              2
+            ],
+            [
+              "bad",
+              2
+            ],
+            [
+              "jerk",
+              2
+            ],
+            [
+              "warning",
+              2
+            ],
+            [
+              "worth",
+              2
+            ],
+            [
+              "good",
+              2
+            ],
+            [
+              "harass",
+              1
+            ],
+            [
+              "threaten",
+              1
+            ],
+            [
+              "kick",
+              1
+            ],
+            [
+              "trash",
+              1
+            ],
+            [
+              "love",
+              1
+            ],
+            [
+              "thought",
+              1
+            ],
+            [
+              "ruin",
+              1
+            ],
+            [
+              "rest",
+              1
+            ],
+            [
+              "avoid",
+              1
+            ],
+            [
+              "hospital",
+              1
+            ],
+            [
+              "contamination",
+              1
+            ],
+            [
+              "talk",
+              1
+            ],
+            [
+              "weird",
+              1
+            ],
+            [
+              "annoying",
+              1
+            ],
+            [
+              "moron",
+              1
+            ]
+          ]
+        },
+        "nrc": {
+          "per_category_dice": {
+            "anger": 70.9137709137709,
+            "anticipation": 92.27761485826001,
+            "disgust": 73.71237458193981,
+            "fear": 73.71237458193981,
+            "joy": 92.27761485826001,
+            "sadness": 85.68464730290457,
+            "surprise": 98.15157116451016,
+            "trust": 87.0670219307235,
+            "positive": 69.73995271867612,
+            "negative": 94.94543365881677
+          },
+          "mean_dice": 83.84823765698016
+        }
+      },
+      {
+        "source_index": 70,
+        "problem": "job crisis",
+        "situation": "I'm a therapist and I'm getting burned out on the job.",
+        "generated_sft": {
+          "total_turns": 20,
+          "total_words": 116,
+          "avg_words_per_turn": 5.8,
+          "freqs": {
+            "anger": 0.008620689655172414,
+            "anticipation": 0.034482758620689655,
+            "disgust": 0.008620689655172414,
+            "fear": 0.017241379310344827,
+            "joy": 0.017241379310344827,
+            "sadness": 0.008620689655172414,
+            "surprise": 0.017241379310344827,
+            "trust": 0.02586206896551724,
+            "positive": 0.02586206896551724,
+            "negative": 0.02586206896551724
+          },
+          "top_matched_words": [
+            [
+              "time",
+              2
+            ],
+            [
+              "job",
+              1
+            ],
+            [
+              "wear",
+              1
+            ],
+            [
+              "lose",
+              1
+            ],
+            [
+              "advice",
+              1
+            ],
+            [
+              "afraid",
+              1
+            ],
+            [
+              "vacation",
+              1
+            ],
+            [
+              "good",
+              1
+            ]
+          ]
+        },
+        "human_reference": {
+          "total_turns": 14,
+          "total_words": 321,
+          "avg_words_per_turn": 22.928571428571427,
+          "freqs": {
+            "anger": 0.012461059190031152,
+            "anticipation": 0.04984423676012461,
+            "disgust": 0.006230529595015576,
+            "fear": 0.021806853582554516,
+            "joy": 0.040498442367601244,
+            "sadness": 0.021806853582554516,
+            "surprise": 0.018691588785046728,
+            "trust": 0.04361370716510903,
+            "positive": 0.08722741433021806,
+            "negative": 0.018691588785046728
+          },
+          "top_matched_words": [
+            [
+              "job",
+              4
+            ],
+            [
+              "young",
+              2
+            ],
+            [
+              "good",
+              2
+            ],
+            [
+              "patient",
+              2
+            ],
+            [
+              "worry",
+              2
+            ],
+            [
+              "fun",
+              2
+            ],
+            [
+              "honest",
+              1
+            ],
+            [
+              "thought",
+              1
+            ],
+            [
+              "school",
+              1
+            ],
+            [
+              "complain",
+              1
+            ],
+            [
+              "problem",
+              1
+            ],
+            [
+              "career",
+              1
+            ],
+            [
+              "pretty",
+              1
+            ],
+            [
+              "gray",
+              1
+            ],
+            [
+              "love",
+              1
+            ],
+            [
+              "abandon",
+              1
+            ],
+            [
+              "true",
+              1
+            ],
+            [
+              "committed",
+              1
+            ],
+            [
+              "profession",
+              1
+            ],
+            [
+              "money",
+              1
+            ],
+            [
+              "provide",
+              1
+            ],
+            [
+              "vacation",
+              1
+            ],
+            [
+              "guess",
+              1
+            ],
+            [
+              "defense",
+              1
+            ],
+            [
+              "cop",
+              1
+            ]
+          ]
+        },
+        "nrc": {
+          "per_category_dice": {
+            "anger": 81.78343949044586,
+            "anticipation": 81.78343949044586,
+            "disgust": 83.90596745027125,
+            "fear": 88.30811554332875,
+            "joy": 59.720930232558146,
+            "sadness": 56.663724624889674,
+            "surprise": 95.96412556053812,
+            "trust": 74.44916892153073,
+            "positive": 45.73735454761339,
+            "negative": 83.90596745027125
+          },
+          "mean_dice": 75.2222233311893
+        }
+      },
+      {
+        "source_index": 62,
+        "problem": "breakup with partner",
+        "situation": "I was dating this guy for about a month or so, and everything had been going well. It was my first relationship in a long time. All of a sudden, he ghosted me. No explanation. I was left thinking that I'm not built to be in a relationship.",
+        "generated_sft": {
+          "total_turns": 19,
+          "total_words": 137,
+          "avg_words_per_turn": 7.2105263157894735,
+          "freqs": {
+            "anger": 0.0,
+            "anticipation": 0.0364963503649635,
+            "disgust": 0.0072992700729927005,
+            "fear": 0.0,
+            "joy": 0.021897810218978103,
+            "sadness": 0.0,
+            "surprise": 0.021897810218978103,
+            "trust": 0.014598540145985401,
+            "positive": 0.029197080291970802,
+            "negative": 0.0072992700729927005
+          },
+          "top_matched_words": [
+            [
+              "break",
+              1
+            ],
+            [
+              "deal",
+              1
+            ],
+            [
+              "holiday",
+              1
+            ],
+            [
+              "time",
+              1
+            ],
+            [
+              "talk",
+              1
+            ],
+            [
+              "john",
+              1
+            ],
+            [
+              "good",
+              1
+            ],
+            [
+              "bye",
+              1
+            ]
+          ]
+        },
+        "human_reference": {
+          "total_turns": 14,
+          "total_words": 194,
+          "avg_words_per_turn": 13.857142857142858,
+          "freqs": {
+            "anger": 0.005154639175257732,
+            "anticipation": 0.030927835051546393,
+            "disgust": 0.005154639175257732,
+            "fear": 0.015463917525773196,
+            "joy": 0.020618556701030927,
+            "sadness": 0.015463917525773196,
+            "surprise": 0.005154639175257732,
+            "trust": 0.020618556701030927,
+            "positive": 0.03608247422680412,
+            "negative": 0.020618556701030927
+          },
+          "top_matched_words": [
+            [
+              "time",
+              2
+            ],
+            [
+              "contact",
+              2
+            ],
+            [
+              "true",
+              2
+            ],
+            [
+              "stupid",
+              1
+            ],
+            [
+              "reason",
+              1
+            ],
+            [
+              "problem",
+              1
+            ],
+            [
+              "perfect",
+              1
+            ],
+            [
+              "thought",
+              1
+            ],
+            [
+              "lonely",
+              1
+            ],
+            [
+              "pandemic",
+              1
+            ],
+            [
+              "happen",
+              1
+            ],
+            [
+              "good",
+              1
+            ]
+          ]
+        },
+        "nrc": {
+          "per_category_dice": {
+            "anger": 0.0,
+            "anticipation": 91.74107142857143,
+            "disgust": 82.77945619335347,
+            "fear": 0.0,
+            "joy": 96.99115044247787,
+            "sadness": 0.0,
+            "surprise": 38.108484005563284,
+            "trust": 82.9059829059829,
+            "positive": 89.45244956772333,
+            "negative": 52.2911051212938
+          },
+          "mean_dice": 53.42696996649661
+        }
+      },
+      {
+        "source_index": 57,
+        "problem": "job crisis",
+        "situation": "Pretty down with the lack of securing a job and improving my finaces.",
+        "generated_sft": {
+          "total_turns": 18,
+          "total_words": 80,
+          "avg_words_per_turn": 4.444444444444445,
+          "freqs": {
+            "anger": 0.0125,
+            "anticipation": 0.1,
+            "disgust": 0.0,
+            "fear": 0.0,
+            "joy": 0.075,
+            "sadness": 0.0,
+            "surprise": 0.0625,
+            "trust": 0.075,
+            "positive": 0.0875,
+            "negative": 0.025
+          },
+          "top_matched_words": [
+            [
+              "hope",
+              3
+            ],
+            [
+              "start",
+              2
+            ],
+            [
+              "pretty",
+              1
+            ],
+            [
+              "lack",
+              1
+            ],
+            [
+              "money",
+              1
+            ],
+            [
+              "stress",
+              1
+            ],
+            [
+              "job",
+              1
+            ],
+            [
+              "good",
+              1
+            ]
+          ]
+        },
+        "human_reference": {
+          "total_turns": 16,
+          "total_words": 166,
+          "avg_words_per_turn": 10.375,
+          "freqs": {
+            "anger": 0.006024096385542169,
+            "anticipation": 0.018072289156626505,
+            "disgust": 0.0,
+            "fear": 0.012048192771084338,
+            "joy": 0.012048192771084338,
+            "sadness": 0.012048192771084338,
+            "surprise": 0.006024096385542169,
+            "trust": 0.018072289156626505,
+            "positive": 0.04819277108433735,
+            "negative": 0.018072289156626505
+          },
+          "top_matched_words": [
+            [
+              "job",
+              3
+            ],
+            [
+              "worry",
+              1
+            ],
+            [
+              "depressed",
+              1
+            ],
+            [
+              "refuse",
+              1
+            ],
+            [
+              "afford",
+              1
+            ],
+            [
+              "happen",
+              1
+            ],
+            [
+              "kind",
+              1
+            ],
+            [
+              "word",
+              1
+            ],
+            [
+              "good",
+              1
+            ],
+            [
+              "talk",
+              1
+            ]
+          ]
+        },
+        "nrc": {
+          "per_category_dice": {
+            "anger": 65.04065040650406,
+            "anticipation": 30.61224489795918,
+            "disgust": 100.0,
+            "fear": 0.0,
+            "joy": 27.68166089965398,
+            "sadness": 0.0,
+            "surprise": 17.58241758241758,
+            "trust": 38.83495145631068,
+            "positive": 71.03218645948945,
+            "negative": 83.91608391608392
+          },
+          "mean_dice": 43.47001956184188
+        }
+      },
+      {
+        "source_index": 35,
+        "problem": "problems with friends",
+        "situation": "i'm very sad because my friend doesn't want to talk with me",
+        "generated_sft": {
+          "total_turns": 25,
+          "total_words": 109,
+          "avg_words_per_turn": 4.36,
+          "freqs": {
+            "anger": 0.009174311926605505,
+            "anticipation": 0.06422018348623854,
+            "disgust": 0.009174311926605505,
+            "fear": 0.01834862385321101,
+            "joy": 0.027522935779816515,
+            "sadness": 0.009174311926605505,
+            "surprise": 0.01834862385321101,
+            "trust": 0.027522935779816515,
+            "positive": 0.06422018348623854,
+            "negative": 0.01834862385321101
+          },
+          "top_matched_words": [
+            [
+              "bye",
+              5
+            ],
+            [
+              "talk",
+              3
+            ],
+            [
+              "friend",
+              1
+            ],
+            [
+              "good",
+              1
+            ],
+            [
+              "afraid",
+              1
+            ],
+            [
+              "hate",
+              1
+            ],
+            [
+              "hope",
+              1
+            ],
+            [
+              "forgive",
+              1
+            ]
+          ]
+        },
+        "human_reference": {
+          "total_turns": 11,
+          "total_words": 108,
+          "avg_words_per_turn": 9.818181818181818,
+          "freqs": {
+            "anger": 0.0,
+            "anticipation": 0.027777777777777776,
+            "disgust": 0.0,
+            "fear": 0.0,
+            "joy": 0.046296296296296294,
+            "sadness": 0.0,
+            "surprise": 0.018518518518518517,
+            "trust": 0.06481481481481481,
+            "positive": 0.046296296296296294,
+            "negative": 0.009259259259259259
+          },
+          "top_matched_words": [
+            [
+              "friend",
+              3
+            ],
+            [
+              "good",
+              2
+            ],
+            [
+              "advice",
+              2
+            ],
+            [
+              "ignore",
+              1
+            ],
+            [
+              "bye",
+              1
+            ]
+          ]
+        },
+        "nrc": {
+          "per_category_dice": {
+            "anger": 0.0,
+            "anticipation": 60.387811634349035,
+            "disgust": 0.0,
+            "fear": 0.0,
+            "joy": 74.56846950517837,
+            "sadness": 0.0,
+            "surprise": 99.53917050691244,
+            "trust": 59.61361545538178,
+            "positive": 83.78170637970791,
+            "negative": 67.07692307692307
+          },
+          "mean_dice": 44.496769655845256
+        }
+      },
+      {
+        "source_index": 26,
+        "problem": "academic pressure",
+        "situation": "I had five finals to complete and there wasn't much time to study for them. So, I was afraid I'd fail all of them.",
+        "generated_sft": {
+          "total_turns": 18,
+          "total_words": 94,
+          "avg_words_per_turn": 5.222222222222222,
+          "freqs": {
+            "anger": 0.0,
+            "anticipation": 0.0425531914893617,
+            "disgust": 0.0,
+            "fear": 0.02127659574468085,
+            "joy": 0.010638297872340425,
+            "sadness": 0.0,
+            "surprise": 0.010638297872340425,
+            "trust": 0.031914893617021274,
+            "positive": 0.031914893617021274,
+            "negative": 0.02127659574468085
+          },
+          "top_matched_words": [
+            [
+              "time",
+              2
+            ],
+            [
+              "afraid",
+              1
+            ],
+            [
+              "pull",
+              1
+            ],
+            [
+              "difficult",
+              1
+            ],
+            [
+              "structure",
+              1
+            ],
+            [
+              "network",
+              1
+            ],
+            [
+              "organization",
+              1
+            ],
+            [
+              "system",
+              1
+            ],
+            [
+              "bother",
+              1
+            ]
+          ]
+        },
+        "human_reference": {
+          "total_turns": 15,
+          "total_words": 115,
+          "avg_words_per_turn": 7.666666666666667,
+          "freqs": {
+            "anger": 0.0,
+            "anticipation": 0.05217391304347826,
+            "disgust": 0.0,
+            "fear": 0.008695652173913044,
+            "joy": 0.06956521739130435,
+            "sadness": 0.0,
+            "surprise": 0.034782608695652174,
+            "trust": 0.06086956521739131,
+            "positive": 0.08695652173913043,
+            "negative": 0.0
+          },
+          "top_matched_words": [
+            [
+              "good",
+              3
+            ],
+            [
+              "pretty",
+              2
+            ],
+            [
+              "safe",
+              2
+            ],
+            [
+              "agree",
+              2
+            ],
+            [
+              "difficult",
+              1
+            ],
+            [
+              "holiday",
+              1
+            ],
+            [
+              "break",
+              1
+            ]
+          ]
+        },
+        "nrc": {
+          "per_category_dice": {
+            "anger": 100.0,
+            "anticipation": 89.84375,
+            "disgust": 100.0,
+            "fear": 58.0246913580247,
+            "joy": 26.528258362168394,
+            "sadness": 100.0,
+            "surprise": 46.84317718940936,
+            "trust": 68.79361914257228,
+            "positive": 53.69649805447471,
+            "negative": 0.0
+          },
+          "mean_dice": 64.37299941066495
+        }
+      },
+      {
+        "source_index": 173,
+        "problem": "ongoing depression",
+        "situation": "Have been stuck at home due to illness and am growing tired of it.",
+        "generated_sft": {
+          "total_turns": 23,
+          "total_words": 138,
+          "avg_words_per_turn": 6.0,
+          "freqs": {
+            "anger": 0.007246376811594203,
+            "anticipation": 0.043478260869565216,
+            "disgust": 0.0,
+            "fear": 0.021739130434782608,
+            "joy": 0.050724637681159424,
+            "sadness": 0.021739130434782608,
+            "surprise": 0.043478260869565216,
+            "trust": 0.043478260869565216,
+            "positive": 0.057971014492753624,
+            "negative": 0.036231884057971016
+          },
+          "top_matched_words": [
+            [
+              "good",
+              3
+            ],
+            [
+              "garden",
+              2
+            ],
+            [
+              "depressed",
+              1
+            ],
+            [
+              "illness",
+              1
+            ],
+            [
+              "isolation",
+              1
+            ],
+            [
+              "friend",
+              1
+            ],
+            [
+              "mystery",
+              1
+            ],
+            [
+              "suspense",
+              1
+            ],
+            [
+              "author",
+              1
+            ],
+            [
+              "distraction",
+              1
+            ],
+            [
+              "stress",
+              1
+            ],
+            [
+              "hope",
+              1
+            ]
+          ]
+        },
+        "human_reference": {
+          "total_turns": 13,
+          "total_words": 210,
+          "avg_words_per_turn": 16.153846153846153,
+          "freqs": {
+            "anger": 0.03333333333333333,
+            "anticipation": 0.01904761904761905,
+            "disgust": 0.023809523809523808,
+            "fear": 0.01904761904761905,
+            "joy": 0.009523809523809525,
+            "sadness": 0.023809523809523808,
+            "surprise": 0.014285714285714285,
+            "trust": 0.009523809523809525,
+            "positive": 0.014285714285714285,
+            "negative": 0.0761904761904762
+          },
+          "top_matched_words": [
+            [
+              "cold",
+              4
+            ],
+            [
+              "storm",
+              3
+            ],
+            [
+              "bad",
+              2
+            ],
+            [
+              "good",
+              1
+            ],
+            [
+              "wait",
+              1
+            ],
+            [
+              "leave",
+              1
+            ],
+            [
+              "sick",
+              1
+            ],
+            [
+              "gross",
+              1
+            ],
+            [
+              "prepare",
+              1
+            ],
+            [
+              "hit",
+              1
+            ],
+            [
+              "pretty",
+              1
+            ],
+            [
+              "change",
+              1
+            ],
+            [
+              "crazy",
+              1
+            ],
+            [
+              "sudden",
+              1
+            ],
+            [
+              "mess",
+              1
+            ]
+          ]
+        },
+        "nrc": {
+          "per_category_dice": {
+            "anger": 35.714285714285715,
+            "anticipation": 60.9271523178808,
+            "disgust": 0.0,
+            "fear": 93.4010152284264,
+            "joy": 31.615120274914087,
+            "sadness": 95.45454545454545,
+            "surprise": 49.46236559139785,
+            "trust": 35.93750000000001,
+            "positive": 39.541547277936964,
+            "negative": 64.45672191528546
+          },
+          "mean_dice": 50.65102537746727
+        }
+      },
+      {
+        "source_index": 139,
+        "problem": "Sleep Problems",
+        "situation": "I've had trouble sleeping the last few nights, I feel really low self esteem.",
+        "generated_sft": {
+          "total_turns": 17,
+          "total_words": 87,
+          "avg_words_per_turn": 5.117647058823529,
+          "freqs": {
+            "anger": 0.0,
+            "anticipation": 0.034482758620689655,
+            "disgust": 0.0,
+            "fear": 0.011494252873563218,
+            "joy": 0.022988505747126436,
+            "sadness": 0.022988505747126436,
+            "surprise": 0.011494252873563218,
+            "trust": 0.022988505747126436,
+            "positive": 0.022988505747126436,
+            "negative": 0.011494252873563218
+          },
+          "top_matched_words": [
+            [
+              "fall",
+              1
+            ],
+            [
+              "music",
+              1
+            ],
+            [
+              "watch",
+              1
+            ],
+            [
+              "hope",
+              1
+            ],
+            [
+              "long",
+              1
+            ],
+            [
+              "advice",
+              1
+            ]
+          ]
+        },
+        "human_reference": {
+          "total_turns": 17,
+          "total_words": 496,
+          "avg_words_per_turn": 29.176470588235293,
+          "freqs": {
+            "anger": 0.016129032258064516,
+            "anticipation": 0.020161290322580645,
+            "disgust": 0.004032258064516129,
+            "fear": 0.02620967741935484,
+            "joy": 0.024193548387096774,
+            "sadness": 0.03024193548387097,
+            "surprise": 0.014112903225806451,
+            "trust": 0.034274193548387094,
+            "positive": 0.04838709677419355,
+            "negative": 0.04032258064516129
+          },
+          "top_matched_words": [
+            [
+              "job",
+              4
+            ],
+            [
+              "pandemic",
+              3
+            ],
+            [
+              "succeed",
+              2
+            ],
+            [
+              "fire",
+              2
+            ],
+            [
+              "doubt",
+              2
+            ],
+            [
+              "charity",
+              2
+            ],
+            [
+              "sadly",
+              2
+            ],
+            [
+              "fear",
+              2
+            ],
+            [
+              "terrible",
+              1
+            ],
+            [
+              "believing",
+              1
+            ],
+            [
+              "ability",
+              1
+            ],
+            [
+              "worth",
+              1
+            ],
+            [
+              "successful",
+              1
+            ],
+            [
+              "long",
+              1
+            ],
+            [
+              "hire",
+              1
+            ],
+            [
+              "afford",
+              1
+            ],
+            [
+              "fact",
+              1
+            ],
+            [
+              "stable",
+              1
+            ],
+            [
+              "suffer",
+              1
+            ],
+            [
+              "minimum",
+              1
+            ],
+            [
+              "hobby",
+              1
+            ],
+            [
+              "kind",
+              1
+            ],
+            [
+              "struggle",
+              1
+            ],
+            [
+              "break",
+              1
+            ],
+            [
+              "proper",
+              1
+            ]
+          ]
+        },
+        "nrc": {
+          "per_category_dice": {
+            "anger": 0.0,
+            "anticipation": 73.79134860050891,
+            "disgust": 0.0,
+            "fear": 60.97111247695144,
+            "joy": 97.44597249508841,
+            "sadness": 86.37353069220723,
+            "surprise": 89.77375565610859,
+            "trust": 80.2913800080939,
+            "positive": 64.41558441558442,
+            "negative": 44.364937388193205
+          },
+          "mean_dice": 59.742762173273604
+        }
+      },
+      {
+        "source_index": 22,
+        "problem": "ongoing depression",
+        "situation": "I am depressed because I broke up with my girlfriend",
+        "generated_sft": {
+          "total_turns": 17,
+          "total_words": 63,
+          "avg_words_per_turn": 3.7058823529411766,
+          "freqs": {
+            "anger": 0.0,
+            "anticipation": 0.031746031746031744,
+            "disgust": 0.0,
+            "fear": 0.015873015873015872,
+            "joy": 0.06349206349206349,
+            "sadness": 0.015873015873015872,
+            "surprise": 0.031746031746031744,
+            "trust": 0.031746031746031744,
+            "positive": 0.06349206349206349,
+            "negative": 0.015873015873015872
+          },
+          "top_matched_words": [
+            [
+              "depress",
+              1
+            ],
+            [
+              "break",
+              1
+            ],
+            [
+              "kind",
+              1
+            ],
+            [
+              "hobby",
+              1
+            ],
+            [
+              "good",
+              1
+            ],
+            [
+              "fun",
+              1
+            ]
+          ]
+        },
+        "human_reference": {
+          "total_turns": 30,
+          "total_words": 230,
+          "avg_words_per_turn": 7.666666666666667,
+          "freqs": {
+            "anger": 0.008695652173913044,
+            "anticipation": 0.05217391304347826,
+            "disgust": 0.004347826086956522,
+            "fear": 0.021739130434782608,
+            "joy": 0.02608695652173913,
+            "sadness": 0.008695652173913044,
+            "surprise": 0.017391304347826087,
+            "trust": 0.0391304347826087,
+            "positive": 0.04782608695652174,
+            "negative": 0.013043478260869565
+          },
+          "top_matched_words": [
+            [
+              "long",
+              3
+            ],
+            [
+              "time",
+              3
+            ],
+            [
+              "break",
+              2
+            ],
+            [
+              "talk",
+              2
+            ],
+            [
+              "brother",
+              2
+            ],
+            [
+              "advice",
+              2
+            ],
+            [
+              "depressed",
+              1
+            ],
+            [
+              "wit",
+              1
+            ],
+            [
+              "quarantine",
+              1
+            ],
+            [
+              "personal",
+              1
+            ],
+            [
+              "friend",
+              1
+            ],
+            [
+              "happy",
+              1
+            ],
+            [
+              "swim",
+              1
+            ],
+            [
+              "ready",
+              1
+            ],
+            [
+              "wait",
+              1
+            ],
+            [
+              "true",
+              1
+            ],
+            [
+              "young",
+              1
+            ],
+            [
+              "marry",
+              1
+            ],
+            [
+              "bad",
+              1
+            ]
+          ]
+        },
+        "nrc": {
+          "per_category_dice": {
+            "anger": 0.0,
+            "anticipation": 75.6578947368421,
+            "disgust": 0.0,
+            "fear": 84.40366972477064,
+            "joy": 58.24345146379044,
+            "sadness": 70.7865168539326,
+            "surprise": 70.7865168539326,
+            "trust": 89.5813047711782,
+            "positive": 85.92684438933664,
+            "negative": 90.21479713603819
+          },
+          "mean_dice": 62.560099592982134
+        }
+      },
+      {
+        "source_index": 151,
+        "problem": "breakup with partner",
+        "situation": "there are me and my friend open some new company in my village. the company is run by one year than start the problem in partner ship. he is lie to me the account is not clear in every field so i will very anxiety with my partner",
+        "generated_sft": {
+          "total_turns": 18,
+          "total_words": 41,
+          "avg_words_per_turn": 2.2777777777777777,
+          "freqs": {
+            "anger": 0.04878048780487805,
+            "anticipation": 0.024390243902439025,
+            "disgust": 0.0,
+            "fear": 0.0975609756097561,
+            "joy": 0.024390243902439025,
+            "sadness": 0.0975609756097561,
+            "surprise": 0.0,
+            "trust": 0.024390243902439025,
+            "positive": 0.04878048780487805,
+            "negative": 0.0975609756097561
+          },
+          "top_matched_words": [
+            [
+              "depressed",
+              2
+            ],
+            [
+              "problem",
+              2
+            ],
+            [
+              "partner",
+              1
+            ],
+            [
+              "happy",
+              1
+            ]
+          ]
+        },
+        "human_reference": {
+          "total_turns": 11,
+          "total_words": 68,
+          "avg_words_per_turn": 6.181818181818182,
+          "freqs": {
+            "anger": 0.029411764705882353,
+            "anticipation": 0.029411764705882353,
+            "disgust": 0.014705882352941176,
+            "fear": 0.0,
+            "joy": 0.014705882352941176,
+            "sadness": 0.0,
+            "surprise": 0.014705882352941176,
+            "trust": 0.058823529411764705,
+            "positive": 0.04411764705882353,
+            "negative": 0.014705882352941176
+          },
+          "top_matched_words": [
+            [
+              "partner",
+              2
+            ],
+            [
+              "account",
+              2
+            ],
+            [
+              "cheat",
+              1
+            ],
+            [
+              "money",
+              1
+            ],
+            [
+              "time",
+              1
+            ],
+            [
+              "advice",
+              1
+            ]
+          ]
+        },
+        "nrc": {
+          "per_category_dice": {
+            "anger": 75.22935779816514,
+            "anticipation": 90.66666666666667,
+            "disgust": 0.0,
+            "fear": 0.0,
+            "joy": 75.22935779816514,
+            "sadness": 0.0,
+            "surprise": 0.0,
+            "trust": 58.620689655172406,
+            "positive": 94.98069498069499,
+            "negative": 26.198083067092647
+          },
+          "mean_dice": 42.0924849965957
+        }
+      },
+      {
+        "source_index": 108,
+        "problem": "problems with friends",
+        "situation": "One of my best friends I lived with moved out and screwed us over with the lease and her rent the DAY BEFORE rent was due and then blocked us on everything so that we couldn't ask her to  pay.",
+        "generated_sft": {
+          "total_turns": 20,
+          "total_words": 129,
+          "avg_words_per_turn": 6.45,
+          "freqs": {
+            "anger": 0.03875968992248062,
+            "anticipation": 0.046511627906976744,
+            "disgust": 0.015503875968992248,
+            "fear": 0.023255813953488372,
+            "joy": 0.046511627906976744,
+            "sadness": 0.03875968992248062,
+            "surprise": 0.03875968992248062,
+            "trust": 0.046511627906976744,
+            "positive": 0.05426356589147287,
+            "negative": 0.046511627906976744
+          },
+          "top_matched_words": [
+            [
+              "good",
+              3
+            ],
+            [
+              "upset",
+              2
+            ],
+            [
+              "friend",
+              1
+            ],
+            [
+              "money",
+              1
+            ],
+            [
+              "frustrate",
+              1
+            ],
+            [
+              "lawyer",
+              1
+            ],
+            [
+              "worry",
+              1
+            ],
+            [
+              "problem",
+              1
+            ],
+            [
+              "calm",
+              1
+            ],
+            [
+              "hope",
+              1
+            ]
+          ]
+        },
+        "human_reference": {
+          "total_turns": 13,
+          "total_words": 205,
+          "avg_words_per_turn": 15.76923076923077,
+          "freqs": {
+            "anger": 0.014634146341463415,
+            "anticipation": 0.04390243902439024,
+            "disgust": 0.014634146341463415,
+            "fear": 0.004878048780487805,
+            "joy": 0.06829268292682927,
+            "sadness": 0.03414634146341464,
+            "surprise": 0.02926829268292683,
+            "trust": 0.05365853658536585,
+            "positive": 0.07317073170731707,
+            "negative": 0.024390243902439025
+          },
+          "top_matched_words": [
+            [
+              "friend",
+              3
+            ],
+            [
+              "frustrate",
+              2
+            ],
+            [
+              "closure",
+              2
+            ],
+            [
+              "good",
+              2
+            ],
+            [
+              "pay",
+              1
+            ],
+            [
+              "pretty",
+              1
+            ],
+            [
+              "guess",
+              1
+            ],
+            [
+              "leave",
+              1
+            ],
+            [
+              "true",
+              1
+            ],
+            [
+              "negative",
+              1
+            ],
+            [
+              "feeling",
+              1
+            ],
+            [
+              "long",
+              1
+            ],
+            [
+              "focus",
+              1
+            ],
+            [
+              "joy",
+              1
+            ],
+            [
+              "compliment",
+              1
+            ],
+            [
+              "helpful",
+              1
+            ]
+          ]
+        },
+        "nrc": {
+          "per_category_dice": {
+            "anger": 54.81586402266289,
+            "anticipation": 97.11417816813048,
+            "disgust": 97.1141781681305,
+            "fear": 34.677419354838705,
+            "joy": 81.02766798418972,
+            "sadness": 93.67219917012449,
+            "surprise": 86.04780433574209,
+            "trust": 92.8652321630804,
+            "positive": 85.16320474777447,
+            "negative": 68.80000000000001
+          },
+          "mean_dice": 79.12977481146737
+        }
+      },
+      {
+        "source_index": 8,
+        "problem": "ongoing depression",
+        "situation": "Covid 20 is now in situation.This makes me fear.We couldnt predict our future.",
+        "generated_sft": {
+          "total_turns": 20,
+          "total_words": 64,
+          "avg_words_per_turn": 3.2,
+          "freqs": {
+            "anger": 0.03125,
+            "anticipation": 0.015625,
+            "disgust": 0.015625,
+            "fear": 0.03125,
+            "joy": 0.015625,
+            "sadness": 0.015625,
+            "surprise": 0.015625,
+            "trust": 0.03125,
+            "positive": 0.015625,
+            "negative": 0.046875
+          },
+          "top_matched_words": [
+            [
+              "good",
+              1
+            ],
+            [
+              "fear",
+              1
+            ],
+            [
+              "wear",
+              1
+            ],
+            [
+              "scar",
+              1
+            ]
+          ]
+        },
+        "human_reference": {
+          "total_turns": 12,
+          "total_words": 102,
+          "avg_words_per_turn": 8.5,
+          "freqs": {
+            "anger": 0.00980392156862745,
+            "anticipation": 0.0392156862745098,
+            "disgust": 0.00980392156862745,
+            "fear": 0.00980392156862745,
+            "joy": 0.029411764705882353,
+            "sadness": 0.00980392156862745,
+            "surprise": 0.0196078431372549,
+            "trust": 0.0392156862745098,
+            "positive": 0.06862745098039216,
+            "negative": 0.00980392156862745
+          },
+          "top_matched_words": [
+            [
+              "good",
+              2
+            ],
+            [
+              "vaccine",
+              2
+            ],
+            [
+              "time",
+              2
+            ],
+            [
+              "scar",
+              1
+            ],
+            [
+              "measure",
+              1
+            ],
+            [
+              "safe",
+              1
+            ],
+            [
+              "practice",
+              1
+            ],
+            [
+              "valuable",
+              1
+            ]
+          ]
+        },
+        "nrc": {
+          "per_category_dice": {
+            "anger": 47.76119402985074,
+            "anticipation": 56.98324022346368,
+            "disgust": 77.10843373493977,
+            "fear": 47.76119402985074,
+            "joy": 69.38775510204081,
+            "sadness": 77.10843373493977,
+            "surprise": 88.69565217391305,
+            "trust": 88.69565217391305,
+            "positive": 37.090909090909086,
+            "negative": 34.5945945945946
+          },
+          "mean_dice": 62.51870588884153
+        }
+      },
+      {
+        "source_index": 7,
+        "problem": "academic pressure",
+        "situation": "thinking about what classes are best to take in order to get a job",
+        "generated_sft": {
+          "total_turns": 25,
+          "total_words": 139,
+          "avg_words_per_turn": 5.56,
+          "freqs": {
+            "anger": 0.0,
+            "anticipation": 0.10071942446043165,
+            "disgust": 0.0,
+            "fear": 0.0,
+            "joy": 0.050359712230215826,
+            "sadness": 0.0,
+            "surprise": 0.050359712230215826,
+            "trust": 0.06474820143884892,
+            "positive": 0.07194244604316546,
+            "negative": 0.0
+          },
+          "top_matched_words": [
+            [
+              "good",
+              6
+            ],
+            [
+              "bye",
+              6
+            ],
+            [
+              "job",
+              1
+            ],
+            [
+              "hope",
+              1
+            ],
+            [
+              "law",
+              1
+            ],
+            [
+              "management",
+              1
+            ],
+            [
+              "choice",
+              1
+            ],
+            [
+              "start",
+              1
+            ]
+          ]
+        },
+        "human_reference": {
+          "total_turns": 17,
+          "total_words": 129,
+          "avg_words_per_turn": 7.588235294117647,
+          "freqs": {
+            "anger": 0.0,
+            "anticipation": 0.031007751937984496,
+            "disgust": 0.0,
+            "fear": 0.015503875968992248,
+            "joy": 0.007751937984496124,
+            "sadness": 0.015503875968992248,
+            "surprise": 0.007751937984496124,
+            "trust": 0.03875968992248062,
+            "positive": 0.03875968992248062,
+            "negative": 0.023255813953488372
+          },
+          "top_matched_words": [
+            [
+              "nervous",
+              1
+            ],
+            [
+              "university",
+              1
+            ],
+            [
+              "theory",
+              1
+            ],
+            [
+              "worried",
+              1
+            ],
+            [
+              "job",
+              1
+            ],
+            [
+              "economy",
+              1
+            ],
+            [
+              "pandemic",
+              1
+            ],
+            [
+              "excel",
+              1
+            ],
+            [
+              "academic",
+              1
+            ],
+            [
+              "professor",
+              1
+            ]
+          ]
+        },
+        "nrc": {
+          "per_category_dice": {
+            "anger": 100.0,
+            "anticipation": 47.07874682472482,
+            "disgust": 100.0,
+            "fear": 0.0,
+            "joy": 26.67946257197697,
+            "sadness": 0.0,
+            "surprise": 26.67946257197697,
+            "trust": 74.89224137931035,
+            "positive": 70.02518891687657,
+            "negative": 0.0
+          },
+          "mean_dice": 44.535510226486565
+        }
+      },
+      {
+        "source_index": 23,
+        "problem": "academic pressure",
+        "situation": "I'm in depression because my exam is near and i can't finish my studies",
+        "generated_sft": {
+          "total_turns": 17,
+          "total_words": 111,
+          "avg_words_per_turn": 6.529411764705882,
+          "freqs": {
+            "anger": 0.009009009009009009,
+            "anticipation": 0.0,
+            "disgust": 0.0,
+            "fear": 0.009009009009009009,
+            "joy": 0.0,
+            "sadness": 0.018018018018018018,
+            "surprise": 0.0,
+            "trust": 0.0,
+            "positive": 0.04504504504504504,
+            "negative": 0.018018018018018018
+          },
+          "top_matched_words": [
+            [
+              "study",
+              3
+            ],
+            [
+              "focus",
+              2
+            ],
+            [
+              "depression",
+              1
+            ],
+            [
+              "depressed",
+              1
+            ]
+          ]
+        },
+        "human_reference": {
+          "total_turns": 11,
+          "total_words": 89,
+          "avg_words_per_turn": 8.090909090909092,
+          "freqs": {
+            "anger": 0.0,
+            "anticipation": 0.02247191011235955,
+            "disgust": 0.0,
+            "fear": 0.0,
+            "joy": 0.011235955056179775,
+            "sadness": 0.011235955056179775,
+            "surprise": 0.011235955056179775,
+            "trust": 0.011235955056179775,
+            "positive": 0.02247191011235955,
+            "negative": 0.011235955056179775
+          },
+          "top_matched_words": [
+            [
+              "depression",
+              1
+            ],
+            [
+              "study",
+              1
+            ],
+            [
+              "catch",
+              1
+            ],
+            [
+              "confident",
+              1
+            ],
+            [
+              "time",
+              1
+            ],
+            [
+              "bye",
+              1
+            ]
+          ]
+        },
+        "nrc": {
+          "per_category_dice": {
+            "anger": 0.0,
+            "anticipation": 0.0,
+            "disgust": 100.0,
+            "fear": 0.0,
+            "joy": 0.0,
+            "sadness": 76.8166089965398,
+            "surprise": 0.0,
+            "trust": 0.0,
+            "positive": 66.56671664167916,
+            "negative": 76.8166089965398
+          },
+          "mean_dice": 32.01999346347587
+        }
+      },
+      {
+        "source_index": 55,
+        "problem": "breakup with partner",
+        "situation": "breaking up cause husband cheating",
+        "generated_sft": {
+          "total_turns": 25,
+          "total_words": 174,
+          "avg_words_per_turn": 6.96,
+          "freqs": {
+            "anger": 0.017241379310344827,
+            "anticipation": 0.034482758620689655,
+            "disgust": 0.022988505747126436,
+            "fear": 0.011494252873563218,
+            "joy": 0.028735632183908046,
+            "sadness": 0.017241379310344827,
+            "surprise": 0.034482758620689655,
+            "trust": 0.034482758620689655,
+            "positive": 0.04597701149425287,
+            "negative": 0.040229885057471264
+          },
+          "top_matched_words": [
+            [
+              "cheat",
+              2
+            ],
+            [
+              "break",
+              2
+            ],
+            [
+              "talk",
+              2
+            ],
+            [
+              "late",
+              1
+            ],
+            [
+              "flirt",
+              1
+            ],
+            [
+              "feeling",
+              1
+            ],
+            [
+              "distract",
+              1
+            ],
+            [
+              "good",
+              1
+            ],
+            [
+              "start",
+              1
+            ],
+            [
+              "suggest",
+              1
+            ],
+            [
+              "romance",
+              1
+            ],
+            [
+              "child",
+              1
+            ],
+            [
+              "boy",
+              1
+            ],
+            [
+              "understanding",
+              1
+            ]
+          ]
+        },
+        "human_reference": {
+          "total_turns": 12,
+          "total_words": 203,
+          "avg_words_per_turn": 16.916666666666668,
+          "freqs": {
+            "anger": 0.009852216748768473,
+            "anticipation": 0.014778325123152709,
+            "disgust": 0.009852216748768473,
+            "fear": 0.014778325123152709,
+            "joy": 0.029556650246305417,
+            "sadness": 0.024630541871921183,
+            "surprise": 0.019704433497536946,
+            "trust": 0.03940886699507389,
+            "positive": 0.04433497536945813,
+            "negative": 0.029556650246305417
+          },
+          "top_matched_words": [
+            [
+              "friend",
+              3
+            ],
+            [
+              "trust",
+              2
+            ],
+            [
+              "break",
+              1
+            ],
+            [
+              "suck",
+              1
+            ],
+            [
+              "funk",
+              1
+            ],
+            [
+              "cancel",
+              1
+            ],
+            [
+              "grow",
+              1
+            ],
+            [
+              "talk",
+              1
+            ],
+            [
+              "guess",
+              1
+            ],
+            [
+              "level",
+              1
+            ],
+            [
+              "time",
+              1
+            ],
+            [
+              "bad",
+              1
+            ],
+            [
+              "mutual",
+              1
+            ],
+            [
+              "marriage",
+              1
+            ],
+            [
+              "pity",
+              1
+            ],
+            [
+              "uncomfortable",
+              1
+            ],
+            [
+              "lose",
+              1
+            ],
+            [
+              "surprise",
+              1
+            ]
+          ]
+        },
+        "nrc": {
+          "per_category_dice": {
+            "anger": 72.72727272727273,
+            "anticipation": 60.0,
+            "disgust": 60.0,
+            "fear": 87.5,
+            "joy": 98.59154929577466,
+            "sadness": 82.35294117647058,
+            "surprise": 72.72727272727273,
+            "trust": 93.33333333333334,
+            "positive": 98.18181818181819,
+            "negative": 84.70588235294117
+          },
+          "mean_dice": 81.01200697948835
+        }
+      },
+      {
+        "source_index": 59,
+        "problem": "ongoing depression",
+        "situation": "I have had a very difficult time during this holiday season. I lost my job, and have experiences problems with my significant other. I sleep more than normal, and have been drinking heavily.",
+        "generated_sft": {
+          "total_turns": 20,
+          "total_words": 186,
+          "avg_words_per_turn": 9.3,
+          "freqs": {
+            "anger": 0.016129032258064516,
+            "anticipation": 0.053763440860215055,
+            "disgust": 0.005376344086021506,
+            "fear": 0.021505376344086023,
+            "joy": 0.03763440860215054,
+            "sadness": 0.016129032258064516,
+            "surprise": 0.03225806451612903,
+            "trust": 0.03225806451612903,
+            "positive": 0.06451612903225806,
+            "negative": 0.016129032258064516
+          },
+          "top_matched_words": [
+            [
+              "difficult",
+              2
+            ],
+            [
+              "time",
+              2
+            ],
+            [
+              "talk",
+              2
+            ],
+            [
+              "good",
+              2
+            ],
+            [
+              "lose",
+              1
+            ],
+            [
+              "job",
+              1
+            ],
+            [
+              "child",
+              1
+            ],
+            [
+              "young",
+              1
+            ],
+            [
+              "upset",
+              1
+            ],
+            [
+              "deal",
+              1
+            ],
+            [
+              "agreement",
+              1
+            ],
+            [
+              "depressed",
+              1
+            ],
+            [
+              "center",
+              1
+            ],
+            [
+              "hope",
+              1
+            ],
+            [
+              "holiday",
+              1
+            ],
+            [
+              "bye",
+              1
+            ]
+          ]
+        },
+        "human_reference": {
+          "total_turns": 22,
+          "total_words": 328,
+          "avg_words_per_turn": 14.909090909090908,
+          "freqs": {
+            "anger": 0.024390243902439025,
+            "anticipation": 0.036585365853658534,
+            "disgust": 0.012195121951219513,
+            "fear": 0.027439024390243903,
+            "joy": 0.036585365853658534,
+            "sadness": 0.03353658536585366,
+            "surprise": 0.024390243902439025,
+            "trust": 0.042682926829268296,
+            "positive": 0.07621951219512195,
+            "negative": 0.036585365853658534
+          },
+          "top_matched_words": [
+            [
+              "good",
+              5
+            ],
+            [
+              "job",
+              4
+            ],
+            [
+              "bad",
+              2
+            ],
+            [
+              "true",
+              2
+            ],
+            [
+              "start",
+              2
+            ],
+            [
+              "difficulty",
+              2
+            ],
+            [
+              "doctor",
+              2
+            ],
+            [
+              "helpful",
+              2
+            ],
+            [
+              "merry",
+              1
+            ],
+            [
+              "struggle",
+              1
+            ],
+            [
+              "real",
+              1
+            ],
+            [
+              "depression",
+              1
+            ],
+            [
+              "conflict",
+              1
+            ],
+            [
+              "thought",
+              1
+            ],
+            [
+              "escape",
+              1
+            ],
+            [
+              "lose",
+              1
+            ],
+            [
+              "lost",
+              1
+            ],
+            [
+              "income",
+              1
+            ],
+            [
+              "difficult",
+              1
+            ],
+            [
+              "frustrate",
+              1
+            ],
+            [
+              "break",
+              1
+            ],
+            [
+              "tremendously",
+              1
+            ],
+            [
+              "opportunity",
+              1
+            ],
+            [
+              "full",
+              1
+            ],
+            [
+              "pretty",
+              1
+            ]
+          ]
+        },
+        "nrc": {
+          "per_category_dice": {
+            "anger": 79.6116504854369,
+            "anticipation": 80.98693759071118,
+            "disgust": 61.194029850746276,
+            "fear": 87.87675820495646,
+            "joy": 98.58657243816253,
+            "sadness": 64.95049504950494,
+            "surprise": 86.11111111111111,
+            "trust": 86.08923884514435,
+            "positive": 91.68413696715582,
+            "negative": 61.19402985074627
+          },
+          "mean_dice": 79.8284960393676
+        }
+      },
+      {
+        "source_index": 129,
+        "problem": "job crisis",
+        "situation": "I'm sad that my job is not fulfilling and I feel like I am wasting my life.",
+        "generated_sft": {
+          "total_turns": 25,
+          "total_words": 177,
+          "avg_words_per_turn": 7.08,
+          "freqs": {
+            "anger": 0.0,
+            "anticipation": 0.07344632768361582,
+            "disgust": 0.005649717514124294,
+            "fear": 0.0,
+            "joy": 0.022598870056497175,
+            "sadness": 0.0,
+            "surprise": 0.01694915254237288,
+            "trust": 0.02824858757062147,
+            "positive": 0.03389830508474576,
+            "negative": 0.005649717514124294
+          },
+          "top_matched_words": [
+            [
+              "bye",
+              7
+            ],
+            [
+              "good",
+              3
+            ],
+            [
+              "happy",
+              1
+            ],
+            [
+              "job",
+              1
+            ],
+            [
+              "waste",
+              1
+            ],
+            [
+              "time",
+              1
+            ],
+            [
+              "school",
+              1
+            ],
+            [
+              "start",
+              1
+            ],
+            [
+              "community",
+              1
+            ]
+          ]
+        },
+        "human_reference": {
+          "total_turns": 12,
+          "total_words": 350,
+          "avg_words_per_turn": 29.166666666666668,
+          "freqs": {
+            "anger": 0.008571428571428572,
+            "anticipation": 0.02857142857142857,
+            "disgust": 0.008571428571428572,
+            "fear": 0.014285714285714285,
+            "joy": 0.022857142857142857,
+            "sadness": 0.03142857142857143,
+            "surprise": 0.03142857142857143,
+            "trust": 0.02,
+            "positive": 0.05714285714285714,
+            "negative": 0.045714285714285714
+          },
+          "top_matched_words": [
+            [
+              "job",
+              7
+            ],
+            [
+              "leave",
+              5
+            ],
+            [
+              "change",
+              3
+            ],
+            [
+              "reward",
+              2
+            ],
+            [
+              "good",
+              2
+            ],
+            [
+              "unhappy",
+              2
+            ],
+            [
+              "lazy",
+              2
+            ],
+            [
+              "shameful",
+              1
+            ],
+            [
+              "talk",
+              1
+            ],
+            [
+              "pointless",
+              1
+            ],
+            [
+              "maintenance",
+              1
+            ],
+            [
+              "glad",
+              1
+            ],
+            [
+              "lucky",
+              1
+            ],
+            [
+              "tough",
+              1
+            ],
+            [
+              "lack",
+              1
+            ],
+            [
+              "worth",
+              1
+            ],
+            [
+              "jump",
+              1
+            ],
+            [
+              "ship",
+              1
+            ],
+            [
+              "afraid",
+              1
+            ],
+            [
+              "bad",
+              1
+            ],
+            [
+              "friend",
+              1
+            ],
+            [
+              "catch",
+              1
+            ],
+            [
+              "ultimately",
+              1
+            ],
+            [
+              "management",
+              1
+            ],
+            [
+              "await",
+              1
+            ]
+          ]
+        },
+        "nrc": {
+          "per_category_dice": {
+            "anger": 0.0,
+            "anticipation": 56.0126582278481,
+            "disgust": 79.45516458569807,
+            "fear": 0.0,
+            "joy": 99.43181818181819,
+            "sadness": 0.0,
+            "surprise": 70.07007007007007,
+            "trust": 82.90398126463701,
+            "positive": 74.46808510638297,
+            "negative": 21.99874292897549
+          },
+          "mean_dice": 48.43405203654299
+        }
+      },
+      {
+        "source_index": 154,
+        "problem": "ongoing depression",
+        "situation": "I  am scared to leave my town, I got new job in California",
+        "generated_sft": {
+          "total_turns": 23,
+          "total_words": 133,
+          "avg_words_per_turn": 5.782608695652174,
+          "freqs": {
+            "anger": 0.015037593984962405,
+            "anticipation": 0.045112781954887216,
+            "disgust": 0.015037593984962405,
+            "fear": 0.015037593984962405,
+            "joy": 0.03759398496240601,
+            "sadness": 0.045112781954887216,
+            "surprise": 0.05263157894736842,
+            "trust": 0.03759398496240601,
+            "positive": 0.06766917293233082,
+            "negative": 0.045112781954887216
+          },
+          "top_matched_words": [
+            [
+              "leave",
+              4
+            ],
+            [
+              "bye",
+              3
+            ],
+            [
+              "good",
+              2
+            ],
+            [
+              "job",
+              2
+            ],
+            [
+              "friend",
+              2
+            ],
+            [
+              "scar",
+              2
+            ],
+            [
+              "offer",
+              1
+            ],
+            [
+              "talk",
+              1
+            ],
+            [
+              "hope",
+              1
+            ]
+          ]
+        },
+        "human_reference": {
+          "total_turns": 10,
+          "total_words": 138,
+          "avg_words_per_turn": 13.8,
+          "freqs": {
+            "anger": 0.014492753623188406,
+            "anticipation": 0.08695652173913043,
+            "disgust": 0.0,
+            "fear": 0.021739130434782608,
+            "joy": 0.10144927536231885,
+            "sadness": 0.043478260869565216,
+            "surprise": 0.028985507246376812,
+            "trust": 0.09420289855072464,
+            "positive": 0.13768115942028986,
+            "negative": 0.050724637681159424
+          },
+          "top_matched_words": [
+            [
+              "mother",
+              5
+            ],
+            [
+              "job",
+              5
+            ],
+            [
+              "friend",
+              3
+            ],
+            [
+              "father",
+              2
+            ],
+            [
+              "cash",
+              2
+            ],
+            [
+              "young",
+              2
+            ],
+            [
+              "child",
+              1
+            ],
+            [
+              "good",
+              1
+            ],
+            [
+              "anxious",
+              1
+            ],
+            [
+              "leave",
+              1
+            ]
+          ]
+        },
+        "nrc": {
+          "per_category_dice": {
+            "anger": 98.1549815498155,
+            "anticipation": 68.31683168316832,
+            "disgust": 0.0,
+            "fear": 81.77777777777777,
+            "joy": 54.075235109717866,
+            "sadness": 98.1549815498155,
+            "surprise": 71.02803738317756,
+            "trust": 57.048367093840426,
+            "positive": 65.90607588219687,
+            "negative": 94.14440022740193
+          },
+          "mean_dice": 68.86066882569118
+        }
+      },
+      {
+        "source_index": 192,
+        "problem": "academic pressure",
+        "situation": "i don't understand the course",
+        "generated_sft": {
+          "total_turns": 20,
+          "total_words": 66,
+          "avg_words_per_turn": 3.3,
+          "freqs": {
+            "anger": 0.015151515151515152,
+            "anticipation": 0.06060606060606061,
+            "disgust": 0.015151515151515152,
+            "fear": 0.015151515151515152,
+            "joy": 0.015151515151515152,
+            "sadness": 0.015151515151515152,
+            "surprise": 0.015151515151515152,
+            "trust": 0.015151515151515152,
+            "positive": 0.015151515151515152,
+            "negative": 0.015151515151515152
+          },
+          "top_matched_words": [
+            [
+              "bye",
+              3
+            ],
+            [
+              "bad",
+              1
+            ],
+            [
+              "good",
+              1
+            ]
+          ]
+        },
+        "human_reference": {
+          "total_turns": 10,
+          "total_words": 85,
+          "avg_words_per_turn": 8.5,
+          "freqs": {
+            "anger": 0.011764705882352941,
+            "anticipation": 0.011764705882352941,
+            "disgust": 0.011764705882352941,
+            "fear": 0.023529411764705882,
+            "joy": 0.011764705882352941,
+            "sadness": 0.011764705882352941,
+            "surprise": 0.0,
+            "trust": 0.023529411764705882,
+            "positive": 0.011764705882352941,
+            "negative": 0.023529411764705882
+          },
+          "top_matched_words": [
+            [
+              "friend",
+              1
+            ],
+            [
+              "anxious",
+              1
+            ],
+            [
+              "scar",
+              1
+            ],
+            [
+              "advice",
+              1
+            ]
+          ]
+        },
+        "nrc": {
+          "per_category_dice": {
+            "anger": 87.41721854304636,
+            "anticipation": 32.51231527093596,
+            "disgust": 87.41721854304636,
+            "fear": 78.3410138248848,
+            "joy": 87.41721854304636,
+            "sadness": 87.41721854304636,
+            "surprise": 0.0,
+            "trust": 78.3410138248848,
+            "positive": 87.41721854304636,
+            "negative": 78.3410138248848
+          },
+          "mean_dice": 70.46214494608222
+        }
+      },
+      {
+        "source_index": 143,
+        "problem": "ongoing depression",
+        "situation": "Time of the year when family is not around",
+        "generated_sft": {
+          "total_turns": 24,
+          "total_words": 80,
+          "avg_words_per_turn": 3.3333333333333335,
+          "freqs": {
+            "anger": 0.0125,
+            "anticipation": 0.0625,
+            "disgust": 0.0,
+            "fear": 0.0375,
+            "joy": 0.0125,
+            "sadness": 0.025,
+            "surprise": 0.025,
+            "trust": 0.0125,
+            "positive": 0.0125,
+            "negative": 0.025
+          },
+          "top_matched_words": [
+            [
+              "time",
+              2
+            ],
+            [
+              "guess",
+              1
+            ],
+            [
+              "depress",
+              1
+            ],
+            [
+              "depressed",
+              1
+            ],
+            [
+              "watch",
+              1
+            ],
+            [
+              "good",
+              1
+            ],
+            [
+              "bye",
+              1
+            ]
+          ]
+        },
+        "human_reference": {
+          "total_turns": 26,
+          "total_words": 173,
+          "avg_words_per_turn": 6.653846153846154,
+          "freqs": {
+            "anger": 0.005780346820809248,
+            "anticipation": 0.04046242774566474,
+            "disgust": 0.005780346820809248,
+            "fear": 0.011560693641618497,
+            "joy": 0.028901734104046242,
+            "sadness": 0.011560693641618497,
+            "surprise": 0.005780346820809248,
+            "trust": 0.017341040462427744,
+            "positive": 0.023121387283236993,
+            "negative": 0.03468208092485549
+          },
+          "top_matched_words": [
+            [
+              "start",
+              3
+            ],
+            [
+              "virus",
+              3
+            ],
+            [
+              "kind",
+              1
+            ],
+            [
+              "holiday",
+              1
+            ],
+            [
+              "loneliness",
+              1
+            ],
+            [
+              "beach",
+              1
+            ],
+            [
+              "cold",
+              1
+            ],
+            [
+              "grow",
+              1
+            ],
+            [
+              "bad",
+              1
+            ],
+            [
+              "plan",
+              1
+            ],
+            [
+              "good",
+              1
+            ]
+          ]
+        },
+        "nrc": {
+          "per_category_dice": {
+            "anger": 63.24110671936758,
+            "anticipation": 78.59649122807018,
+            "disgust": 0.0,
+            "fear": 47.1281296023564,
+            "joy": 60.38394415357767,
+            "sadness": 63.24110671936758,
+            "surprise": 37.558685446009385,
+            "trust": 83.77723970944311,
+            "positive": 70.18255578093306,
+            "negative": 83.77723970944311
+          },
+          "mean_dice": 58.78864990685681
+        }
+      },
+      {
+        "source_index": 50,
+        "problem": "job crisis",
+        "situation": "I went to my family location, when corona started, from my job location, on the basis of instruction from authorities. When I returned after some months, I was not taken back. Now I am in a critical situation to seek another job, pandemic slow down.",
+        "generated_sft": {
+          "total_turns": 21,
+          "total_words": 111,
+          "avg_words_per_turn": 5.285714285714286,
+          "freqs": {
+            "anger": 0.0,
+            "anticipation": 0.036036036036036036,
+            "disgust": 0.0,
+            "fear": 0.02702702702702703,
+            "joy": 0.036036036036036036,
+            "sadness": 0.009009009009009009,
+            "surprise": 0.009009009009009009,
+            "trust": 0.02702702702702703,
+            "positive": 0.06306306306306306,
+            "negative": 0.009009009009009009
+          },
+          "top_matched_words": [
+            [
+              "job",
+              3
+            ],
+            [
+              "difficult",
+              2
+            ],
+            [
+              "pay",
+              2
+            ],
+            [
+              "good",
+              1
+            ],
+            [
+              "pandemic",
+              1
+            ],
+            [
+              "result",
+              1
+            ],
+            [
+              "love",
+              1
+            ]
+          ]
+        },
+        "human_reference": {
+          "total_turns": 13,
+          "total_words": 303,
+          "avg_words_per_turn": 23.307692307692307,
+          "freqs": {
+            "anger": 0.0033003300330033004,
+            "anticipation": 0.036303630363036306,
+            "disgust": 0.0033003300330033004,
+            "fear": 0.019801980198019802,
+            "joy": 0.0165016501650165,
+            "sadness": 0.0297029702970297,
+            "surprise": 0.019801980198019802,
+            "trust": 0.0231023102310231,
+            "positive": 0.0594059405940594,
+            "negative": 0.036303630363036306
+          },
+          "top_matched_words": [
+            [
+              "job",
+              8
+            ],
+            [
+              "pandemic",
+              3
+            ],
+            [
+              "good",
+              3
+            ],
+            [
+              "time",
+              3
+            ],
+            [
+              "worry",
+              2
+            ],
+            [
+              "seek",
+              1
+            ],
+            [
+              "lose",
+              1
+            ],
+            [
+              "mar",
+              1
+            ],
+            [
+              "related",
+              1
+            ],
+            [
+              "management",
+              1
+            ],
+            [
+              "pick",
+              1
+            ],
+            [
+              "late",
+              1
+            ],
+            [
+              "hope",
+              1
+            ],
+            [
+              "contact",
+              1
+            ],
+            [
+              "friend",
+              1
+            ],
+            [
+              "worried",
+              1
+            ],
+            [
+              "wait",
+              1
+            ],
+            [
+              "discussion",
+              1
+            ],
+            [
+              "clarify",
+              1
+            ],
+            [
+              "leave",
+              1
+            ]
+          ]
+        },
+        "nrc": {
+          "per_category_dice": {
+            "anger": 0.0,
+            "anticipation": 99.63008631319359,
+            "disgust": 0.0,
+            "fear": 84.57142857142857,
+            "joy": 62.81833616298811,
+            "sadness": 46.543778801843324,
+            "surprise": 62.538699690402474,
+            "trust": 92.17081850533808,
+            "positive": 97.01383831026948,
+            "negative": 39.76377952755906
+          },
+          "mean_dice": 58.505076588302266
+        }
+      },
+      {
+        "source_index": 166,
+        "problem": "job crisis",
+        "situation": "I am afraid that I will be out of work after the Christmas vacation. I work for a small company and they were counting on the new stimulus funding.",
+        "generated_sft": {
+          "total_turns": 17,
+          "total_words": 120,
+          "avg_words_per_turn": 7.0588235294117645,
+          "freqs": {
+            "anger": 0.016666666666666666,
+            "anticipation": 0.03333333333333333,
+            "disgust": 0.008333333333333333,
+            "fear": 0.03333333333333333,
+            "joy": 0.008333333333333333,
+            "sadness": 0.041666666666666664,
+            "surprise": 0.016666666666666666,
+            "trust": 0.008333333333333333,
+            "positive": 0.025,
+            "negative": 0.058333333333333334
+          },
+          "top_matched_words": [
+            [
+              "worry",
+              2
+            ],
+            [
+              "stress",
+              1
+            ],
+            [
+              "lose",
+              1
+            ],
+            [
+              "job",
+              1
+            ],
+            [
+              "small",
+              1
+            ],
+            [
+              "struggle",
+              1
+            ],
+            [
+              "tough",
+              1
+            ],
+            [
+              "time",
+              1
+            ],
+            [
+              "good",
+              1
+            ],
+            [
+              "vaccine",
+              1
+            ]
+          ]
+        },
+        "human_reference": {
+          "total_turns": 15,
+          "total_words": 255,
+          "avg_words_per_turn": 17.0,
+          "freqs": {
+            "anger": 0.00784313725490196,
+            "anticipation": 0.050980392156862744,
+            "disgust": 0.00784313725490196,
+            "fear": 0.011764705882352941,
+            "joy": 0.050980392156862744,
+            "sadness": 0.011764705882352941,
+            "surprise": 0.0196078431372549,
+            "trust": 0.043137254901960784,
+            "positive": 0.07058823529411765,
+            "negative": 0.011764705882352941
+          },
+          "top_matched_words": [
+            [
+              "good",
+              3
+            ],
+            [
+              "job",
+              2
+            ],
+            [
+              "save",
+              2
+            ],
+            [
+              "start",
+              2
+            ],
+            [
+              "time",
+              2
+            ],
+            [
+              "worried",
+              1
+            ],
+            [
+              "lose",
+              1
+            ],
+            [
+              "pay",
+              1
+            ],
+            [
+              "afford",
+              1
+            ],
+            [
+              "happen",
+              1
+            ],
+            [
+              "hate",
+              1
+            ],
+            [
+              "tomorrow",
+              1
+            ],
+            [
+              "favorite",
+              1
+            ],
+            [
+              "god",
+              1
+            ],
+            [
+              "deal",
+              1
+            ],
+            [
+              "working",
+              1
+            ],
+            [
+              "love",
+              1
+            ],
+            [
+              "glad",
+              1
+            ],
+            [
+              "kind",
+              1
+            ],
+            [
+              "word",
+              1
+            ],
+            [
+              "merry",
+              1
+            ]
+          ]
+        },
+        "nrc": {
+          "per_category_dice": {
+            "anger": 64.0,
+            "anticipation": 79.06976744186046,
+            "disgust": 96.96969696969698,
+            "fear": 52.17391304347826,
+            "joy": 28.09917355371901,
+            "sadness": 44.03669724770643,
+            "surprise": 91.8918918918919,
+            "trust": 32.38095238095238,
+            "positive": 52.307692307692314,
+            "negative": 33.56643356643357
+          },
+          "mean_dice": 57.44962184034313
+        }
+      },
+      {
+        "source_index": 184,
+        "problem": "ongoing depression",
+        "situation": "My son has bipolar disorder and he is only 9. He has delusions and has lost his mind for a month now.  He is in the hospital and I am terrified he won't get it back. He has delusions and I'm worried.",
+        "generated_sft": {
+          "total_turns": 19,
+          "total_words": 119,
+          "avg_words_per_turn": 6.2631578947368425,
+          "freqs": {
+            "anger": 0.01680672268907563,
+            "anticipation": 0.08403361344537816,
+            "disgust": 0.008403361344537815,
+            "fear": 0.03361344537815126,
+            "joy": 0.04201680672268908,
+            "sadness": 0.025210084033613446,
+            "surprise": 0.03361344537815126,
+            "trust": 0.05042016806722689,
+            "positive": 0.05042016806722689,
+            "negative": 0.03361344537815126
+          },
+          "top_matched_words": [
+            [
+              "bye",
+              6
+            ],
+            [
+              "good",
+              4
+            ],
+            [
+              "worried",
+              1
+            ],
+            [
+              "disorder",
+              1
+            ],
+            [
+              "delusional",
+              1
+            ],
+            [
+              "hospital",
+              1
+            ],
+            [
+              "scar",
+              1
+            ],
+            [
+              "doctor",
+              1
+            ],
+            [
+              "daughter",
+              1
+            ]
+          ]
+        },
+        "human_reference": {
+          "total_turns": 13,
+          "total_words": 192,
+          "avg_words_per_turn": 14.76923076923077,
+          "freqs": {
+            "anger": 0.020833333333333332,
+            "anticipation": 0.0625,
+            "disgust": 0.015625,
+            "fear": 0.036458333333333336,
+            "joy": 0.041666666666666664,
+            "sadness": 0.03125,
+            "surprise": 0.020833333333333332,
+            "trust": 0.036458333333333336,
+            "positive": 0.057291666666666664,
+            "negative": 0.03125
+          },
+          "top_matched_words": [
+            [
+              "time",
+              3
+            ],
+            [
+              "watch",
+              2
+            ],
+            [
+              "ill",
+              1
+            ],
+            [
+              "good",
+              1
+            ],
+            [
+              "scar",
+              1
+            ],
+            [
+              "eat",
+              1
+            ],
+            [
+              "bad",
+              1
+            ],
+            [
+              "church",
+              1
+            ],
+            [
+              "delusion",
+              1
+            ],
+            [
+              "worried",
+              1
+            ],
+            [
+              "long",
+              1
+            ],
+            [
+              "strength",
+              1
+            ],
+            [
+              "comfort",
+              1
+            ],
+            [
+              "hobby",
+              1
+            ],
+            [
+              "child",
+              1
+            ],
+            [
+              "disability",
+              1
+            ],
+            [
+              "guess",
+              1
+            ],
+            [
+              "pray",
+              1
+            ],
+            [
+              "miracle",
+              1
+            ],
+            [
+              "contact",
+              1
+            ],
+            [
+              "helpful",
+              1
+            ]
+          ]
+        },
+        "nrc": {
+          "per_category_dice": {
+            "anger": 89.30232558139535,
+            "anticipation": 85.30465949820788,
+            "disgust": 69.94535519125684,
+            "fear": 95.94003747657713,
+            "joy": 99.58158995815897,
+            "sadness": 89.30232558139535,
+            "surprise": 76.5273311897106,
+            "trust": 83.9294710327456,
+            "positive": 93.62047947988621,
+            "negative": 96.35627530364374
+          },
+          "mean_dice": 87.98098502929777
+        }
+      },
+      {
+        "source_index": 107,
+        "problem": "job crisis",
+        "situation": "I've been so blessed to have such a great job but thanks to Corona, my works has come to a screeching halt.  I'm so anxious because I don't know when my next check will be or for how much.  The pressure and stress is almost too much.",
+        "generated_sft": {
+          "total_turns": 23,
+          "total_words": 150,
+          "avg_words_per_turn": 6.521739130434782,
+          "freqs": {
+            "anger": 0.006666666666666667,
+            "anticipation": 0.04666666666666667,
+            "disgust": 0.0,
+            "fear": 0.013333333333333334,
+            "joy": 0.02666666666666667,
+            "sadness": 0.0,
+            "surprise": 0.02,
+            "trust": 0.02666666666666667,
+            "positive": 0.02666666666666667,
+            "negative": 0.02
+          },
+          "top_matched_words": [
+            [
+              "bye",
+              4
+            ],
+            [
+              "hope",
+              3
+            ],
+            [
+              "stress",
+              1
+            ],
+            [
+              "afraid",
+              1
+            ],
+            [
+              "aggressive",
+              1
+            ],
+            [
+              "friend",
+              1
+            ]
+          ]
+        },
+        "human_reference": {
+          "total_turns": 12,
+          "total_words": 447,
+          "avg_words_per_turn": 37.25,
+          "freqs": {
+            "anger": 0.006711409395973154,
+            "anticipation": 0.02237136465324385,
+            "disgust": 0.0,
+            "fear": 0.008948545861297539,
+            "joy": 0.03355704697986577,
+            "sadness": 0.017897091722595078,
+            "surprise": 0.013422818791946308,
+            "trust": 0.040268456375838924,
+            "positive": 0.05592841163310962,
+            "negative": 0.017897091722595078
+          },
+          "top_matched_words": [
+            [
+              "word",
+              3
+            ],
+            [
+              "kind",
+              3
+            ],
+            [
+              "true",
+              2
+            ],
+            [
+              "information",
+              2
+            ],
+            [
+              "hopeful",
+              2
+            ],
+            [
+              "time",
+              2
+            ],
+            [
+              "stress",
+              1
+            ],
+            [
+              "hit",
+              1
+            ],
+            [
+              "worried",
+              1
+            ],
+            [
+              "hospital",
+              1
+            ],
+            [
+              "hire",
+              1
+            ],
+            [
+              "hope",
+              1
+            ],
+            [
+              "wonderful",
+              1
+            ],
+            [
+              "talk",
+              1
+            ],
+            [
+              "anxiety",
+              1
+            ],
+            [
+              "level",
+              1
+            ],
+            [
+              "amaze",
+              1
+            ],
+            [
+              "case",
+              1
+            ],
+            [
+              "pay",
+              1
+            ],
+            [
+              "overwhelmed",
+              1
+            ],
+            [
+              "tough",
+              1
+            ],
+            [
+              "meditate",
+              1
+            ],
+            [
+              "music",
+              1
+            ],
+            [
+              "love",
+              1
+            ],
+            [
+              "shot",
+              1
+            ]
+          ]
+        },
+        "nrc": {
+          "per_category_dice": {
+            "anger": 99.66555183946488,
+            "anticipation": 64.80881399870383,
+            "disgust": 100.0,
+            "fear": 80.32128514056225,
+            "joy": 88.5586924219911,
+            "sadness": 0.0,
+            "surprise": 80.32128514056225,
+            "trust": 79.67914438502675,
+            "positive": 64.57204767063922,
+            "negative": 94.45100354191264
+          },
+          "mean_dice": 75.2377824138863
+        }
+      },
+      {
+        "source_index": 56,
+        "problem": "job crisis",
+        "situation": "Constant feeling that I might be laid off. I really like my job and it pays good. I have a family and cannot afford to lose job. It will be super hard for me to find new job. I just never know then and if I get laid off. I work in cruise industry and it has been few tough months.",
+        "generated_sft": {
+          "total_turns": 22,
+          "total_words": 193,
+          "avg_words_per_turn": 8.772727272727273,
+          "freqs": {
+            "anger": 0.015544041450777202,
+            "anticipation": 0.025906735751295335,
+            "disgust": 0.015544041450777202,
+            "fear": 0.02072538860103627,
+            "joy": 0.015544041450777202,
+            "sadness": 0.025906735751295335,
+            "surprise": 0.015544041450777202,
+            "trust": 0.010362694300518135,
+            "positive": 0.05181347150259067,
+            "negative": 0.031088082901554404
+          },
+          "top_matched_words": [
+            [
+              "job",
+              7
+            ],
+            [
+              "scar",
+              2
+            ],
+            [
+              "ship",
+              1
+            ],
+            [
+              "lose",
+              1
+            ],
+            [
+              "mortgage",
+              1
+            ],
+            [
+              "tough",
+              1
+            ],
+            [
+              "time",
+              1
+            ],
+            [
+              "leave",
+              1
+            ],
+            [
+              "salary",
+              1
+            ],
+            [
+              "stress",
+              1
+            ],
+            [
+              "merry",
+              1
+            ],
+            [
+              "bye",
+              1
+            ],
+            [
+              "good",
+              1
+            ]
+          ]
+        },
+        "human_reference": {
+          "total_turns": 12,
+          "total_words": 157,
+          "avg_words_per_turn": 13.083333333333334,
+          "freqs": {
+            "anger": 0.006369426751592357,
+            "anticipation": 0.10191082802547771,
+            "disgust": 0.0,
+            "fear": 0.025477707006369428,
+            "joy": 0.044585987261146494,
+            "sadness": 0.025477707006369428,
+            "surprise": 0.044585987261146494,
+            "trust": 0.050955414012738856,
+            "positive": 0.07006369426751592,
+            "negative": 0.03821656050955414
+          },
+          "top_matched_words": [
+            [
+              "plan",
+              3
+            ],
+            [
+              "deal",
+              2
+            ],
+            [
+              "unknown",
+              2
+            ],
+            [
+              "start",
+              2
+            ],
+            [
+              "good",
+              2
+            ],
+            [
+              "tough",
+              1
+            ],
+            [
+              "worry",
+              1
+            ],
+            [
+              "job",
+              1
+            ],
+            [
+              "constantly",
+              1
+            ],
+            [
+              "guess",
+              1
+            ],
+            [
+              "time",
+              1
+            ],
+            [
+              "create",
+              1
+            ],
+            [
+              "agree",
+              1
+            ],
+            [
+              "case",
+              1
+            ],
+            [
+              "expect",
+              1
+            ],
+            [
+              "money",
+              1
+            ],
+            [
+              "extra",
+              1
+            ],
+            [
+              "income",
+              1
+            ]
+          ]
+        },
+        "nrc": {
+          "per_category_dice": {
+            "anger": 58.13253012048194,
+            "anticipation": 40.53705138135811,
+            "disgust": 0.0,
+            "fear": 89.71428571428572,
+            "joy": 51.70142700329309,
+            "sadness": 99.165061014772,
+            "surprise": 51.70142700329309,
+            "trust": 33.79978471474704,
+            "positive": 85.02572434335228,
+            "negative": 89.71428571428572
+          },
+          "mean_dice": 59.949157700986895
+        }
+      },
+      {
+        "source_index": 114,
+        "problem": "ongoing depression",
+        "situation": "I've been really struggling lately with how much everything has changed during the pandemic. the holidays don't feel the same",
+        "generated_sft": {
+          "total_turns": 21,
+          "total_words": 100,
+          "avg_words_per_turn": 4.761904761904762,
+          "freqs": {
+            "anger": 0.0,
+            "anticipation": 0.02,
+            "disgust": 0.0,
+            "fear": 0.01,
+            "joy": 0.01,
+            "sadness": 0.01,
+            "surprise": 0.01,
+            "trust": 0.0,
+            "positive": 0.01,
+            "negative": 0.01
+          },
+          "top_matched_words": [
+            [
+              "depress",
+              1
+            ],
+            [
+              "holiday",
+              1
+            ],
+            [
+              "mystery",
+              1
+            ]
+          ]
+        },
+        "human_reference": {
+          "total_turns": 13,
+          "total_words": 264,
+          "avg_words_per_turn": 20.307692307692307,
+          "freqs": {
+            "anger": 0.011363636363636364,
+            "anticipation": 0.045454545454545456,
+            "disgust": 0.007575757575757576,
+            "fear": 0.022727272727272728,
+            "joy": 0.026515151515151516,
+            "sadness": 0.03787878787878788,
+            "surprise": 0.003787878787878788,
+            "trust": 0.026515151515151516,
+            "positive": 0.041666666666666664,
+            "negative": 0.041666666666666664
+          },
+          "top_matched_words": [
+            [
+              "holiday",
+              3
+            ],
+            [
+              "pandemic",
+              2
+            ],
+            [
+              "forward",
+              2
+            ],
+            [
+              "bad",
+              2
+            ],
+            [
+              "cold",
+              2
+            ],
+            [
+              "time",
+              2
+            ],
+            [
+              "depress",
+              1
+            ],
+            [
+              "joy",
+              1
+            ],
+            [
+              "fact",
+              1
+            ],
+            [
+              "restrict",
+              1
+            ],
+            [
+              "long",
+              1
+            ],
+            [
+              "ready",
+              1
+            ],
+            [
+              "improve",
+              1
+            ],
+            [
+              "usual",
+              1
+            ],
+            [
+              "friend",
+              1
+            ],
+            [
+              "anxiety",
+              1
+            ],
+            [
+              "good",
+              1
+            ],
+            [
+              "dark",
+              1
+            ],
+            [
+              "fall",
+              1
+            ],
+            [
+              "depression",
+              1
+            ],
+            [
+              "start",
+              1
+            ],
+            [
+              "depend",
+              1
+            ],
+            [
+              "routine",
+              1
+            ]
+          ]
+        },
+        "nrc": {
+          "per_category_dice": {
+            "anger": 0.0,
+            "anticipation": 61.11111111111111,
+            "disgust": 0.0,
+            "fear": 61.11111111111111,
+            "joy": 54.77178423236515,
+            "sadness": 41.77215189873418,
+            "surprise": 54.94505494505495,
+            "trust": 0.0,
+            "positive": 38.70967741935484,
+            "negative": 38.70967741935484
+          },
+          "mean_dice": 35.11305681370862
+        }
+      },
+      {
+        "source_index": 150,
+        "problem": "academic pressure",
+        "situation": "Distance learning is difficult. I'm having trouble with school and my grades seem to be dropping.",
+        "generated_sft": {
+          "total_turns": 19,
+          "total_words": 105,
+          "avg_words_per_turn": 5.526315789473684,
+          "freqs": {
+            "anger": 0.0,
+            "anticipation": 0.02857142857142857,
+            "disgust": 0.0,
+            "fear": 0.0,
+            "joy": 0.009523809523809525,
+            "sadness": 0.0,
+            "surprise": 0.009523809523809525,
+            "trust": 0.02857142857142857,
+            "positive": 0.0380952380952381,
+            "negative": 0.01904761904761905
+          },
+          "top_matched_words": [
+            [
+              "stress",
+              2
+            ],
+            [
+              "time",
+              2
+            ],
+            [
+              "school",
+              2
+            ],
+            [
+              "study",
+              1
+            ],
+            [
+              "encouragement",
+              1
+            ],
+            [
+              "rest",
+              1
+            ],
+            [
+              "good",
+              1
+            ]
+          ]
+        },
+        "human_reference": {
+          "total_turns": 11,
+          "total_words": 326,
+          "avg_words_per_turn": 29.636363636363637,
+          "freqs": {
+            "anger": 0.006134969325153374,
+            "anticipation": 0.03374233128834356,
+            "disgust": 0.006134969325153374,
+            "fear": 0.024539877300613498,
+            "joy": 0.02147239263803681,
+            "sadness": 0.012269938650306749,
+            "surprise": 0.015337423312883436,
+            "trust": 0.03987730061349693,
+            "positive": 0.06748466257668712,
+            "negative": 0.03680981595092025
+          },
+          "top_matched_words": [
+            [
+              "learn",
+              5
+            ],
+            [
+              "anxious",
+              2
+            ],
+            [
+              "school",
+              2
+            ],
+            [
+              "afraid",
+              2
+            ],
+            [
+              "hope",
+              2
+            ],
+            [
+              "good",
+              2
+            ],
+            [
+              "difficult",
+              1
+            ],
+            [
+              "teacher",
+              1
+            ],
+            [
+              "lesson",
+              1
+            ],
+            [
+              "instruction",
+              1
+            ],
+            [
+              "slip",
+              1
+            ],
+            [
+              "tired",
+              1
+            ],
+            [
+              "ready",
+              1
+            ],
+            [
+              "minimize",
+              1
+            ],
+            [
+              "option",
+              1
+            ],
+            [
+              "reason",
+              1
+            ],
+            [
+              "vaccine",
+              1
+            ],
+            [
+              "talk",
+              1
+            ],
+            [
+              "doctor",
+              1
+            ],
+            [
+              "pretty",
+              1
+            ],
+            [
+              "gross",
+              1
+            ],
+            [
+              "worried",
+              1
+            ],
+            [
+              "bad",
+              1
+            ],
+            [
+              "hurt",
+              1
+            ],
+            [
+              "healthy",
+              1
+            ]
+          ]
+        },
+        "nrc": {
+          "per_category_dice": {
+            "anger": 0.0,
+            "anticipation": 91.70182841068917,
+            "disgust": 0.0,
+            "fear": 0.0,
+            "joy": 61.45146088595664,
+            "sadness": 0.0,
+            "surprise": 76.61574618096357,
+            "trust": 83.48271446862996,
+            "positive": 72.16380741560599,
+            "negative": 68.2008368200837
+          },
+          "mean_dice": 45.3616394181929
+        }
+      },
+      {
+        "source_index": 71,
+        "problem": "problems with friends",
+        "situation": "This pandemic has me depressed everyday and the drugs are not helping, before something else happens to me or I do something stupid, help.....",
+        "generated_sft": {
+          "total_turns": 20,
+          "total_words": 145,
+          "avg_words_per_turn": 7.25,
+          "freqs": {
+            "anger": 0.027586206896551724,
+            "anticipation": 0.013793103448275862,
+            "disgust": 0.013793103448275862,
+            "fear": 0.034482758620689655,
+            "joy": 0.013793103448275862,
+            "sadness": 0.041379310344827586,
+            "surprise": 0.006896551724137931,
+            "trust": 0.013793103448275862,
+            "positive": 0.020689655172413793,
+            "negative": 0.04827586206896552
+          },
+          "top_matched_words": [
+            [
+              "lonely",
+              2
+            ],
+            [
+              "good",
+              1
+            ],
+            [
+              "depressed",
+              1
+            ],
+            [
+              "hurt",
+              1
+            ],
+            [
+              "pain",
+              1
+            ],
+            [
+              "talk",
+              1
+            ],
+            [
+              "cold",
+              1
+            ],
+            [
+              "enjoy",
+              1
+            ],
+            [
+              "funk",
+              1
+            ]
+          ]
+        },
+        "human_reference": {
+          "total_turns": 12,
+          "total_words": 184,
+          "avg_words_per_turn": 15.333333333333334,
+          "freqs": {
+            "anger": 0.0,
+            "anticipation": 0.02717391304347826,
+            "disgust": 0.0,
+            "fear": 0.016304347826086956,
+            "joy": 0.005434782608695652,
+            "sadness": 0.016304347826086956,
+            "surprise": 0.005434782608695652,
+            "trust": 0.021739130434782608,
+            "positive": 0.03804347826086957,
+            "negative": 0.021739130434782608
+          },
+          "top_matched_words": [
+            [
+              "time",
+              2
+            ],
+            [
+              "talk",
+              2
+            ],
+            [
+              "good",
+              1
+            ],
+            [
+              "depression",
+              1
+            ],
+            [
+              "change",
+              1
+            ],
+            [
+              "expert",
+              1
+            ],
+            [
+              "system",
+              1
+            ],
+            [
+              "doctor",
+              1
+            ],
+            [
+              "problem",
+              1
+            ],
+            [
+              "patient",
+              1
+            ],
+            [
+              "cry",
+              1
+            ],
+            [
+              "daily",
+              1
+            ],
+            [
+              "harm",
+              1
+            ],
+            [
+              "working",
+              1
+            ]
+          ]
+        },
+        "nrc": {
+          "per_category_dice": {
+            "anger": 0.0,
+            "anticipation": 67.33760292772187,
+            "disgust": 0.0,
+            "fear": 64.20664206642066,
+            "joy": 56.53021442495126,
+            "sadness": 56.53021442495126,
+            "surprise": 88.14589665653494,
+            "trust": 77.63713080168776,
+            "positive": 70.45309508615189,
+            "negative": 62.098501070663815
+          },
+          "mean_dice": 54.29392974590835
+        }
+      },
+      {
+        "source_index": 1,
+        "problem": "job crisis",
+        "situation": "I have a co worker that keeps going behind my back and trying to get things done without me knowing it.",
+        "generated_sft": {
+          "total_turns": 22,
+          "total_words": 139,
+          "avg_words_per_turn": 6.318181818181818,
+          "freqs": {
+            "anger": 0.02158273381294964,
+            "anticipation": 0.050359712230215826,
+            "disgust": 0.0,
+            "fear": 0.007194244604316547,
+            "joy": 0.03597122302158273,
+            "sadness": 0.007194244604316547,
+            "surprise": 0.03597122302158273,
+            "trust": 0.03597122302158273,
+            "positive": 0.050359712230215826,
+            "negative": 0.02877697841726619
+          },
+          "top_matched_words": [
+            [
+              "good",
+              4
+            ],
+            [
+              "deny",
+              2
+            ],
+            [
+              "bye",
+              2
+            ],
+            [
+              "frustrated",
+              1
+            ],
+            [
+              "problem",
+              1
+            ],
+            [
+              "talk",
+              1
+            ],
+            [
+              "question",
+              1
+            ],
+            [
+              "hope",
+              1
+            ]
+          ]
+        },
+        "human_reference": {
+          "total_turns": 10,
+          "total_words": 136,
+          "avg_words_per_turn": 13.6,
+          "freqs": {
+            "anger": 0.0,
+            "anticipation": 0.014705882352941176,
+            "disgust": 0.007352941176470588,
+            "fear": 0.007352941176470588,
+            "joy": 0.007352941176470588,
+            "sadness": 0.007352941176470588,
+            "surprise": 0.0,
+            "trust": 0.007352941176470588,
+            "positive": 0.022058823529411766,
+            "negative": 0.014705882352941176
+          },
+          "top_matched_words": [
+            [
+              "talk",
+              2
+            ],
+            [
+              "kind",
+              1
+            ],
+            [
+              "sick",
+              1
+            ],
+            [
+              "happen",
+              1
+            ],
+            [
+              "start",
+              1
+            ],
+            [
+              "afraid",
+              1
+            ]
+          ]
+        },
+        "nrc": {
+          "per_category_dice": {
+            "anger": 0.0,
+            "anticipation": 45.20325203252033,
+            "disgust": 0.0,
+            "fear": 98.9090909090909,
+            "joy": 33.943833943833944,
+            "sadness": 98.9090909090909,
+            "surprise": 0.0,
+            "trust": 33.943833943833944,
+            "positive": 60.92037983929877,
+            "negative": 67.63990267639902
+          },
+          "mean_dice": 43.94693842540678
+        }
+      },
+      {
+        "source_index": 40,
+        "problem": "breakup with partner",
+        "situation": "I am getting a divorce. My ex is fighting a lot over child support and visitation.",
+        "generated_sft": {
+          "total_turns": 18,
+          "total_words": 100,
+          "avg_words_per_turn": 5.555555555555555,
+          "freqs": {
+            "anger": 0.03,
+            "anticipation": 0.07,
+            "disgust": 0.01,
+            "fear": 0.03,
+            "joy": 0.02,
+            "sadness": 0.03,
+            "surprise": 0.02,
+            "trust": 0.02,
+            "positive": 0.02,
+            "negative": 0.05
+          },
+          "top_matched_words": [
+            [
+              "bye",
+              2
+            ],
+            [
+              "long",
+              1
+            ],
+            [
+              "divorce",
+              1
+            ],
+            [
+              "time",
+              1
+            ],
+            [
+              "fight",
+              1
+            ],
+            [
+              "child",
+              1
+            ],
+            [
+              "visitation",
+              1
+            ],
+            [
+              "anxiety",
+              1
+            ],
+            [
+              "depression",
+              1
+            ],
+            [
+              "hope",
+              1
+            ]
+          ]
+        },
+        "human_reference": {
+          "total_turns": 11,
+          "total_words": 171,
+          "avg_words_per_turn": 15.545454545454545,
+          "freqs": {
+            "anger": 0.005847953216374269,
+            "anticipation": 0.023391812865497075,
+            "disgust": 0.005847953216374269,
+            "fear": 0.005847953216374269,
+            "joy": 0.017543859649122806,
+            "sadness": 0.017543859649122806,
+            "surprise": 0.011695906432748537,
+            "trust": 0.023391812865497075,
+            "positive": 0.04678362573099415,
+            "negative": 0.017543859649122806
+          },
+          "top_matched_words": [
+            [
+              "visit",
+              4
+            ],
+            [
+              "pretty",
+              1
+            ],
+            [
+              "worried",
+              1
+            ],
+            [
+              "divorce",
+              1
+            ],
+            [
+              "deal",
+              1
+            ],
+            [
+              "unable",
+              1
+            ],
+            [
+              "calm",
+              1
+            ],
+            [
+              "time",
+              1
+            ],
+            [
+              "child",
+              1
+            ],
+            [
+              "father",
+              1
+            ]
+          ]
+        },
+        "nrc": {
+          "per_category_dice": {
+            "anger": 32.62642740619902,
+            "anticipation": 50.09392611145898,
+            "disgust": 73.80073800738006,
+            "fear": 32.62642740619902,
+            "joy": 93.45794392523364,
+            "sadness": 73.80073800738008,
+            "surprise": 73.80073800738006,
+            "trust": 92.18328840970351,
+            "positive": 59.89492119089317,
+            "negative": 51.94805194805194
+          },
+          "mean_dice": 63.42332004198795
+        }
+      },
+      {
+        "source_index": 181,
+        "problem": "ongoing depression",
+        "situation": "Iam feeling depressed because of being a failure in proceeding with my carrer.",
+        "generated_sft": {
+          "total_turns": 18,
+          "total_words": 114,
+          "avg_words_per_turn": 6.333333333333333,
+          "freqs": {
+            "anger": 0.0,
+            "anticipation": 0.008771929824561403,
+            "disgust": 0.008771929824561403,
+            "fear": 0.008771929824561403,
+            "joy": 0.008771929824561403,
+            "sadness": 0.008771929824561403,
+            "surprise": 0.008771929824561403,
+            "trust": 0.008771929824561403,
+            "positive": 0.07894736842105263,
+            "negative": 0.02631578947368421
+          },
+          "top_matched_words": [
+            [
+              "study",
+              6
+            ],
+            [
+              "distract",
+              2
+            ],
+            [
+              "master",
+              2
+            ],
+            [
+              "good",
+              1
+            ],
+            [
+              "failure",
+              1
+            ]
+          ]
+        },
+        "human_reference": {
+          "total_turns": 15,
+          "total_words": 214,
+          "avg_words_per_turn": 14.266666666666667,
+          "freqs": {
+            "anger": 0.009345794392523364,
+            "anticipation": 0.028037383177570093,
+            "disgust": 0.0,
+            "fear": 0.018691588785046728,
+            "joy": 0.018691588785046728,
+            "sadness": 0.02336448598130841,
+            "surprise": 0.009345794392523364,
+            "trust": 0.04205607476635514,
+            "positive": 0.0514018691588785,
+            "negative": 0.037383177570093455
+          },
+          "top_matched_words": [
+            [
+              "depression",
+              3
+            ],
+            [
+              "counsellor",
+              2
+            ],
+            [
+              "discontinue",
+              1
+            ],
+            [
+              "academic",
+              1
+            ],
+            [
+              "master",
+              1
+            ],
+            [
+              "depress",
+              1
+            ],
+            [
+              "difficult",
+              1
+            ],
+            [
+              "manage",
+              1
+            ],
+            [
+              "happen",
+              1
+            ],
+            [
+              "suggest",
+              1
+            ],
+            [
+              "remedy",
+              1
+            ],
+            [
+              "talk",
+              1
+            ],
+            [
+              "public",
+              1
+            ],
+            [
+              "library",
+              1
+            ],
+            [
+              "hope",
+              1
+            ],
+            [
+              "happy",
+              1
+            ],
+            [
+              "approve",
+              1
+            ],
+            [
+              "option",
+              1
+            ],
+            [
+              "leave",
+              1
+            ],
+            [
+              "bye",
+              1
+            ]
+          ]
+        },
+        "nrc": {
+          "per_category_dice": {
+            "anger": 0.0,
+            "anticipation": 47.66146993318485,
+            "disgust": 0.0,
+            "fear": 63.88059701492538,
+            "joy": 63.88059701492538,
+            "sadness": 54.591836734693864,
+            "surprise": 96.83257918552034,
+            "trust": 34.516129032258064,
+            "positive": 78.86792452830188,
+            "negative": 82.62548262548262
+          },
+          "mean_dice": 52.28566160692924
+        }
+      },
+      {
+        "source_index": 87,
+        "problem": "ongoing depression",
+        "situation": "COVID, job pressure, stress with partner, sharing custody of my son, recuperating from cancer treatment",
+        "generated_sft": {
+          "total_turns": 23,
+          "total_words": 191,
+          "avg_words_per_turn": 8.304347826086957,
+          "freqs": {
+            "anger": 0.015706806282722512,
+            "anticipation": 0.02617801047120419,
+            "disgust": 0.005235602094240838,
+            "fear": 0.015706806282722512,
+            "joy": 0.031413612565445025,
+            "sadness": 0.010471204188481676,
+            "surprise": 0.02617801047120419,
+            "trust": 0.031413612565445025,
+            "positive": 0.04712041884816754,
+            "negative": 0.02617801047120419
+          },
+          "top_matched_words": [
+            [
+              "good",
+              3
+            ],
+            [
+              "talk",
+              2
+            ],
+            [
+              "stress",
+              1
+            ],
+            [
+              "custody",
+              1
+            ],
+            [
+              "battle",
+              1
+            ],
+            [
+              "job",
+              1
+            ],
+            [
+              "cancer",
+              1
+            ],
+            [
+              "depressed",
+              1
+            ],
+            [
+              "deal",
+              1
+            ],
+            [
+              "friend",
+              1
+            ],
+            [
+              "stranger",
+              1
+            ],
+            [
+              "mystery",
+              1
+            ],
+            [
+              "love",
+              1
+            ]
+          ]
+        },
+        "human_reference": {
+          "total_turns": 9,
+          "total_words": 359,
+          "avg_words_per_turn": 39.888888888888886,
+          "freqs": {
+            "anger": 0.013927576601671309,
+            "anticipation": 0.036211699164345405,
+            "disgust": 0.013927576601671309,
+            "fear": 0.025069637883008356,
+            "joy": 0.033426183844011144,
+            "sadness": 0.025069637883008356,
+            "surprise": 0.03064066852367688,
+            "trust": 0.033426183844011144,
+            "positive": 0.06406685236768803,
+            "negative": 0.03899721448467967
+          },
+          "top_matched_words": [
+            [
+              "feeling",
+              3
+            ],
+            [
+              "afford",
+              2
+            ],
+            [
+              "leave",
+              2
+            ],
+            [
+              "time",
+              2
+            ],
+            [
+              "deal",
+              1
+            ],
+            [
+              "present",
+              1
+            ],
+            [
+              "guess",
+              1
+            ],
+            [
+              "talk",
+              1
+            ],
+            [
+              "young",
+              1
+            ],
+            [
+              "exhaust",
+              1
+            ],
+            [
+              "teach",
+              1
+            ],
+            [
+              "special",
+              1
+            ],
+            [
+              "happy",
+              1
+            ],
+            [
+              "reward",
+              1
+            ],
+            [
+              "job",
+              1
+            ],
+            [
+              "population",
+              1
+            ],
+            [
+              "learning",
+              1
+            ],
+            [
+              "isolated",
+              1
+            ],
+            [
+              "challenge",
+              1
+            ],
+            [
+              "overwhelming",
+              1
+            ],
+            [
+              "failure",
+              1
+            ],
+            [
+              "loom",
+              1
+            ],
+            [
+              "heavily",
+              1
+            ],
+            [
+              "inform",
+              1
+            ],
+            [
+              "practice",
+              1
+            ]
+          ]
+        },
+        "nrc": {
+          "per_category_dice": {
+            "anger": 93.99606299212599,
+            "anticipation": 83.91771856007479,
+            "disgust": 54.64231354642314,
+            "fear": 77.03862660944206,
+            "joy": 96.89608636977057,
+            "sadness": 58.9249076733689,
+            "surprise": 92.1457905544148,
+            "trust": 96.89608636977057,
+            "positive": 84.75865687303254,
+            "negative": 80.3311702841799
+          },
+          "mean_dice": 81.95474198326033
+        }
+      },
+      {
+        "source_index": 164,
+        "problem": "job crisis",
+        "situation": "My job just laid off 10% of the workforce and I'm afraid I'm next.",
+        "generated_sft": {
+          "total_turns": 18,
+          "total_words": 91,
+          "avg_words_per_turn": 5.055555555555555,
+          "freqs": {
+            "anger": 0.0,
+            "anticipation": 0.06593406593406594,
+            "disgust": 0.0,
+            "fear": 0.01098901098901099,
+            "joy": 0.04395604395604396,
+            "sadness": 0.0,
+            "surprise": 0.04395604395604396,
+            "trust": 0.054945054945054944,
+            "positive": 0.04395604395604396,
+            "negative": 0.03296703296703297
+          },
+          "top_matched_words": [
+            [
+              "good",
+              4
+            ],
+            [
+              "stress",
+              2
+            ],
+            [
+              "afraid",
+              1
+            ],
+            [
+              "happen",
+              1
+            ],
+            [
+              "advice",
+              1
+            ],
+            [
+              "bye",
+              1
+            ]
+          ]
+        },
+        "human_reference": {
+          "total_turns": 19,
+          "total_words": 268,
+          "avg_words_per_turn": 14.105263157894736,
+          "freqs": {
+            "anger": 0.014925373134328358,
+            "anticipation": 0.014925373134328358,
+            "disgust": 0.011194029850746268,
+            "fear": 0.014925373134328358,
+            "joy": 0.011194029850746268,
+            "sadness": 0.018656716417910446,
+            "surprise": 0.014925373134328358,
+            "trust": 0.029850746268656716,
+            "positive": 0.041044776119402986,
+            "negative": 0.026119402985074626
+          },
+          "top_matched_words": [
+            [
+              "job",
+              3
+            ],
+            [
+              "bad",
+              1
+            ],
+            [
+              "worried",
+              1
+            ],
+            [
+              "base",
+              1
+            ],
+            [
+              "level",
+              1
+            ],
+            [
+              "money",
+              1
+            ],
+            [
+              "afford",
+              1
+            ],
+            [
+              "lose",
+              1
+            ],
+            [
+              "pretty",
+              1
+            ],
+            [
+              "experienced",
+              1
+            ],
+            [
+              "cheap",
+              1
+            ],
+            [
+              "applicant",
+              1
+            ],
+            [
+              "guess",
+              1
+            ],
+            [
+              "sense",
+              1
+            ],
+            [
+              "dread",
+              1
+            ],
+            [
+              "kind",
+              1
+            ],
+            [
+              "break",
+              1
+            ],
+            [
+              "frustrate",
+              1
+            ],
+            [
+              "problem",
+              1
+            ],
+            [
+              "budget",
+              1
+            ],
+            [
+              "center",
+              1
+            ]
+          ]
+        },
+        "nrc": {
+          "per_category_dice": {
+            "anger": 0.0,
+            "anticipation": 36.916835699797154,
+            "disgust": 0.0,
+            "fear": 84.81012658227849,
+            "joy": 40.59479553903345,
+            "sadness": 0.0,
+            "surprise": 50.69637883008355,
+            "trust": 70.40618955512572,
+            "positive": 96.57501205981669,
+            "negative": 88.41082581540597
+          },
+          "mean_dice": 46.841016408154104
+        }
+      },
+      {
+        "source_index": 39,
+        "problem": "ongoing depression",
+        "situation": "I suffer from chronic depression and stress due to a number of factors. Currently, life is very overwhelming with medical issues plaguing myself, my husband and our two children. I can't catch a break and I'm feeling overwhelmed.",
+        "generated_sft": {
+          "total_turns": 22,
+          "total_words": 134,
+          "avg_words_per_turn": 6.090909090909091,
+          "freqs": {
+            "anger": 0.007462686567164179,
+            "anticipation": 0.029850746268656716,
+            "disgust": 0.0,
+            "fear": 0.04477611940298507,
+            "joy": 0.029850746268656716,
+            "sadness": 0.03731343283582089,
+            "surprise": 0.014925373134328358,
+            "trust": 0.029850746268656716,
+            "positive": 0.03731343283582089,
+            "negative": 0.029850746268656716
+          },
+          "top_matched_words": [
+            [
+              "depress",
+              1
+            ],
+            [
+              "stress",
+              1
+            ],
+            [
+              "medical",
+              1
+            ],
+            [
+              "surgery",
+              1
+            ],
+            [
+              "pain",
+              1
+            ],
+            [
+              "child",
+              1
+            ],
+            [
+              "young",
+              1
+            ],
+            [
+              "struggle",
+              1
+            ],
+            [
+              "school",
+              1
+            ],
+            [
+              "true",
+              1
+            ],
+            [
+              "romance",
+              1
+            ]
+          ]
+        },
+        "human_reference": {
+          "total_turns": 13,
+          "total_words": 306,
+          "avg_words_per_turn": 23.53846153846154,
+          "freqs": {
+            "anger": 0.00980392156862745,
+            "anticipation": 0.03594771241830065,
+            "disgust": 0.006535947712418301,
+            "fear": 0.013071895424836602,
+            "joy": 0.029411764705882353,
+            "sadness": 0.0196078431372549,
+            "surprise": 0.00980392156862745,
+            "trust": 0.029411764705882353,
+            "positive": 0.06209150326797386,
+            "negative": 0.026143790849673203
+          },
+          "top_matched_words": [
+            [
+              "depression",
+              2
+            ],
+            [
+              "child",
+              2
+            ],
+            [
+              "time",
+              2
+            ],
+            [
+              "overwhelm",
+              1
+            ],
+            [
+              "weight",
+              1
+            ],
+            [
+              "top",
+              1
+            ],
+            [
+              "long",
+              1
+            ],
+            [
+              "difficult",
+              1
+            ],
+            [
+              "guess",
+              1
+            ],
+            [
+              "increase",
+              1
+            ],
+            [
+              "challenge",
+              1
+            ],
+            [
+              "helpful",
+              1
+            ],
+            [
+              "school",
+              1
+            ],
+            [
+              "special",
+              1
+            ],
+            [
+              "household",
+              1
+            ],
+            [
+              "garden",
+              1
+            ],
+            [
+              "opportunity",
+              1
+            ],
+            [
+              "calm",
+              1
+            ],
+            [
+              "respite",
+              1
+            ],
+            [
+              "explore",
+              1
+            ],
+            [
+              "daughter",
+              1
+            ],
+            [
+              "disability",
+              1
+            ],
+            [
+              "manage",
+              1
+            ],
+            [
+              "include",
+              1
+            ],
+            [
+              "base",
+              1
+            ]
+          ]
+        },
+        "nrc": {
+          "per_category_dice": {
+            "anger": 86.44067796610169,
+            "anticipation": 90.73387694588584,
+            "disgust": 0.0,
+            "fear": 45.193929173693085,
+            "joy": 99.25925925925927,
+            "sadness": 68.89460154241645,
+            "surprise": 79.28994082840237,
+            "trust": 99.25925925925927,
+            "positive": 75.07360157016683,
+            "negative": 93.37979094076655
+          },
+          "mean_dice": 73.75249374859513
+        }
+      },
+      {
+        "source_index": 177,
+        "problem": "problems with friends",
+        "situation": "I miss my friends.",
+        "generated_sft": {
+          "total_turns": 22,
+          "total_words": 78,
+          "avg_words_per_turn": 3.5454545454545454,
+          "freqs": {
+            "anger": 0.0,
+            "anticipation": 0.07692307692307693,
+            "disgust": 0.0,
+            "fear": 0.0,
+            "joy": 0.05128205128205128,
+            "sadness": 0.0,
+            "surprise": 0.038461538461538464,
+            "trust": 0.0641025641025641,
+            "positive": 0.05128205128205128,
+            "negative": 0.0
+          },
+          "top_matched_words": [
+            [
+              "bye",
+              3
+            ],
+            [
+              "good",
+              2
+            ],
+            [
+              "friend",
+              1
+            ],
+            [
+              "advice",
+              1
+            ],
+            [
+              "hope",
+              1
+            ]
+          ]
+        },
+        "human_reference": {
+          "total_turns": 11,
+          "total_words": 177,
+          "avg_words_per_turn": 16.09090909090909,
+          "freqs": {
+            "anger": 0.0,
+            "anticipation": 0.04519774011299435,
+            "disgust": 0.005649717514124294,
+            "fear": 0.005649717514124294,
+            "joy": 0.022598870056497175,
+            "sadness": 0.022598870056497175,
+            "surprise": 0.005649717514124294,
+            "trust": 0.022598870056497175,
+            "positive": 0.03954802259887006,
+            "negative": 0.03954802259887006
+          },
+          "top_matched_words": [
+            [
+              "friend",
+              2
+            ],
+            [
+              "time",
+              2
+            ],
+            [
+              "talk",
+              2
+            ],
+            [
+              "worried",
+              1
+            ],
+            [
+              "pretty",
+              1
+            ],
+            [
+              "bother",
+              1
+            ],
+            [
+              "start",
+              1
+            ],
+            [
+              "impatient",
+              1
+            ],
+            [
+              "learning",
+              1
+            ],
+            [
+              "stress",
+              1
+            ],
+            [
+              "tough",
+              1
+            ],
+            [
+              "sick",
+              1
+            ],
+            [
+              "worry",
+              1
+            ],
+            [
+              "good",
+              1
+            ],
+            [
+              "plan",
+              1
+            ]
+          ]
+        },
+        "nrc": {
+          "per_category_dice": {
+            "anger": 100.0,
+            "anticipation": 74.02135231316726,
+            "disgust": 0.0,
+            "fear": 0.0,
+            "joy": 61.1764705882353,
+            "sadness": 0.0,
+            "surprise": 25.615763546798025,
+            "trust": 52.13032581453635,
+            "positive": 87.08133971291866,
+            "negative": 0.0
+          },
+          "mean_dice": 40.00252519756556
+        }
+      },
+      {
+        "source_index": 86,
+        "problem": "ongoing depression",
+        "situation": "I was raped by my first boyfriend when I was thirteen years old.",
+        "generated_sft": {
+          "total_turns": 21,
+          "total_words": 87,
+          "avg_words_per_turn": 4.142857142857143,
+          "freqs": {
+            "anger": 0.0,
+            "anticipation": 0.034482758620689655,
+            "disgust": 0.011494252873563218,
+            "fear": 0.0,
+            "joy": 0.011494252873563218,
+            "sadness": 0.0,
+            "surprise": 0.011494252873563218,
+            "trust": 0.011494252873563218,
+            "positive": 0.022988505747126436,
+            "negative": 0.011494252873563218
+          },
+          "top_matched_words": [
+            [
+              "bye",
+              2
+            ],
+            [
+              "deal",
+              1
+            ],
+            [
+              "dirty",
+              1
+            ],
+            [
+              "question",
+              1
+            ]
+          ]
+        },
+        "human_reference": {
+          "total_turns": 10,
+          "total_words": 134,
+          "avg_words_per_turn": 13.4,
+          "freqs": {
+            "anger": 0.014925373134328358,
+            "anticipation": 0.04477611940298507,
+            "disgust": 0.007462686567164179,
+            "fear": 0.029850746268656716,
+            "joy": 0.007462686567164179,
+            "sadness": 0.022388059701492536,
+            "surprise": 0.029850746268656716,
+            "trust": 0.014925373134328358,
+            "positive": 0.022388059701492536,
+            "negative": 0.029850746268656716
+          },
+          "top_matched_words": [
+            [
+              "guess",
+              2
+            ],
+            [
+              "happen",
+              2
+            ],
+            [
+              "depressed",
+              1
+            ],
+            [
+              "haunt",
+              1
+            ],
+            [
+              "lose",
+              1
+            ],
+            [
+              "good",
+              1
+            ],
+            [
+              "partner",
+              1
+            ],
+            [
+              "empathy",
+              1
+            ],
+            [
+              "worry",
+              1
+            ],
+            [
+              "tomorrow",
+              1
+            ],
+            [
+              "advice",
+              1
+            ],
+            [
+              "time",
+              1
+            ]
+          ]
+        },
+        "nrc": {
+          "per_category_dice": {
+            "anger": 0.0,
+            "anticipation": 87.01298701298701,
+            "disgust": 78.73303167420815,
+            "fear": 0.0,
+            "joy": 78.73303167420815,
+            "sadness": 0.0,
+            "surprise": 55.60165975103734,
+            "trust": 87.01298701298701,
+            "positive": 98.67674858223063,
+            "negative": 55.60165975103734
+          },
+          "mean_dice": 54.137210545869564
+        }
+      },
+      {
+        "source_index": 186,
+        "problem": "job crisis",
+        "situation": "My project ends soon and I will need to find other employment. I am worried that doesn't to Covid I will not be able to find work.",
+        "generated_sft": {
+          "total_turns": 17,
+          "total_words": 109,
+          "avg_words_per_turn": 6.411764705882353,
+          "freqs": {
+            "anger": 0.0,
+            "anticipation": 0.05504587155963303,
+            "disgust": 0.0,
+            "fear": 0.0,
+            "joy": 0.027522935779816515,
+            "sadness": 0.0,
+            "surprise": 0.027522935779816515,
+            "trust": 0.027522935779816515,
+            "positive": 0.08256880733944955,
+            "negative": 0.0
+          },
+          "top_matched_words": [
+            [
+              "job",
+              5
+            ],
+            [
+              "time",
+              2
+            ],
+            [
+              "good",
+              1
+            ],
+            [
+              "long",
+              1
+            ],
+            [
+              "school",
+              1
+            ],
+            [
+              "degree",
+              1
+            ],
+            [
+              "hope",
+              1
+            ],
+            [
+              "luck",
+              1
+            ]
+          ]
+        },
+        "human_reference": {
+          "total_turns": 11,
+          "total_words": 231,
+          "avg_words_per_turn": 21.0,
+          "freqs": {
+            "anger": 0.008658008658008658,
+            "anticipation": 0.025974025974025976,
+            "disgust": 0.004329004329004329,
+            "fear": 0.021645021645021644,
+            "joy": 0.017316017316017316,
+            "sadness": 0.021645021645021644,
+            "surprise": 0.017316017316017316,
+            "trust": 0.021645021645021644,
+            "positive": 0.025974025974025976,
+            "negative": 0.030303030303030304
+          },
+          "top_matched_words": [
+            [
+              "good",
+              2
+            ],
+            [
+              "network",
+              2
+            ],
+            [
+              "start",
+              1
+            ],
+            [
+              "worried",
+              1
+            ],
+            [
+              "struggle",
+              1
+            ],
+            [
+              "afraid",
+              1
+            ],
+            [
+              "lose",
+              1
+            ],
+            [
+              "fearful",
+              1
+            ],
+            [
+              "effort",
+              1
+            ],
+            [
+              "panic",
+              1
+            ],
+            [
+              "true",
+              1
+            ],
+            [
+              "gloom",
+              1
+            ],
+            [
+              "hope",
+              1
+            ],
+            [
+              "advice",
+              1
+            ],
+            [
+              "talk",
+              1
+            ]
+          ]
+        },
+        "nrc": {
+          "per_category_dice": {
+            "anger": 0.0,
+            "anticipation": 64.11764705882352,
+            "disgust": 0.0,
+            "fear": 0.0,
+            "joy": 77.23649247121347,
+            "sadness": 0.0,
+            "surprise": 77.23649247121347,
+            "trust": 88.04523424878836,
+            "positive": 47.85949506037321,
+            "negative": 0.0
+          },
+          "mean_dice": 35.4495361310412
+        }
+      },
+      {
+        "source_index": 178,
+        "problem": "breakup with partner",
+        "situation": "Internet Porn & live webchat dating sites",
+        "generated_sft": {
+          "total_turns": 24,
+          "total_words": 121,
+          "avg_words_per_turn": 5.041666666666667,
+          "freqs": {
+            "anger": 0.0,
+            "anticipation": 0.08264462809917356,
+            "disgust": 0.0,
+            "fear": 0.0,
+            "joy": 0.08264462809917356,
+            "sadness": 0.0,
+            "surprise": 0.09090909090909091,
+            "trust": 0.08264462809917356,
+            "positive": 0.09090909090909091,
+            "negative": 0.0
+          },
+          "top_matched_words": [
+            [
+              "good",
+              7
+            ],
+            [
+              "hope",
+              2
+            ],
+            [
+              "break",
+              1
+            ],
+            [
+              "catch",
+              1
+            ],
+            [
+              "friend",
+              1
+            ],
+            [
+              "talk",
+              1
+            ],
+            [
+              "bye",
+              1
+            ]
+          ]
+        },
+        "human_reference": {
+          "total_turns": 30,
+          "total_words": 525,
+          "avg_words_per_turn": 17.5,
+          "freqs": {
+            "anger": 0.011428571428571429,
+            "anticipation": 0.030476190476190476,
+            "disgust": 0.017142857142857144,
+            "fear": 0.013333333333333334,
+            "joy": 0.015238095238095238,
+            "sadness": 0.011428571428571429,
+            "surprise": 0.009523809523809525,
+            "trust": 0.03428571428571429,
+            "positive": 0.0419047619047619,
+            "negative": 0.0380952380952381
+          },
+          "top_matched_words": [
+            [
+              "porn",
+              3
+            ],
+            [
+              "trust",
+              3
+            ],
+            [
+              "weird",
+              3
+            ],
+            [
+              "crazy",
+              2
+            ],
+            [
+              "advice",
+              2
+            ],
+            [
+              "question",
+              2
+            ],
+            [
+              "friend",
+              2
+            ],
+            [
+              "long",
+              2
+            ],
+            [
+              "store",
+              2
+            ],
+            [
+              "study",
+              2
+            ],
+            [
+              "break",
+              1
+            ],
+            [
+              "serial",
+              1
+            ],
+            [
+              "chronic",
+              1
+            ],
+            [
+              "shock",
+              1
+            ],
+            [
+              "seek",
+              1
+            ],
+            [
+              "gross",
+              1
+            ],
+            [
+              "confront",
+              1
+            ],
+            [
+              "lie",
+              1
+            ],
+            [
+              "horribly",
+              1
+            ],
+            [
+              "operation",
+              1
+            ],
+            [
+              "full",
+              1
+            ],
+            [
+              "crap",
+              1
+            ],
+            [
+              "talk",
+              1
+            ],
+            [
+              "top",
+              1
+            ],
+            [
+              "fact",
+              1
+            ]
+          ]
+        },
+        "nrc": {
+          "per_category_dice": {
+            "anger": 0.0,
+            "anticipation": 53.88254940161424,
+            "disgust": 0.0,
+            "fear": 0.0,
+            "joy": 31.135413316178834,
+            "sadness": 0.0,
+            "surprise": 18.965517241379313,
+            "trust": 58.64297253634896,
+            "positive": 63.102998696219025,
+            "negative": 0.0
+          },
+          "mean_dice": 22.572945119174037
+        }
+      },
+      {
+        "source_index": 97,
+        "problem": "job crisis",
+        "situation": "I am having a hard time at work, my workload is too big and it's making me very stressed and anxious. I can't keep up with the amount of work I'm being asked to do.",
+        "generated_sft": {
+          "total_turns": 25,
+          "total_words": 138,
+          "avg_words_per_turn": 5.52,
+          "freqs": {
+            "anger": 0.0,
+            "anticipation": 0.050724637681159424,
+            "disgust": 0.0,
+            "fear": 0.007246376811594203,
+            "joy": 0.028985507246376812,
+            "sadness": 0.0,
+            "surprise": 0.028985507246376812,
+            "trust": 0.028985507246376812,
+            "positive": 0.07246376811594203,
+            "negative": 0.014492753623188406
+          },
+          "top_matched_words": [
+            [
+              "good",
+              4
+            ],
+            [
+              "calm",
+              2
+            ],
+            [
+              "time",
+              1
+            ],
+            [
+              "overwhelm",
+              1
+            ],
+            [
+              "task",
+              1
+            ],
+            [
+              "afraid",
+              1
+            ],
+            [
+              "talk",
+              1
+            ],
+            [
+              "nerve",
+              1
+            ],
+            [
+              "prepare",
+              1
+            ],
+            [
+              "bye",
+              1
+            ]
+          ]
+        },
+        "human_reference": {
+          "total_turns": 11,
+          "total_words": 381,
+          "avg_words_per_turn": 34.63636363636363,
+          "freqs": {
+            "anger": 0.007874015748031496,
+            "anticipation": 0.031496062992125984,
+            "disgust": 0.005249343832020997,
+            "fear": 0.010498687664041995,
+            "joy": 0.007874015748031496,
+            "sadness": 0.010498687664041995,
+            "surprise": 0.007874015748031496,
+            "trust": 0.010498687664041995,
+            "positive": 0.023622047244094488,
+            "negative": 0.026246719160104987
+          },
+          "top_matched_words": [
+            [
+              "time",
+              4
+            ],
+            [
+              "talk",
+              3
+            ],
+            [
+              "start",
+              3
+            ],
+            [
+              "guess",
+              2
+            ],
+            [
+              "stress",
+              1
+            ],
+            [
+              "hire",
+              1
+            ],
+            [
+              "reason",
+              1
+            ],
+            [
+              "management",
+              1
+            ],
+            [
+              "job",
+              1
+            ],
+            [
+              "difficult",
+              1
+            ],
+            [
+              "pandemic",
+              1
+            ],
+            [
+              "complain",
+              1
+            ],
+            [
+              "annoy",
+              1
+            ],
+            [
+              "suck",
+              1
+            ],
+            [
+              "enjoy",
+              1
+            ],
+            [
+              "wait",
+              1
+            ],
+            [
+              "kind",
+              1
+            ],
+            [
+              "leave",
+              1
+            ],
+            [
+              "powerless",
+              1
+            ],
+            [
+              "ignore",
+              1
+            ],
+            [
+              "happen",
+              1
+            ],
+            [
+              "risk",
+              1
+            ]
+          ]
+        },
+        "nrc": {
+          "per_category_dice": {
+            "anger": 0.0,
+            "anticipation": 76.61346287300486,
+            "disgust": 0.0,
+            "fear": 81.67202572347266,
+            "joy": 42.72445820433436,
+            "sadness": 0.0,
+            "surprise": 42.72445820433436,
+            "trust": 53.179190751445084,
+            "positive": 49.16864608076009,
+            "negative": 71.1484593837535
+          },
+          "mean_dice": 41.72307012211049
+        }
+      },
+      {
+        "source_index": 24,
+        "problem": "academic pressure",
+        "situation": "I am very scared about next college semester it is frightening",
+        "generated_sft": {
+          "total_turns": 18,
+          "total_words": 79,
+          "avg_words_per_turn": 4.388888888888889,
+          "freqs": {
+            "anger": 0.02531645569620253,
+            "anticipation": 0.0759493670886076,
+            "disgust": 0.02531645569620253,
+            "fear": 0.0379746835443038,
+            "joy": 0.06329113924050633,
+            "sadness": 0.02531645569620253,
+            "surprise": 0.06329113924050633,
+            "trust": 0.06329113924050633,
+            "positive": 0.0759493670886076,
+            "negative": 0.02531645569620253
+          },
+          "top_matched_words": [
+            [
+              "good",
+              5
+            ],
+            [
+              "scar",
+              2
+            ],
+            [
+              "watch",
+              1
+            ],
+            [
+              "tutor",
+              1
+            ]
+          ]
+        },
+        "human_reference": {
+          "total_turns": 13,
+          "total_words": 205,
+          "avg_words_per_turn": 15.76923076923077,
+          "freqs": {
+            "anger": 0.0,
+            "anticipation": 0.024390243902439025,
+            "disgust": 0.0,
+            "fear": 0.03414634146341464,
+            "joy": 0.03902439024390244,
+            "sadness": 0.024390243902439025,
+            "surprise": 0.014634146341463415,
+            "trust": 0.05365853658536585,
+            "positive": 0.05365853658536585,
+            "negative": 0.02926829268292683
+          },
+          "top_matched_words": [
+            [
+              "worried",
+              2
+            ],
+            [
+              "pandemic",
+              2
+            ],
+            [
+              "friend",
+              2
+            ],
+            [
+              "good",
+              2
+            ],
+            [
+              "problem",
+              1
+            ],
+            [
+              "frightened",
+              1
+            ],
+            [
+              "school",
+              1
+            ],
+            [
+              "honor",
+              1
+            ],
+            [
+              "degree",
+              1
+            ],
+            [
+              "tutor",
+              1
+            ],
+            [
+              "difficult",
+              1
+            ],
+            [
+              "time",
+              1
+            ],
+            [
+              "advice",
+              1
+            ],
+            [
+              "confidence",
+              1
+            ],
+            [
+              "helpful",
+              1
+            ],
+            [
+              "god",
+              1
+            ],
+            [
+              "bless",
+              1
+            ]
+          ]
+        },
+        "nrc": {
+          "per_category_dice": {
+            "anger": 0.0,
+            "anticipation": 48.61538461538461,
+            "disgust": 0.0,
+            "fear": 94.6917808219178,
+            "joy": 76.28243814121906,
+            "sadness": 98.13664596273291,
+            "surprise": 37.5594294770206,
+            "trust": 91.7634635691658,
+            "positive": 82.80133396855645,
+            "negative": 92.76018099547511
+          },
+          "mean_dice": 62.26106575514723
+        }
+      },
+      {
+        "source_index": 91,
+        "problem": "ongoing depression",
+        "situation": "My husband and I lost our jobs so we can't pay bills. He stays in the room all day and doesn't help with anything not even our children.",
+        "generated_sft": {
+          "total_turns": 23,
+          "total_words": 132,
+          "avg_words_per_turn": 5.739130434782608,
+          "freqs": {
+            "anger": 0.03787878787878788,
+            "anticipation": 0.03787878787878788,
+            "disgust": 0.007575757575757576,
+            "fear": 0.022727272727272728,
+            "joy": 0.045454545454545456,
+            "sadness": 0.022727272727272728,
+            "surprise": 0.030303030303030304,
+            "trust": 0.03787878787878788,
+            "positive": 0.05303030303030303,
+            "negative": 0.03787878787878788
+          },
+          "top_matched_words": [
+            [
+              "hope",
+              2
+            ],
+            [
+              "lose",
+              1
+            ],
+            [
+              "job",
+              1
+            ],
+            [
+              "struggle",
+              1
+            ],
+            [
+              "pay",
+              1
+            ],
+            [
+              "money",
+              1
+            ],
+            [
+              "desperate",
+              1
+            ],
+            [
+              "depressed",
+              1
+            ],
+            [
+              "kick",
+              1
+            ],
+            [
+              "love",
+              1
+            ],
+            [
+              "helpful",
+              1
+            ],
+            [
+              "bye",
+              1
+            ]
+          ]
+        },
+        "human_reference": {
+          "total_turns": 16,
+          "total_words": 271,
+          "avg_words_per_turn": 16.9375,
+          "freqs": {
+            "anger": 0.02214022140221402,
+            "anticipation": 0.007380073800738007,
+            "disgust": 0.01107011070110701,
+            "fear": 0.02214022140221402,
+            "joy": 0.007380073800738007,
+            "sadness": 0.007380073800738007,
+            "surprise": 0.01107011070110701,
+            "trust": 0.007380073800738007,
+            "positive": 0.025830258302583026,
+            "negative": 0.02952029520295203
+          },
+          "top_matched_words": [
+            [
+              "fight",
+              4
+            ],
+            [
+              "job",
+              3
+            ],
+            [
+              "good",
+              1
+            ],
+            [
+              "lose",
+              1
+            ],
+            [
+              "time",
+              1
+            ],
+            [
+              "nasty",
+              1
+            ],
+            [
+              "lazy",
+              1
+            ],
+            [
+              "garbage",
+              1
+            ],
+            [
+              "clean",
+              1
+            ],
+            [
+              "talk",
+              1
+            ],
+            [
+              "break",
+              1
+            ],
+            [
+              "agree",
+              1
+            ]
+          ]
+        },
+        "nrc": {
+          "per_category_dice": {
+            "anger": 73.77736376339077,
+            "anticipation": 32.61272390364422,
+            "disgust": 81.25937031484258,
+            "fear": 98.69158878504672,
+            "joy": 27.936507936507937,
+            "sadness": 49.02506963788301,
+            "surprise": 53.5135135135135,
+            "trust": 32.61272390364422,
+            "positive": 65.50868486352357,
+            "negative": 87.59850684363334
+          },
+          "mean_dice": 60.253605346562985
+        }
+      },
+      {
+        "source_index": 88,
+        "problem": "job crisis",
+        "situation": "Bills are piling up and I can't seem to get a job. I have been applying everywhere.",
+        "generated_sft": {
+          "total_turns": 18,
+          "total_words": 82,
+          "avg_words_per_turn": 4.555555555555555,
+          "freqs": {
+            "anger": 0.0,
+            "anticipation": 0.07317073170731707,
+            "disgust": 0.0,
+            "fear": 0.012195121951219513,
+            "joy": 0.024390243902439025,
+            "sadness": 0.0,
+            "surprise": 0.024390243902439025,
+            "trust": 0.04878048780487805,
+            "positive": 0.08536585365853659,
+            "negative": 0.0
+          },
+          "top_matched_words": [
+            [
+              "time",
+              1
+            ],
+            [
+              "job",
+              1
+            ],
+            [
+              "medical",
+              1
+            ],
+            [
+              "instructor",
+              1
+            ],
+            [
+              "patient",
+              1
+            ],
+            [
+              "hope",
+              1
+            ],
+            [
+              "grateful",
+              1
+            ],
+            [
+              "good",
+              1
+            ]
+          ]
+        },
+        "human_reference": {
+          "total_turns": 12,
+          "total_words": 132,
+          "avg_words_per_turn": 11.0,
+          "freqs": {
+            "anger": 0.007575757575757576,
+            "anticipation": 0.045454545454545456,
+            "disgust": 0.007575757575757576,
+            "fear": 0.015151515151515152,
+            "joy": 0.030303030303030304,
+            "sadness": 0.015151515151515152,
+            "surprise": 0.015151515151515152,
+            "trust": 0.030303030303030304,
+            "positive": 0.045454545454545456,
+            "negative": 0.030303030303030304
+          },
+          "top_matched_words": [
+            [
+              "job",
+              1
+            ],
+            [
+              "hire",
+              1
+            ],
+            [
+              "pet",
+              1
+            ],
+            [
+              "leave",
+              1
+            ],
+            [
+              "pay",
+              1
+            ],
+            [
+              "hope",
+              1
+            ],
+            [
+              "daughter",
+              1
+            ],
+            [
+              "long",
+              1
+            ],
+            [
+              "hate",
+              1
+            ],
+            [
+              "unknown",
+              1
+            ],
+            [
+              "understanding",
+              1
+            ],
+            [
+              "bye",
+              1
+            ]
+          ]
+        },
+        "nrc": {
+          "per_category_dice": {
+            "anger": 0.0,
+            "anticipation": 76.6355140186916,
+            "disgust": 0.0,
+            "fear": 89.1891891891892,
+            "joy": 89.1891891891892,
+            "sadness": 0.0,
+            "surprise": 76.63551401869158,
+            "trust": 76.63551401869158,
+            "positive": 69.4915254237288,
+            "negative": 0.0
+          },
+          "mean_dice": 47.777644585818194
+        }
+      },
+      {
+        "source_index": 67,
+        "problem": "problems with friends",
+        "situation": "I LOVE MY FRIEND BUT TODAY FIGHT",
+        "generated_sft": {
+          "total_turns": 25,
+          "total_words": 86,
+          "avg_words_per_turn": 3.44,
+          "freqs": {
+            "anger": 0.011627906976744186,
+            "anticipation": 0.05813953488372093,
+            "disgust": 0.0,
+            "fear": 0.011627906976744186,
+            "joy": 0.05813953488372093,
+            "sadness": 0.0,
+            "surprise": 0.03488372093023256,
+            "trust": 0.05813953488372093,
+            "positive": 0.08139534883720931,
+            "negative": 0.011627906976744186
+          },
+          "top_matched_words": [
+            [
+              "good",
+              3
+            ],
+            [
+              "friend",
+              2
+            ],
+            [
+              "bye",
+              2
+            ],
+            [
+              "fight",
+              1
+            ],
+            [
+              "pick",
+              1
+            ],
+            [
+              "talk",
+              1
+            ]
+          ]
+        },
+        "human_reference": {
+          "total_turns": 8,
+          "total_words": 50,
+          "avg_words_per_turn": 6.25,
+          "freqs": {
+            "anger": 0.12,
+            "anticipation": 0.0,
+            "disgust": 0.1,
+            "fear": 0.04,
+            "joy": 0.08,
+            "sadness": 0.12,
+            "surprise": 0.0,
+            "trust": 0.06,
+            "positive": 0.08,
+            "negative": 0.12
+          },
+          "top_matched_words": [
+            [
+              "lie",
+              4
+            ],
+            [
+              "friend",
+              2
+            ],
+            [
+              "love",
+              1
+            ],
+            [
+              "hatred",
+              1
+            ],
+            [
+              "hurt",
+              1
+            ],
+            [
+              "friendship",
+              1
+            ]
+          ]
+        },
+        "nrc": {
+          "per_category_dice": {
+            "anger": 17.6678445229682,
+            "anticipation": 0.0,
+            "disgust": 0.0,
+            "fear": 45.04504504504504,
+            "joy": 84.17508417508417,
+            "sadness": 0.0,
+            "surprise": 0.0,
+            "trust": 98.4251968503937,
+            "positive": 99.13544668587897,
+            "negative": 17.6678445229682
+          },
+          "mean_dice": 36.21164618023383
+        }
+      },
+      {
+        "source_index": 11,
+        "problem": "ongoing depression",
+        "situation": "I've just been feeling tired and sad lately especially with everything that's going on",
+        "generated_sft": {
+          "total_turns": 21,
+          "total_words": 113,
+          "avg_words_per_turn": 5.380952380952381,
+          "freqs": {
+            "anger": 0.008849557522123894,
+            "anticipation": 0.05309734513274336,
+            "disgust": 0.008849557522123894,
+            "fear": 0.008849557522123894,
+            "joy": 0.017699115044247787,
+            "sadness": 0.008849557522123894,
+            "surprise": 0.017699115044247787,
+            "trust": 0.02654867256637168,
+            "positive": 0.017699115044247787,
+            "negative": 0.017699115044247787
+          },
+          "top_matched_words": [
+            [
+              "bye",
+              3
+            ],
+            [
+              "school",
+              1
+            ],
+            [
+              "deal",
+              1
+            ],
+            [
+              "start",
+              1
+            ],
+            [
+              "afraid",
+              1
+            ],
+            [
+              "disappoint",
+              1
+            ],
+            [
+              "hope",
+              1
+            ]
+          ]
+        },
+        "human_reference": {
+          "total_turns": 15,
+          "total_words": 231,
+          "avg_words_per_turn": 15.4,
+          "freqs": {
+            "anger": 0.004329004329004329,
+            "anticipation": 0.012987012987012988,
+            "disgust": 0.0,
+            "fear": 0.004329004329004329,
+            "joy": 0.004329004329004329,
+            "sadness": 0.004329004329004329,
+            "surprise": 0.008658008658008658,
+            "trust": 0.021645021645021644,
+            "positive": 0.030303030303030304,
+            "negative": 0.008658008658008658
+          },
+          "top_matched_words": [
+            [
+              "good",
+              1
+            ],
+            [
+              "manage",
+              1
+            ],
+            [
+              "effort",
+              1
+            ],
+            [
+              "writer",
+              1
+            ],
+            [
+              "top",
+              1
+            ],
+            [
+              "fact",
+              1
+            ],
+            [
+              "don",
+              1
+            ],
+            [
+              "guess",
+              1
+            ],
+            [
+              "time",
+              1
+            ],
+            [
+              "blind",
+              1
+            ],
+            [
+              "cross",
+              1
+            ],
+            [
+              "option",
+              1
+            ]
+          ]
+        },
+        "nrc": {
+          "per_category_dice": {
+            "anger": 65.69767441860466,
+            "anticipation": 39.30434782608695,
+            "disgust": 0.0,
+            "fear": 65.69767441860466,
+            "joy": 39.30434782608696,
+            "sadness": 65.69767441860466,
+            "surprise": 65.69767441860466,
+            "trust": 89.82511923688394,
+            "positive": 73.74301675977654,
+            "negative": 65.69767441860466
+          },
+          "mean_dice": 57.06652037418577
+        }
+      },
+      {
+        "source_index": 117,
+        "problem": "problems with friends",
+        "situation": "The current economic downturn has me worried for the future.",
+        "generated_sft": {
+          "total_turns": 22,
+          "total_words": 109,
+          "avg_words_per_turn": 4.954545454545454,
+          "freqs": {
+            "anger": 0.01834862385321101,
+            "anticipation": 0.05504587155963303,
+            "disgust": 0.01834862385321101,
+            "fear": 0.03669724770642202,
+            "joy": 0.045871559633027525,
+            "sadness": 0.05504587155963303,
+            "surprise": 0.03669724770642202,
+            "trust": 0.045871559633027525,
+            "positive": 0.045871559633027525,
+            "negative": 0.06422018348623854
+          },
+          "top_matched_words": [
+            [
+              "worried",
+              3
+            ],
+            [
+              "good",
+              3
+            ],
+            [
+              "economy",
+              1
+            ],
+            [
+              "worry",
+              1
+            ],
+            [
+              "lose",
+              1
+            ],
+            [
+              "child",
+              1
+            ],
+            [
+              "hate",
+              1
+            ],
+            [
+              "afraid",
+              1
+            ],
+            [
+              "friend",
+              1
+            ],
+            [
+              "bye",
+              1
+            ]
+          ]
+        },
+        "human_reference": {
+          "total_turns": 13,
+          "total_words": 120,
+          "avg_words_per_turn": 9.23076923076923,
+          "freqs": {
+            "anger": 0.016666666666666666,
+            "anticipation": 0.03333333333333333,
+            "disgust": 0.008333333333333333,
+            "fear": 0.041666666666666664,
+            "joy": 0.025,
+            "sadness": 0.041666666666666664,
+            "surprise": 0.016666666666666666,
+            "trust": 0.041666666666666664,
+            "positive": 0.05,
+            "negative": 0.05
+          },
+          "top_matched_words": [
+            [
+              "pandemic",
+              2
+            ],
+            [
+              "worried",
+              1
+            ],
+            [
+              "guess",
+              1
+            ],
+            [
+              "inform",
+              1
+            ],
+            [
+              "comfort",
+              1
+            ],
+            [
+              "bad",
+              1
+            ],
+            [
+              "helpful",
+              1
+            ],
+            [
+              "talk",
+              1
+            ],
+            [
+              "time",
+              1
+            ],
+            [
+              "focus",
+              1
+            ],
+            [
+              "discipline",
+              1
+            ],
+            [
+              "advice",
+              1
+            ],
+            [
+              "major",
+              1
+            ],
+            [
+              "anxiety",
+              1
+            ],
+            [
+              "good",
+              1
+            ]
+          ]
+        },
+        "nrc": {
+          "per_category_dice": {
+            "anger": 95.19650655021834,
+            "anticipation": 75.4325259515571,
+            "disgust": 62.46418338108882,
+            "fear": 93.65853658536587,
+            "joy": 70.55016181229774,
+            "sadness": 86.16600790513834,
+            "surprise": 62.46418338108882,
+            "trust": 95.19650655021834,
+            "positive": 95.69377990430623,
+            "negative": 87.55020080321285
+          },
+          "mean_dice": 82.43725928244925
+        }
+      },
+      {
+        "source_index": 137,
+        "problem": "problems with friends",
+        "situation": "my friends call me a weirdo ,i usually keep to myself a lot ,i hardly mingle or relate with my friends which gets them pissed off a lot of time.\ni get worried about that often",
+        "generated_sft": {
+          "total_turns": 20,
+          "total_words": 103,
+          "avg_words_per_turn": 5.15,
+          "freqs": {
+            "anger": 0.0,
+            "anticipation": 0.019417475728155338,
+            "disgust": 0.0,
+            "fear": 0.009708737864077669,
+            "joy": 0.02912621359223301,
+            "sadness": 0.0,
+            "surprise": 0.009708737864077669,
+            "trust": 0.02912621359223301,
+            "positive": 0.05825242718446602,
+            "negative": 0.009708737864077669
+          },
+          "top_matched_words": [
+            [
+              "talk",
+              2
+            ],
+            [
+              "friend",
+              1
+            ],
+            [
+              "happy",
+              1
+            ],
+            [
+              "weirdo",
+              1
+            ],
+            [
+              "encouragement",
+              1
+            ],
+            [
+              "hope",
+              1
+            ]
+          ]
+        },
+        "human_reference": {
+          "total_turns": 13,
+          "total_words": 95,
+          "avg_words_per_turn": 7.3076923076923075,
+          "freqs": {
+            "anger": 0.0,
+            "anticipation": 0.031578947368421054,
+            "disgust": 0.0,
+            "fear": 0.042105263157894736,
+            "joy": 0.05263157894736842,
+            "sadness": 0.031578947368421054,
+            "surprise": 0.021052631578947368,
+            "trust": 0.042105263157894736,
+            "positive": 0.05263157894736842,
+            "negative": 0.042105263157894736
+          },
+          "top_matched_words": [
+            [
+              "friend",
+              3
+            ],
+            [
+              "problem",
+              3
+            ],
+            [
+              "time",
+              2
+            ],
+            [
+              "weirdo",
+              1
+            ],
+            [
+              "childhood",
+              1
+            ],
+            [
+              "good",
+              1
+            ],
+            [
+              "guess",
+              1
+            ]
+          ]
+        },
+        "nrc": {
+          "per_category_dice": {
+            "anger": 100.0,
+            "anticipation": 76.15230460921843,
+            "disgust": 100.0,
+            "fear": 37.475345167652854,
+            "joy": 71.25,
+            "sadness": 0.0,
+            "surprise": 63.12292358803987,
+            "trust": 81.7790530846485,
+            "positive": 94.93087557603687,
+            "negative": 37.475345167652854
+          },
+          "mean_dice": 66.21858471932494
+        }
+      },
+      {
+        "source_index": 31,
+        "problem": "academic pressure",
+        "situation": "Not sure if I should go back to school during covid.  IT would be remote so physically there is no danger.",
+        "generated_sft": {
+          "total_turns": 18,
+          "total_words": 185,
+          "avg_words_per_turn": 10.277777777777779,
+          "freqs": {
+            "anger": 0.005405405405405406,
+            "anticipation": 0.032432432432432434,
+            "disgust": 0.0,
+            "fear": 0.010810810810810811,
+            "joy": 0.021621621621621623,
+            "sadness": 0.021621621621621623,
+            "surprise": 0.016216216216216217,
+            "trust": 0.03783783783783784,
+            "positive": 0.05945945945945946,
+            "negative": 0.021621621621621623
+          },
+          "top_matched_words": [
+            [
+              "school",
+              2
+            ],
+            [
+              "master",
+              2
+            ],
+            [
+              "good",
+              2
+            ],
+            [
+              "worry",
+              2
+            ],
+            [
+              "degree",
+              1
+            ],
+            [
+              "money",
+              1
+            ],
+            [
+              "marketable",
+              1
+            ],
+            [
+              "level",
+              1
+            ],
+            [
+              "job",
+              1
+            ],
+            [
+              "worried",
+              1
+            ],
+            [
+              "debt",
+              1
+            ],
+            [
+              "pay",
+              1
+            ],
+            [
+              "rest",
+              1
+            ]
+          ]
+        },
+        "human_reference": {
+          "total_turns": 12,
+          "total_words": 240,
+          "avg_words_per_turn": 20.0,
+          "freqs": {
+            "anger": 0.004166666666666667,
+            "anticipation": 0.0625,
+            "disgust": 0.0,
+            "fear": 0.016666666666666666,
+            "joy": 0.025,
+            "sadness": 0.008333333333333333,
+            "surprise": 0.016666666666666666,
+            "trust": 0.04583333333333333,
+            "positive": 0.06666666666666667,
+            "negative": 0.029166666666666667
+          },
+          "top_matched_words": [
+            [
+              "school",
+              3
+            ],
+            [
+              "study",
+              3
+            ],
+            [
+              "wait",
+              3
+            ],
+            [
+              "time",
+              2
+            ],
+            [
+              "helpful",
+              1
+            ],
+            [
+              "anxious",
+              1
+            ],
+            [
+              "poorly",
+              1
+            ],
+            [
+              "start",
+              1
+            ],
+            [
+              "talk",
+              1
+            ],
+            [
+              "long",
+              1
+            ],
+            [
+              "fact",
+              1
+            ],
+            [
+              "case",
+              1
+            ],
+            [
+              "advance",
+              1
+            ],
+            [
+              "career",
+              1
+            ],
+            [
+              "degree",
+              1
+            ],
+            [
+              "pay",
+              1
+            ],
+            [
+              "reassure",
+              1
+            ],
+            [
+              "money",
+              1
+            ],
+            [
+              "aid",
+              1
+            ],
+            [
+              "worry",
+              1
+            ],
+            [
+              "present",
+              1
+            ],
+            [
+              "option",
+              1
+            ],
+            [
+              "good",
+              1
+            ],
+            [
+              "advise",
+              1
+            ]
+          ]
+        },
+        "nrc": {
+          "per_category_dice": {
+            "anger": 87.05882352941177,
+            "anticipation": 68.32740213523132,
+            "disgust": 100.0,
+            "fear": 78.68852459016394,
+            "joy": 92.7536231884058,
+            "sadness": 55.639097744360896,
+            "surprise": 98.63013698630138,
+            "trust": 90.44414535666218,
+            "positive": 94.28571428571429,
+            "negative": 85.14412416851441
+          },
+          "mean_dice": 85.09715919847659
+        }
+      }
+    ]
+  }
+}
