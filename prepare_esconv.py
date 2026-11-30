@@ -227,7 +227,7 @@ def update_seeker_state(
     )
     disclosure_readiness = _clamp(
         state.disclosure_readiness
-        + 0.08 * (responsiveness - 0.4)
+        + 0.08 * (responsiveness - 0.5)
         + 0.02 * signals.validation
         - 0.12 * signals.pressure
     )
@@ -240,7 +240,7 @@ def update_seeker_state(
         0.08 * signals.misunderstanding
         + 0.06 * signals.pressure
         - 0.07 * signals.validation
-        - 0.04 * (responsiveness - 0.25)
+        - 0.04 * (responsiveness - 0.5)
     )
     frustration_change = (
         0.12 * signals.misunderstanding

@@ -105,6 +105,16 @@ Outputs are written to `eval_outputs/val_live_rollouts_<rollout-job-id>.jsonl` t
 
 The NRC evaluation reads paired live transcripts and compares emotion-word frequencies and word counts for base-seeker and SFT-seeker responses. It also accepts validation-seeded rollouts containing only `sft_seeker_transcript`; for these, it reports NRC frequencies and word counts for SFT seeker turns only, without requiring or inventing a base-seeker comparison. Because generated conversations are alternatives rather than reference transcripts, these profiles are descriptive and do not claim human alignment.
 
+### Diagnose Seeker response length
+
+To isolate the effect of SFT and prompt wording on response length, submit a paired, one-turn ablation:
+
+```bash
+sbatch sbatch/ablate_seeker_verbosity.sbatch <SEEKER_JOB_ID> [MAX_SAMPLES] [best|final]
+```
+
+The default is 100 held-out Seeker contexts, using the `final` adapter. Each context is evaluated with the same decoding settings under four conditions: base with the vanilla prompt, SFT with the vanilla prompt, SFT with the vanilla short-response wording removed, and SFT with a fixed elaborate persona. The script writes paired raw generations and word counts to `eval_outputs/seeker_verbosity_ablation_<job-id>.jsonl`, plus average/median lengths and short-response rates to a summary JSON. Set `MAX_SAMPLES` to `0` to use the full validation file. This is a one-turn diagnostic on held-out human conversation histories, not a multi-turn rollout.
+
 NRC scoring only needs the generated JSONL and runs on CPU. To score an existing paired rollout without loading a model or requesting a GPU, submit:
 
 ```bash

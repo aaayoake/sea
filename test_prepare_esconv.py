@@ -74,10 +74,16 @@ class SeekerPersonaTests(unittest.TestCase):
             seed=7,
         )
         initial = persona.initial_state
+        unchanged = update_seeker_state(
+            persona,
+            initial,
+            InteractionSignals(0, 0, 0, 0),
+        )
         signals = estimate_interaction_signals(
             "That sounds hard. You should talk to your manager.",
             "My manager changed my schedule.",
         )
+        self.assertEqual(unchanged, initial)
         self.assertGreater(signals.validation, 0)
         self.assertGreater(signals.relevance, 0)
         self.assertGreater(signals.pressure, 0)
