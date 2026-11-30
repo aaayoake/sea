@@ -66,8 +66,8 @@ fi
     --supporter-adapter "$SUPPORTER_ADAPTER" \
     --output-file "eval_outputs/live_rollouts${OUTPUT_SUFFIX}.jsonl" \
     --num-conversations 50 \
-    --min-turns 8 \
-    --max-turns 12 \
+    --min-turns 16 \
+    --max-turns 24 \
     --seeker-prompt "$SEEKER_PROMPT" \
     --seed 42
 

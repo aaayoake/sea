@@ -72,8 +72,8 @@ OUTPUT_FILE="eval_outputs/val_live_rollouts_${SLURM_JOB_ID}.jsonl"
     --input-file esconv_val.json \
     --output-file "$OUTPUT_FILE" \
     --num-conversations "$NUM_CONVERSATIONS" \
-    --min-turns 8 \
-    --max-turns 12 \
+    --min-turns 16 \
+    --max-turns 24 \
     --seeker-prompt "$SEEKER_PROMPT" \
     --seed 42
 
