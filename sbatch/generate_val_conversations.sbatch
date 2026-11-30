@@ -13,12 +13,17 @@ set -euo pipefail
 SEEKER_JOB_ID="${1:-}"
 SUPPORTER_JOB_ID="${2:-}"
 NUM_CONVERSATIONS="${3:-50}"
+SEEKER_PROMPT="${4:-vanilla}"
 if [[ ! "$SEEKER_JOB_ID" =~ ^[0-9]+$ || ! "$SUPPORTER_JOB_ID" =~ ^[0-9]+$ ]]; then
-    echo "Usage: sbatch sbatch/generate_val_conversations.sbatch SEEKER_TRAIN_JOB_ID SUPPORTER_TRAIN_JOB_ID [NUM_CONVERSATIONS]" >&2
+    echo "Usage: sbatch sbatch/generate_val_conversations.sbatch SEEKER_TRAIN_JOB_ID SUPPORTER_TRAIN_JOB_ID [NUM_CONVERSATIONS] [vanilla|persona]" >&2
     exit 2
 fi
 if [[ ! "$NUM_CONVERSATIONS" =~ ^[1-9][0-9]*$ ]]; then
     echo "NUM_CONVERSATIONS must be a positive integer" >&2
+    exit 2
+fi
+if [[ "$SEEKER_PROMPT" != "vanilla" && "$SEEKER_PROMPT" != "persona" ]]; then
+    echo "SEEKER_PROMPT must be vanilla or persona" >&2
     exit 2
 fi
 
@@ -69,6 +74,7 @@ OUTPUT_FILE="eval_outputs/val_live_rollouts_${SLURM_JOB_ID}.jsonl"
     --num-conversations "$NUM_CONVERSATIONS" \
     --min-turns 8 \
     --max-turns 12 \
+    --seeker-prompt "$SEEKER_PROMPT" \
     --seed 42
 
-echo "Generated $NUM_CONVERSATIONS validation-seeded conversations in $OUTPUT_FILE"
+echo "Generated $NUM_CONVERSATIONS $SEEKER_PROMPT validation-seeded conversations in $OUTPUT_FILE"

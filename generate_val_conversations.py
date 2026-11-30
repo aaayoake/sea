@@ -1,9 +1,10 @@
 import argparse
 import json
 import random
+from dataclasses import asdict
 from pathlib import Path
 
-from prepare_esconv import load_local_esconv
+from prepare_esconv import generate_seeker_persona, load_local_esconv
 from run_live_rollouts import simulate_conversation
 
 def select_validation_scenarios(
@@ -30,11 +31,34 @@ def select_validation_scenarios(
                 f"Validation record {source_index} must have non-empty "
                 "problem_type and situation fields"
             )
-        scenarios.append({
+        emotion = dialogue.get("emotion_type")
+        if emotion is not None and (
+            not isinstance(emotion, str) or not emotion.strip()
+        ):
+            raise ValueError(
+                f"Validation record {source_index} has an invalid emotion_type"
+            )
+        scenario = {
             "source_index": source_index,
             "problem": problem.strip(),
             "situation": situation.strip(),
-        })
+        }
+        if emotion:
+            scenario["emotion"] = emotion.strip()
+        survey_score = dialogue.get("survey_score", {})
+        seeker_score = (
+            survey_score.get("seeker", {})
+            if isinstance(survey_score, dict)
+            else {}
+        )
+        if (
+            isinstance(seeker_score, dict)
+            and "initial_emotion_intensity" in seeker_score
+        ):
+            scenario["initial_emotion_intensity"] = seeker_score[
+                "initial_emotion_intensity"
+            ]
+        scenarios.append(scenario)
 
     return random.Random(seed).sample(scenarios, num_conversations)
 
@@ -56,6 +80,12 @@ def main() -> None:
     parser.add_argument("--min-turns", type=int, default=8)
     parser.add_argument("--max-turns", type=int, default=12)
     parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument(
+        "--seeker-prompt",
+        choices=("vanilla", "persona"),
+        default="vanilla",
+        help="Use the unchanged vanilla prompt or add a generated seeker persona",
+    )
     args = parser.parse_args()
 
     if args.min_turns < 1 or args.max_turns < args.min_turns:
@@ -103,9 +133,22 @@ def main() -> None:
         for scenario in tqdm(scenarios, desc="Generating validation rollouts"):
             seed_info = {
                 "problem": scenario["problem"],
-                "emotion": None,
+                "emotion": (
+                    scenario.get("emotion")
+                    if args.seeker_prompt == "persona"
+                    else None
+                ),
                 "situation": scenario["situation"],
             }
+            if "initial_emotion_intensity" in scenario:
+                seed_info["initial_emotion_intensity"] = scenario[
+                    "initial_emotion_intensity"
+                ]
+            persona = (
+                generate_seeker_persona(seed_info, args.seed + scenario["source_index"])
+                if args.seeker_prompt == "persona"
+                else None
+            )
             num_turns = random.randint(args.min_turns, args.max_turns)
             transcript = simulate_conversation(
                 model,
@@ -113,15 +156,20 @@ def main() -> None:
                 seed_info,
                 num_turns,
                 use_sft_seeker=True,
+                persona=persona,
             )
-            output_file.write(json.dumps({
+            record = {
                 "id": scenario["source_index"],
                 "source_index": scenario["source_index"],
                 "num_turns": num_turns,
                 "problem": scenario["problem"],
                 "situation": scenario["situation"],
+                "seeker_prompt": args.seeker_prompt,
                 "sft_seeker_transcript": transcript,
-            }, ensure_ascii=False) + "\n")
+            }
+            if persona is not None:
+                record["seeker_persona"] = asdict(persona)
+            output_file.write(json.dumps(record, ensure_ascii=False) + "\n")
             output_file.flush()
 
     print(

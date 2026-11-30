@@ -12,8 +12,13 @@ set -euo pipefail
 
 SEEKER_JOB_ID="${1:-}"
 SUPPORTER_JOB_ID="${2:-}"
+SEEKER_PROMPT="${3:-vanilla}"
 if [[ ! "$SEEKER_JOB_ID" =~ ^[0-9]+$ || ! "$SUPPORTER_JOB_ID" =~ ^[0-9]+$ ]]; then
-    echo "Usage: sbatch sbatch/eval_nrc.sbatch SEEKER_TRAIN_JOB_ID SUPPORTER_TRAIN_JOB_ID" >&2
+    echo "Usage: sbatch sbatch/eval_nrc.sbatch SEEKER_TRAIN_JOB_ID SUPPORTER_TRAIN_JOB_ID [vanilla|persona]" >&2
+    exit 2
+fi
+if [[ "$SEEKER_PROMPT" != "vanilla" && "$SEEKER_PROMPT" != "persona" ]]; then
+    echo "SEEKER_PROMPT must be vanilla or persona" >&2
     exit 2
 fi
 
@@ -51,18 +56,23 @@ for adapter_dir in "$SEEKER_ADAPTER" "$SUPPORTER_ADAPTER"; do
 done
 
 # 1. Generate paired conversations from fresh synthetic scenarios.
+OUTPUT_SUFFIX=""
+if [[ "$SEEKER_PROMPT" == "persona" ]]; then
+    OUTPUT_SUFFIX="_persona"
+fi
 "$PYTHON" run_live_rollouts.py \
     --model-id "$MODEL_ID" \
     --seeker-adapter "$SEEKER_ADAPTER" \
     --supporter-adapter "$SUPPORTER_ADAPTER" \
-    --output-file "eval_outputs/live_rollouts.jsonl" \
+    --output-file "eval_outputs/live_rollouts${OUTPUT_SUFFIX}.jsonl" \
     --num-conversations 50 \
     --min-turns 8 \
     --max-turns 12 \
+    --seeker-prompt "$SEEKER_PROMPT" \
     --seed 42
 
 # 2. Compare NRC emotion profiles for base-seeker and SFT-seeker rollouts.
 # Live rollouts have no human target, so this reports frequencies, not human-alignment Dice scores.
 "$PYTHON" eval_nrc.py \
-    --input-file "eval_outputs/live_rollouts.jsonl" \
-    --report-file "eval_outputs/nrc_eval_report.json"
+    --input-file "eval_outputs/live_rollouts${OUTPUT_SUFFIX}.jsonl" \
+    --report-file "eval_outputs/nrc_eval_report${OUTPUT_SUFFIX}.json"

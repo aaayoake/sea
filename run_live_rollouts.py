@@ -2,6 +2,7 @@ import argparse
 import itertools
 import json
 import random
+from dataclasses import asdict
 from pathlib import Path
 import torch
 from peft import PeftModel
@@ -10,8 +11,13 @@ from transformers import AutoModelForCausalLM, AutoTokenizer
 
 from prepare_esconv import (
     SEEKER_OPENING_PROMPT,
+    SeekerPersona,
+    build_seeker_persona_prompt,
     build_supporter_system_prompt,
     build_system_prompt,
+    estimate_interaction_signals,
+    generate_seeker_persona,
+    update_seeker_state,
 )
 
 TOPIC_DETAILS = {
@@ -130,10 +136,15 @@ def load_scenarios(scenario_file: str | None, seed: int) -> list[dict]:
                     f"{scenario_file}:{line_number} fields problem, emotion, and situation "
                     "must be non-empty strings"
                 )
-            scenarios.append({
+            scenario_data = {
                 key: scenario[key].strip()
                 for key in ("problem", "emotion", "situation")
-            })
+            }
+            if "initial_emotion_intensity" in scenario:
+                scenario_data["initial_emotion_intensity"] = scenario[
+                    "initial_emotion_intensity"
+                ]
+            scenarios.append(scenario_data)
     return scenarios
 
 
@@ -166,14 +177,21 @@ def simulate_conversation(
     num_turns: int,
     use_sft_seeker: bool,
     max_new_tokens: int = 128,
+    persona: SeekerPersona | None = None,
 ) -> list[dict]:
     """Runs a complete multi-turn conversation between Seeker and Supporter."""
+    seeker_state = persona.initial_state if persona is not None else None
+    seeker_system_prompt = (
+        build_seeker_persona_prompt(persona, seeker_state)
+        if persona is not None
+        else build_system_prompt(
+            seed_info["emotion"], seed_info["problem"], seed_info["situation"]
+        )
+    )
     seeker_messages = [
         {
             "role": "system",
-            "content": build_system_prompt(
-                seed_info["emotion"], seed_info["problem"], seed_info["situation"]
-            ),
+            "content": seeker_system_prompt,
         },
         {"role": "user", "content": SEEKER_OPENING_PROMPT},
     ]
@@ -188,12 +206,27 @@ def simulate_conversation(
             seeker_opening = generate_reply(model, tokenizer, seeker_messages, max_new_tokens)
     seeker_messages.append({"role": "assistant", "content": seeker_opening})
     supporter_messages.append({"role": "user", "content": seeker_opening})
-    transcript.append({"speaker": "seeker", "content": seeker_opening})
+    opening_turn = {"speaker": "seeker", "content": seeker_opening}
+    if seeker_state is not None:
+        opening_turn["state"] = asdict(seeker_state)
+    transcript.append(opening_turn)
 
     for _ in range(num_turns):
         # Each role receives only the scenario instructions and generated conversation so far.
         model.set_adapter("supporter")
         supporter_reply = generate_reply(model, tokenizer, supporter_messages, max_new_tokens)
+
+        interaction_signals = None
+        if persona is not None and seeker_state is not None:
+            interaction_signals = estimate_interaction_signals(
+                supporter_reply, seeker_messages[-1]["content"]
+            )
+            seeker_state = update_seeker_state(
+                persona, seeker_state, interaction_signals
+            )
+            seeker_messages[0]["content"] = build_seeker_persona_prompt(
+                persona, seeker_state
+            )
 
         supporter_messages.append({"role": "assistant", "content": supporter_reply})
         seeker_messages.append({"role": "user", "content": supporter_reply})
@@ -209,7 +242,12 @@ def simulate_conversation(
 
         seeker_messages.append({"role": "assistant", "content": seeker_reply})
         supporter_messages.append({"role": "user", "content": seeker_reply})
-        transcript.append({"speaker": "seeker", "content": seeker_reply})
+        seeker_turn = {"speaker": "seeker", "content": seeker_reply}
+        if seeker_state is not None:
+            seeker_turn["state"] = asdict(seeker_state)
+        if interaction_signals is not None:
+            seeker_turn["interaction_signals"] = asdict(interaction_signals)
+        transcript.append(seeker_turn)
 
     return transcript
 
@@ -236,6 +274,12 @@ def main():
         choices=("paired", "sft", "base"),
         default="paired",
         help="Generate paired SFT/base seeker rollouts, or only one seeker variant",
+    )
+    parser.add_argument(
+        "--seeker-prompt",
+        choices=("vanilla", "persona"),
+        default="vanilla",
+        help="Use the unchanged vanilla prompt or add a generated seeker persona",
     )
     parser.add_argument(
         "--min-turns",
@@ -302,19 +346,37 @@ def main():
     with open(args.output_file, "w", encoding="utf-8") as out_f:
         for idx, seed_info in enumerate(tqdm(seeds, desc="Running live rollouts")):
             num_turns = random.randint(args.min_turns, args.max_turns)
+            persona = (
+                generate_seeker_persona(seed_info, args.seed + idx)
+                if args.seeker_prompt == "persona"
+                else None
+            )
 
             record = {
                 "id": idx,
                 "num_turns": num_turns,
                 "seed": seed_info,
+                "seeker_prompt": args.seeker_prompt,
             }
+            if persona is not None:
+                record["seeker_persona"] = asdict(persona)
             if args.seeker_mode in ("paired", "sft"):
                 record["sft_seeker_transcript"] = simulate_conversation(
-                    model, tokenizer, seed_info, num_turns, use_sft_seeker=True
+                    model,
+                    tokenizer,
+                    seed_info,
+                    num_turns,
+                    use_sft_seeker=True,
+                    persona=persona,
                 )
             if args.seeker_mode in ("paired", "base"):
                 record["base_seeker_transcript"] = simulate_conversation(
-                    model, tokenizer, seed_info, num_turns, use_sft_seeker=False
+                    model,
+                    tokenizer,
+                    seed_info,
+                    num_turns,
+                    use_sft_seeker=False,
+                    persona=persona,
                 )
             out_f.write(json.dumps(record, ensure_ascii=False) + "\n")
 

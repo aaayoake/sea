@@ -66,6 +66,21 @@ To supply your own scenario seeds, pass `--scenario-file path/to/scenarios.jsonl
 
 The output contains paired transcripts: the supporter adapter is used in both, while the seeker is generated once with the seeker adapter and once with the unadapted base model. This allows comparison of seeker fine-tuning while holding the supporter constant.
 
+The default `--seeker-prompt vanilla` keeps the original seeker prompt for baseline runs. To opt into reproducible, scenario-grounded seeker personas, use `--seeker-prompt persona`. Personas include four categorical interaction traits (disclosure openness, assertiveness, interpersonal trust, and emotional reactivity), a separate verbosity style, and four dynamic state values (distress, perceived responsiveness, disclosure readiness, and frustration). When present in a custom scenario JSONL, `initial_emotion_intensity` must be between 1 and 5; the ESConv validation rollout reads it from `survey_score.seeker.initial_emotion_intensity`. After each supporter reply, lightweight lexical and word-overlap heuristics estimate validation, relevance, misunderstanding, and pressure, then make small state updates. These are exploratory heuristics, not validated psychological measures. Current state and signal estimates are recorded on persona-mode seeker turns. Persona instructions remain private to the seeker, and the supporter still receives only the conversation. To run persona evaluation through Slurm (the default remains vanilla), append `persona`:
+
+```bash
+sbatch sbatch/eval_nrc.sbatch "$SEEKER_JOB" "$SUPPORTER_JOB" persona
+```
+
+Persona mode writes separate `live_rollouts_persona.jsonl` and `nrc_eval_report_persona.json` files, leaving the vanilla outputs intact. Persona generation is not applied to SFT preparation, so the existing training data and vanilla baseline remain unchanged.
+
+The same prompt option is available for held-out validation scenarios; append `persona` after the conversation count:
+
+```bash
+sbatch sbatch/generate_val_conversations.sbatch \
+  "$SEEKER_JOB" "$SUPPORTER_JOB" 50 persona
+```
+
 To generate exactly three conversations using only the final seeker adapter (no base-seeker comparison), submit:
 
 ```bash
@@ -82,7 +97,7 @@ To seed complete conversations with held-out ESConv problems and situations whil
 sbatch sbatch/generate_val_conversations.sbatch <SEEKER_JOB_ID> <SUPPORTER_JOB_ID> [NUM_CONVERSATIONS]
 ```
 
-The script samples 50 records by default from `esconv_val.json` (195 records in the current validation file). It gives the model only each record's problem category and situation; the original dialogue and emotion label are not included in generation. The seeker is not asked to predict or use a fixed emotion label; feelings can emerge naturally from the situation. The supporter adapter and newly generated dialogue are used for the alternating support turns. Each conversation has 8–12 supporter/seeker exchange rounds after the seeker's opening.
+The script samples 50 records by default from `esconv_val.json` (195 records in the current validation file). Vanilla mode gives the model each record's problem category and situation, omitting the original emotion category and intensity as before. Persona mode additionally grounds the Seeker in the record's `emotion_type` and `survey_score.seeker.initial_emotion_intensity`. The original dialogue is never included in generation. The supporter adapter and newly generated dialogue are used for the alternating support turns. Each conversation has 8–12 supporter/seeker exchange rounds after the seeker's opening.
 
 Outputs are written to `eval_outputs/val_live_rollouts_<rollout-job-id>.jsonl` to avoid overwriting prior runs. Each record contains the source index, problem, situation, and generated transcript, but no inferred or reference emotion label. The original validation transcript is not copied into the output. These generated dialogues are alternative simulations of the scenarios, not expected replicas of the held-out human conversations.
 
