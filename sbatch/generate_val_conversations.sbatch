@@ -40,6 +40,15 @@ if [[ ! -x "$PYTHON" ]]; then
     exit 2
 fi
 
+echo "SLURM_JOB_ID=${SLURM_JOB_ID:-unset}"
+echo "CUDA_VISIBLE_DEVICES=${CUDA_VISIBLE_DEVICES:-unset}"
+if command -v nvidia-smi >/dev/null 2>&1; then
+    nvidia-smi -L
+else
+    echo "nvidia-smi not found on compute-node PATH"
+fi
+"$PYTHON" -c 'import torch; print("cuda_available:", torch.cuda.is_available(), "device_count:", torch.cuda.device_count()); torch.cuda.init(); print("device:", torch.cuda.get_device_name(0))'
+
 MODEL_ID="${MODEL_ID:-meta-llama/Llama-3.1-8B-Instruct}"
 export HF_HUB_OFFLINE=1
 export HF_DATASETS_OFFLINE=1
