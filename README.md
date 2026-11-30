@@ -147,6 +147,8 @@ sbatch sbatch/compare_seeker_sft_adapters.sbatch \
 
 This tests the old and retrained adapters against both the baseline and fuller prompts, plus the base model for each prompt. The comparison JSONL can be scored with `eval_nrc.py` without `--reference-file`; its human targets are included inline.
 
+SFT preprocessing now removes oldest complete history turns when needed to keep the full target response within `--max-seq-len`; training logs how many examples required this. It raises an error rather than silently truncating a target if the remaining prompt and response still do not fit. Llama 3 generation stops on both EOS and end-of-turn tokens.
+
 NRC scoring only needs the generated JSONL and runs on CPU. To score an existing paired rollout without loading a model or requesting a GPU, submit:
 
 ```bash

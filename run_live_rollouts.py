@@ -9,6 +9,8 @@ from peft import PeftModel
 from tqdm import tqdm
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
+from generation_utils import llama3_eos_token_ids
+
 from prepare_esconv import (
     SEEKER_OPENING_PROMPT,
     SeekerPersona,
@@ -165,7 +167,7 @@ def generate_reply(model, tokenizer, messages: list[dict], max_new_tokens: int =
         temperature=0.7,
         top_p=0.9,
         pad_token_id=tokenizer.pad_token_id,
-        eos_token_id=tokenizer.eos_token_id,
+        eos_token_id=llama3_eos_token_ids(tokenizer),
     )
     return tokenizer.decode(outputs[0][input_len:], skip_special_tokens=True).strip()
 

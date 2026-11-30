@@ -8,6 +8,8 @@ from datasets import Dataset
 from peft import LoraConfig, get_peft_model
 from transformers import AutoModelForCausalLM, AutoTokenizer, get_cosine_schedule_with_warmup
 
+from sft_data import build_sft_example
+
 
 def load_jsonl(path: str) -> Dataset:
     records = []
@@ -16,62 +18,6 @@ def load_jsonl(path: str) -> Dataset:
             if line.strip():
                 records.append(json.loads(line))
     return Dataset.from_list(records)
-
-
-def tokenize_with_response_mask(messages: list[dict], tokenizer, max_seq_len: int) -> dict:
-    """
-    Tokenizes a multi-turn conversation using the Llama chat template and creates a binary
-    response_mask where ONLY the final target assistant turn has mask == 1.
-    """
-    assert messages[-1]["role"] == "assistant", "Final target turn must have the assistant role."
-
-    prompt_messages = messages[:-1]
-    prompt_text = tokenizer.apply_chat_template(
-        prompt_messages,
-        tokenize=False,
-        add_generation_prompt=True,
-    )
-    full_text = tokenizer.apply_chat_template(
-        messages,
-        tokenize=False,
-        add_generation_prompt=False,
-    )
-
-    prompt_ids = tokenizer(prompt_text, add_special_tokens=False)["input_ids"]
-    full_ids = tokenizer(
-        full_text,
-        add_special_tokens=False,
-        truncation=True,
-        max_length=max_seq_len,
-    )["input_ids"]
-
-    shared_length = min(len(prompt_ids), len(full_ids))
-    if prompt_ids[:shared_length] != full_ids[:shared_length]:
-        raise ValueError(
-            "Chat-template tokenization does not preserve the prompt as a prefix of "
-            "the full conversation; cannot safely construct the response loss mask."
-        )
-
-    prompt_len = min(len(prompt_ids), len(full_ids))
-    response_mask = [0] * prompt_len + [1] * (len(full_ids) - prompt_len)
-    attention_mask = [1] * len(full_ids)
-
-    return {
-        "input_ids": torch.tensor(full_ids, dtype=torch.long),
-        "attention_mask": torch.tensor(attention_mask, dtype=torch.long),
-        "response_mask": torch.tensor(response_mask, dtype=torch.long),
-    }
-
-
-def build_sft_example(messages: list[dict], tokenizer, max_seq_len: int) -> dict:
-    example = tokenize_with_response_mask(messages, tokenizer, max_seq_len)
-    labels = example["input_ids"].clone()
-    labels[example["response_mask"] == 0] = -100
-    return {
-        "input_ids": example["input_ids"],
-        "attention_mask": example["attention_mask"],
-        "labels": labels,
-    }
 
 
 def build_model_and_tokenizer(model_id: str, rank: int, alpha: int, dropout: float):
@@ -148,7 +94,18 @@ def train_loop(
         batched=False,
     )
 
-    # Filter out any truncated examples where the entire assistant response was cut off
+    train_dropped = processed_train["dropped_context_turns"]
+    val_dropped = processed_val["dropped_context_turns"]
+    train_dropped_examples = sum(turns > 0 for turns in train_dropped)
+    val_dropped_examples = sum(turns > 0 for turns in val_dropped)
+    print(
+        "Examples with oldest history removed to preserve full targets: "
+        f"train={train_dropped_examples}/{len(processed_train)} "
+        f"({sum(train_dropped)} turns), "
+        f"validation={val_dropped_examples}/{len(processed_val)} "
+        f"({sum(val_dropped)} turns)"
+    )
+
     processed_train = processed_train.filter(lambda ex: any(l != -100 for l in ex["labels"]))
     processed_val = processed_val.filter(lambda ex: any(l != -100 for l in ex["labels"]))
 

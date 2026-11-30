@@ -4,6 +4,7 @@ import random
 from pathlib import Path
 
 from prepare_esconv import FULLER_RESPONSE_GUIDANCE
+from generation_utils import llama3_eos_token_ids
 
 
 CONDITIONS = (
@@ -104,7 +105,7 @@ def _generate_reply(
                     temperature=0.7,
                     top_p=0.9,
                     pad_token_id=tokenizer.pad_token_id,
-                    eos_token_id=tokenizer.eos_token_id,
+                    eos_token_id=llama3_eos_token_ids(tokenizer),
                 )
         else:
             model.set_adapter(adapter_name)
@@ -115,7 +116,7 @@ def _generate_reply(
                 temperature=0.7,
                 top_p=0.9,
                 pad_token_id=tokenizer.pad_token_id,
-                eos_token_id=tokenizer.eos_token_id,
+                eos_token_id=llama3_eos_token_ids(tokenizer),
             )
     return tokenizer.decode(outputs[0][input_len:], skip_special_tokens=True).strip()
 

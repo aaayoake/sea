@@ -11,6 +11,7 @@ from prepare_esconv import (
     build_seeker_persona_prompt,
     generate_seeker_persona,
 )
+from generation_utils import llama3_eos_token_ids
 
 
 SHORT_GUIDANCE = "Keep responses conversational, usually 1-2 short sentences."
@@ -153,7 +154,7 @@ def _generate_reply(model, tokenizer, messages: list[dict], torch_seed: int) -> 
             temperature=0.7,
             top_p=0.9,
             pad_token_id=tokenizer.pad_token_id,
-            eos_token_id=tokenizer.eos_token_id,
+            eos_token_id=llama3_eos_token_ids(tokenizer),
         )
     return tokenizer.decode(outputs[0][input_len:], skip_special_tokens=True).strip()
 
