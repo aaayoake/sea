@@ -4,7 +4,7 @@
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=32G
-#SBATCH --time=02:00:00
+#SBATCH --time=04:00:00
 #SBATCH --output=slurm-%x-%j.out
 #SBATCH --error=slurm-%x-%j.err
 
@@ -14,8 +14,15 @@ SEEKER_JOB_ID="${1:-}"
 SUPPORTER_JOB_ID="${2:-}"
 NUM_CONVERSATIONS="${3:-50}"
 SEEKER_PROMPT="${4:-vanilla}"
-if [[ ! "$SEEKER_JOB_ID" =~ ^[0-9]+$ || ! "$SUPPORTER_JOB_ID" =~ ^[0-9]+$ ]]; then
-    echo "Usage: sbatch sbatch/generate_val_conversations.sbatch SEEKER_TRAIN_JOB_ID SUPPORTER_TRAIN_JOB_ID [NUM_CONVERSATIONS] [vanilla|persona]" >&2
+CHECKPOINT_KIND="${5:-final}"
+SEEKER_VERBOSITY="${6:-baseline}"
+if [[ "$SEEKER_JOB_ID" == "base" ]]; then
+    SEEKER_MODE="base"
+else
+    SEEKER_MODE="sft"
+fi
+if [[ ( "$SEEKER_MODE" == "sft" && ! "$SEEKER_JOB_ID" =~ ^[0-9]+$ ) || ! "$SUPPORTER_JOB_ID" =~ ^[0-9]+$ ]]; then
+    echo "Usage: sbatch sbatch/generate_val_conversations.sbatch SEEKER_TRAIN_JOB_ID|base SUPPORTER_TRAIN_JOB_ID [NUM_CONVERSATIONS] [vanilla|persona] [best|final] [baseline|moderate|elaborate]" >&2
     exit 2
 fi
 if [[ ! "$NUM_CONVERSATIONS" =~ ^[1-9][0-9]*$ ]]; then
@@ -24,6 +31,18 @@ if [[ ! "$NUM_CONVERSATIONS" =~ ^[1-9][0-9]*$ ]]; then
 fi
 if [[ "$SEEKER_PROMPT" != "vanilla" && "$SEEKER_PROMPT" != "persona" ]]; then
     echo "SEEKER_PROMPT must be vanilla or persona" >&2
+    exit 2
+fi
+if [[ "$CHECKPOINT_KIND" != "best" && "$CHECKPOINT_KIND" != "final" ]]; then
+    echo "CHECKPOINT_KIND must be best or final" >&2
+    exit 2
+fi
+if [[ "$SEEKER_VERBOSITY" != "baseline" && "$SEEKER_VERBOSITY" != "moderate" && "$SEEKER_VERBOSITY" != "elaborate" ]]; then
+    echo "SEEKER_VERBOSITY must be baseline, moderate, or elaborate" >&2
+    exit 2
+fi
+if [[ "$SEEKER_PROMPT" == "persona" && "$SEEKER_VERBOSITY" != "baseline" ]]; then
+    echo "Persona prompts use persona-generated verbosity; leave SEEKER_VERBOSITY at baseline" >&2
     exit 2
 fi
 
@@ -64,26 +83,42 @@ if [[ ! -f "esconv_val.json" ]]; then
     exit 2
 fi
 
-SEEKER_ADAPTER="checkpoints/${SEEKER_JOB_ID}/seeker/final"
-SUPPORTER_ADAPTER="checkpoints/${SUPPORTER_JOB_ID}/supporter/final"
-for adapter_dir in "$SEEKER_ADAPTER" "$SUPPORTER_ADAPTER"; do
+SUPPORTER_ADAPTER="checkpoints/${SUPPORTER_JOB_ID}/supporter/${CHECKPOINT_KIND}"
+if [[ "$SEEKER_MODE" == "sft" ]]; then
+    SEEKER_ADAPTER="checkpoints/${SEEKER_JOB_ID}/seeker/${CHECKPOINT_KIND}"
+    adapter_dirs=("$SEEKER_ADAPTER" "$SUPPORTER_ADAPTER")
+else
+    adapter_dirs=("$SUPPORTER_ADAPTER")
+fi
+for adapter_dir in "${adapter_dirs[@]}"; do
     if [[ ! -d "$adapter_dir" ]]; then
-        echo "Final adapter checkpoint not found: $(pwd)/$adapter_dir" >&2
+        echo "Adapter checkpoint not found: $(pwd)/$adapter_dir" >&2
         exit 2
     fi
 done
 
-OUTPUT_FILE="eval_outputs/val_live_rollouts_${SLURM_JOB_ID}.jsonl"
-"$PYTHON" -u generate_val_conversations.py \
+if [[ "$SEEKER_MODE" == "sft" && "$SEEKER_VERBOSITY" == "baseline" ]]; then
+    OUTPUT_TAG="$SEEKER_PROMPT"
+else
+    OUTPUT_TAG="${SEEKER_PROMPT}_${SEEKER_MODE}_${SEEKER_VERBOSITY}"
+fi
+OUTPUT_FILE="eval_outputs/val_live_rollouts_${OUTPUT_TAG}_${SLURM_JOB_ID}.jsonl"
+GENERATION_ARGS=(
     --model-id "$MODEL_ID" \
-    --seeker-adapter "$SEEKER_ADAPTER" \
     --supporter-adapter "$SUPPORTER_ADAPTER" \
     --input-file esconv_val.json \
     --output-file "$OUTPUT_FILE" \
     --num-conversations "$NUM_CONVERSATIONS" \
     --min-turns 16 \
     --max-turns 24 \
+    --seeker-mode "$SEEKER_MODE" \
     --seeker-prompt "$SEEKER_PROMPT" \
+    --seeker-verbosity "$SEEKER_VERBOSITY" \
     --seed 42
+)
+if [[ "$SEEKER_MODE" == "sft" ]]; then
+    GENERATION_ARGS+=(--seeker-adapter "$SEEKER_ADAPTER")
+fi
+"$PYTHON" -u generate_val_conversations.py "${GENERATION_ARGS[@]}"
 
-echo "Generated $NUM_CONVERSATIONS $SEEKER_PROMPT validation-seeded conversations in $OUTPUT_FILE"
+echo "Generated $NUM_CONVERSATIONS $SEEKER_MODE-Seeker $SEEKER_PROMPT validation-seeded conversations ($SEEKER_VERBOSITY verbosity) in $OUTPUT_FILE"

@@ -11,12 +11,20 @@ from prepare_esconv import FULLER_RESPONSE_GUIDANCE, build_system_prompt
 class FullerResponseDatasetTests(unittest.TestCase):
     def test_baseline_prompt_is_unchanged_and_fuller_prompt_is_contextual(self):
         baseline = build_system_prompt("anxiety", "work", "My job is uncertain.")
+        moderate = build_system_prompt(
+            "anxiety", "work", "My job is uncertain.", response_style="moderate"
+        )
+        elaborate = build_system_prompt(
+            "anxiety", "work", "My job is uncertain.", response_style="elaborate"
+        )
         fuller = build_system_prompt(
             "anxiety", "work", "My job is uncertain.", response_style="fuller"
         )
 
         self.assertIn("usually 1-2 short sentences", baseline)
         self.assertNotIn(FULLER_RESPONSE_GUIDANCE, baseline)
+        self.assertIn("usually 2 concise sentences", moderate)
+        self.assertIn("usually 2-3 concise sentences", elaborate)
         self.assertIn(FULLER_RESPONSE_GUIDANCE, fuller)
         self.assertNotIn("usually 1-2 short sentences", fuller)
         with self.assertRaisesRegex(ValueError, "response_style"):

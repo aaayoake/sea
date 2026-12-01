@@ -382,10 +382,19 @@ def build_system_prompt(
 ) -> str:
     if response_style == "baseline":
         response_guidance = "Keep responses conversational, usually 1-2 short sentences. "
+    elif response_style == "moderate":
+        response_guidance = "Use a moderate response length, usually 2 concise sentences. "
+    elif response_style == "elaborate":
+        response_guidance = (
+            "Use a more detailed response, usually 2-3 concise sentences, adding a "
+            "relevant feeling or detail when it fits naturally. "
+        )
     elif response_style == "fuller":
         response_guidance = FULLER_RESPONSE_GUIDANCE + " "
     else:
-        raise ValueError("response_style must be 'baseline' or 'fuller'")
+        raise ValueError(
+            "response_style must be 'baseline', 'moderate', 'elaborate', or 'fuller'"
+        )
 
     emotion_context = (
         f"Primary Emotion: {emotion}\n"

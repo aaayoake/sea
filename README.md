@@ -106,16 +106,35 @@ The script loads each job's `final` adapter and writes three fresh conversations
 To seed complete conversations with held-out ESConv problems and situations while letting the seeker express feelings naturally, submit:
 
 ```bash
-sbatch sbatch/generate_val_conversations.sbatch <SEEKER_JOB_ID> <SUPPORTER_JOB_ID> [NUM_CONVERSATIONS]
+sbatch sbatch/generate_val_conversations.sbatch \
+  <SEEKER_JOB_ID|base> <SUPPORTER_JOB_ID> [NUM_CONVERSATIONS] \
+  [vanilla|persona] [best|final] [baseline|moderate|elaborate]
 ```
 
-The script samples 50 records by default from `esconv_val.json` (195 records in the current validation file). Vanilla mode gives the model each record's problem category and situation, omitting the original emotion category and intensity as before. Persona mode additionally grounds the Seeker in the record's `emotion_type` and `survey_score.seeker.initial_emotion_intensity`. The original dialogue is never included in generation. The supporter adapter and newly generated dialogue are used for the alternating support turns. Each conversation has 8–12 supporter/seeker exchange rounds after the seeker's opening.
+The script samples 50 records by default from `esconv_val.json` (195 records in the current validation file). Vanilla mode gives the model each record's problem category and situation, omitting the original emotion category and intensity as before. Persona mode additionally grounds the Seeker in the record's `emotion_type` and `survey_score.seeker.initial_emotion_intensity`. The original dialogue is never included in generation. The Supporter adapter and newly generated dialogue are used for the alternating support turns. Each conversation has 16–24 supporter/seeker exchange rounds after the seeker's opening.
 
-Outputs are written to `eval_outputs/val_live_rollouts_<rollout-job-id>.jsonl` to avoid overwriting prior runs. Each record contains the source index, problem, situation, and generated transcript, but no inferred or reference emotion label. The original validation transcript is not copied into the output. These generated dialogues are alternative simulations of the scenarios, not expected replicas of the held-out human conversations.
+Use a numeric Seeker training job ID for SFT, or the literal `base` to use the unadapted base model as Seeker. The checkpoint kind selects `best` or `final` for the Supporter, and also the Seeker when using SFT. `baseline`, `moderate`, and `elaborate` verbosity settings apply to vanilla prompts; persona prompts use the verbosity sampled as part of each persona.
+
+For the four-condition comparison (base-moderate, base-elaborate, SFT-vanilla, SFT-persona), submit:
+
+```bash
+SUPPORTER_JOB_ID=YOUR_SUPPORTER_TRAIN_JOB_ID
+
+sbatch sbatch/generate_val_conversations.sbatch \
+  base "$SUPPORTER_JOB_ID" 100 vanilla best moderate
+sbatch sbatch/generate_val_conversations.sbatch \
+  base "$SUPPORTER_JOB_ID" 100 vanilla best elaborate
+sbatch sbatch/generate_val_conversations.sbatch \
+  7438659 "$SUPPORTER_JOB_ID" 100 vanilla best
+sbatch sbatch/generate_val_conversations.sbatch \
+  7438659 "$SUPPORTER_JOB_ID" 100 persona best
+```
+
+All four jobs use seed 42, so they select the same validation scenarios and turn counts. Base-style outputs include the mode and verbosity in the filename; SFT baseline filenames retain the existing `val_live_rollouts_<prompt>_<job-id>.jsonl` pattern. Each record records the Seeker mode, prompt, actual verbosity, source index, and generated transcript, but no human reference transcript or inferred emotion label. These generated dialogues are alternative simulations, not expected replicas of the held-out conversations.
 
 ## Evaluate
 
-The NRC evaluation reads paired live transcripts and compares emotion-word frequencies and word counts for base-seeker and SFT-seeker responses. It also accepts validation-seeded rollouts containing only `sft_seeker_transcript`; for these, it reports NRC frequencies and word counts for SFT seeker turns only, without requiring or inventing a base-seeker comparison. Because generated conversations are alternatives rather than reference transcripts, these profiles are descriptive and do not claim human alignment.
+The NRC evaluation reads paired live transcripts and compares emotion-word frequencies and word counts for base-Seeker and SFT-Seeker responses. It also accepts validation-seeded rollouts containing either Seeker transcript; with `--reference-file esconv_val.json`, it compares the generated base or SFT Seeker turns to the matching human Seeker turns. Without a reference file, the reports are descriptive profiles, not measures of conversational quality.
 
 ### Diagnose Seeker response length
 

@@ -72,7 +72,7 @@ def main() -> None:
         )
     )
     parser.add_argument("--model-id", default="meta-llama/Llama-3.1-8B-Instruct")
-    parser.add_argument("--seeker-adapter", required=True)
+    parser.add_argument("--seeker-adapter")
     parser.add_argument("--supporter-adapter", required=True)
     parser.add_argument("--input-file", default="esconv_val.json")
     parser.add_argument("--output-file", default="eval_outputs/val_live_rollouts.jsonl")
@@ -81,19 +81,40 @@ def main() -> None:
     parser.add_argument("--max-turns", type=int, default=24)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument(
+        "--seeker-mode",
+        choices=("sft", "base"),
+        default="sft",
+        help="Use the Seeker LoRA adapter or the unadapted base model",
+    )
+    parser.add_argument(
         "--seeker-prompt",
         choices=("vanilla", "persona"),
         default="vanilla",
         help="Use the unchanged vanilla prompt or add a generated seeker persona",
     )
+    parser.add_argument(
+        "--seeker-verbosity",
+        choices=("baseline", "moderate", "elaborate"),
+        default="baseline",
+        help="Response-length guidance for vanilla prompts; persona prompts set their own",
+    )
     args = parser.parse_args()
 
     if args.min_turns < 1 or args.max_turns < args.min_turns:
         raise ValueError("Turn counts must satisfy 1 <= min-turns <= max-turns")
+    if args.seeker_mode == "sft" and not args.seeker_adapter:
+        raise ValueError("--seeker-adapter is required when --seeker-mode is sft")
+    if args.seeker_mode == "base" and args.seeker_adapter:
+        raise ValueError("--seeker-adapter must be omitted when --seeker-mode is base")
+    if args.seeker_prompt == "persona" and args.seeker_verbosity != "baseline":
+        raise ValueError(
+            "--seeker-verbosity applies only to vanilla prompts; persona verbosity "
+            "is generated as part of the persona"
+        )
     scenarios = select_validation_scenarios(
         args.input_file, args.num_conversations, args.seed
     )
-    if not Path(args.seeker_adapter).is_dir():
+    if args.seeker_adapter and not Path(args.seeker_adapter).is_dir():
         raise FileNotFoundError(f"Seeker adapter directory does not exist: {args.seeker_adapter}")
     if not Path(args.supporter_adapter).is_dir():
         raise FileNotFoundError(
@@ -120,13 +141,24 @@ def main() -> None:
         local_files_only=True,
     )
 
-    print("Attaching seeker and supporter adapters...")
-    model = PeftModel.from_pretrained(
-        base_model, args.seeker_adapter, adapter_name="seeker", local_files_only=True
-    )
-    model.load_adapter(
-        args.supporter_adapter, adapter_name="supporter", local_files_only=True
-    )
+    print("Attaching supporter adapter...")
+    if args.seeker_mode == "sft":
+        model = PeftModel.from_pretrained(
+            base_model,
+            args.seeker_adapter,
+            adapter_name="seeker",
+            local_files_only=True,
+        )
+        model.load_adapter(
+            args.supporter_adapter, adapter_name="supporter", local_files_only=True
+        )
+    else:
+        model = PeftModel.from_pretrained(
+            base_model,
+            args.supporter_adapter,
+            adapter_name="supporter",
+            local_files_only=True,
+        )
     model.eval()
 
     with open(args.output_file, "w", encoding="utf-8") as output_file:
@@ -155,8 +187,9 @@ def main() -> None:
                 tokenizer,
                 seed_info,
                 num_turns,
-                use_sft_seeker=True,
+                use_sft_seeker=args.seeker_mode == "sft",
                 persona=persona,
+                response_style=args.seeker_verbosity,
             )
             record = {
                 "id": scenario["source_index"],
@@ -164,8 +197,12 @@ def main() -> None:
                 "num_turns": num_turns,
                 "problem": scenario["problem"],
                 "situation": scenario["situation"],
+                "seeker_mode": args.seeker_mode,
                 "seeker_prompt": args.seeker_prompt,
-                "sft_seeker_transcript": transcript,
+                "seeker_verbosity": (
+                    persona.verbosity if persona is not None else args.seeker_verbosity
+                ),
+                f"{args.seeker_mode}_seeker_transcript": transcript,
             }
             if persona is not None:
                 record["seeker_persona"] = asdict(persona)
@@ -173,8 +210,8 @@ def main() -> None:
             output_file.flush()
 
     print(
-        f"Saved {len(scenarios)} complete validation-seeded conversations "
-        f"to {args.output_file}"
+        f"Saved {len(scenarios)} complete validation-seeded "
+        f"{args.seeker_mode}-Seeker conversations to {args.output_file}"
     )
 
 

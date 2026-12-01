@@ -180,6 +180,7 @@ def simulate_conversation(
     use_sft_seeker: bool,
     max_new_tokens: int = 128,
     persona: SeekerPersona | None = None,
+    response_style: str = "baseline",
 ) -> list[dict]:
     """Runs a complete multi-turn conversation between Seeker and Supporter."""
     seeker_state = persona.initial_state if persona is not None else None
@@ -187,7 +188,10 @@ def simulate_conversation(
         build_seeker_persona_prompt(persona, seeker_state)
         if persona is not None
         else build_system_prompt(
-            seed_info["emotion"], seed_info["problem"], seed_info["situation"]
+            seed_info["emotion"],
+            seed_info["problem"],
+            seed_info["situation"],
+            response_style=response_style,
         )
     )
     seeker_messages = [

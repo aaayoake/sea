@@ -1,14 +1,90 @@
+import json
+import tempfile
 import unittest
+from pathlib import Path
 from unittest.mock import patch
 
 from eval_nrc import (
     NRC_CATEGORIES,
+    evaluate_validation_references,
     evaluate_verbosity_ablation,
+    normalize_live_rollouts,
     normalize_verbosity_ablation,
 )
 
 
 class VerbosityAblationEvaluationTests(unittest.TestCase):
+    def test_normalizes_base_only_validation_rollouts(self):
+        source_records = [
+            {
+                "id": 4,
+                "base_seeker_transcript": [
+                    {"speaker": "seeker", "content": "Base opening."},
+                    {"speaker": "supporter", "content": "Support."},
+                    {"speaker": "seeker", "content": "Base reply."},
+                ],
+            }
+        ]
+
+        self.assertEqual(
+            normalize_live_rollouts(source_records),
+            [
+                {"base_response": "Base opening."},
+                {"base_response": "Base reply."},
+            ],
+        )
+
+    def test_validation_reference_comparison_reports_base_and_sft(self):
+        source_records = [
+            {
+                "source_index": 0,
+                "problem": "work",
+                "situation": "My job is uncertain.",
+                "base_seeker_transcript": [
+                    {"speaker": "seeker", "content": "Base reply."},
+                ],
+                "sft_seeker_transcript": [
+                    {"speaker": "seeker", "content": "SFT reply."},
+                ],
+            }
+        ]
+
+        def fake_stats(texts, _lexicon, _lemmatizer):
+            return {
+                "total_turns": len(texts),
+                "total_words": len(texts),
+                "avg_words_per_turn": 1.0,
+                "freqs": {category: 0.1 for category in NRC_CATEGORIES},
+                "top_matched_words": [],
+            }
+
+        with tempfile.TemporaryDirectory() as temp_dir:
+            reference_path = Path(temp_dir) / "esconv_val.json"
+            reference_path.write_text(
+                json.dumps({
+                    "problem_type": "work",
+                    "situation": "My job is uncertain.",
+                    "dialog": [{"speaker": "usr", "text": "Human response."}],
+                }) + "\n",
+                encoding="utf-8",
+            )
+            with patch("eval_nrc.compute_nrc_stats", side_effect=fake_stats):
+                report = evaluate_validation_references(
+                    source_records,
+                    str(reference_path),
+                    lexicon={},
+                    lemmatizer=None,
+                )
+
+        self.assertEqual(
+            set(report["nrc"]["comparisons"]),
+            {"base", "sft"},
+        )
+        self.assertEqual(report["generated_seeker_turns_by_mode"], {
+            "base": 1,
+            "sft": 1,
+        })
+
     def test_normalizes_baseline_pairs_and_preserves_all_conditions(self):
         source_records = [
             {

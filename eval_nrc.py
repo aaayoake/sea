@@ -253,24 +253,29 @@ def evaluate_subset(records: list[dict], lexicon: dict, lemmatizer: WordNetLemma
 def normalize_live_rollouts(source_records: list[dict]) -> list[dict]:
     records = []
     for record in source_records:
-        if "sft_seeker_transcript" not in record:
+        has_sft = "sft_seeker_transcript" in record
+        has_base = "base_seeker_transcript" in record
+        if not has_sft and not has_base:
             records.append(record)
             continue
 
-        sft_turns = [
-            turn for turn in record["sft_seeker_transcript"]
-            if turn.get("speaker") == "seeker"
-        ]
-        if "base_seeker_transcript" not in record:
-            records.extend(
-                {"sft_response": turn["content"]}
-                for turn in sft_turns
-            )
-        else:
-            base_turns = [
+        sft_turns = (
+            [
+                turn for turn in record["sft_seeker_transcript"]
+                if turn.get("speaker") == "seeker"
+            ]
+            if has_sft
+            else []
+        )
+        base_turns = (
+            [
                 turn for turn in record["base_seeker_transcript"]
                 if turn.get("speaker") == "seeker"
             ]
+            if has_base
+            else []
+        )
+        if has_sft and has_base:
             if len(base_turns) != len(sft_turns):
                 raise ValueError(f"Rollout {record.get('id', '?')} has unpaired seeker turns")
             for base_turn, sft_turn in zip(base_turns, sft_turns):
@@ -278,6 +283,16 @@ def normalize_live_rollouts(source_records: list[dict]) -> list[dict]:
                     "base_response": base_turn["content"],
                     "sft_response": sft_turn["content"],
                 })
+        elif has_sft:
+            records.extend(
+                {"sft_response": turn["content"]}
+                for turn in sft_turns
+            )
+        else:
+            records.extend(
+                {"base_response": turn["content"]}
+                for turn in base_turns
+            )
     return records
 
 
@@ -380,15 +395,38 @@ def evaluate_validation_references(
             for row in [json.loads(line)]
         ]
 
-    generated_texts = []
+    modes = tuple(
+        mode
+        for mode, field in (
+            ("base", "base_seeker_transcript"),
+            ("sft", "sft_seeker_transcript"),
+        )
+        if any(field in record for record in source_records)
+    )
+    if not modes:
+        raise ValueError(
+            "Validation reference comparison requires base_seeker_transcript "
+            "or sft_seeker_transcript records"
+        )
+
+    generated_texts = {mode: [] for mode in modes}
     human_texts = []
     per_conversation = []
     seen_indices = set()
 
     for record in source_records:
-        if "sft_seeker_transcript" not in record:
+        record_modes = tuple(
+            mode
+            for mode, field in (
+                ("base", "base_seeker_transcript"),
+                ("sft", "sft_seeker_transcript"),
+            )
+            if field in record
+        )
+        if record_modes != modes:
             raise ValueError(
-                "Validation reference comparison requires sft_seeker_transcript records"
+                "Validation rollout records must contain the same Seeker model "
+                "transcripts"
             )
         source_index = record.get("source_index")
         if not isinstance(source_index, int) or not 0 <= source_index < len(reference_dialogues):
@@ -409,71 +447,119 @@ def evaluate_validation_references(
                 f"Rollout {source_index} situation does not match the validation reference"
             )
 
-        conversation_generated = [
-            turn["content"]
-            for turn in record["sft_seeker_transcript"]
-            if turn.get("speaker") == "seeker" and turn.get("content", "").strip()
-        ]
+        generated_conversations = {
+            mode: [
+                turn["content"]
+                for turn in record[f"{mode}_seeker_transcript"]
+                if turn.get("speaker") == "seeker" and turn.get("content", "").strip()
+            ]
+            for mode in modes
+        }
         conversation_human = [
             turn["text"].strip()
             for turn in reference.get("dialog", [])
             if turn.get("speaker") == "usr" and turn.get("text", "").strip()
         ]
-        generated_texts.extend(conversation_generated)
+        for mode in modes:
+            generated_texts[mode].extend(generated_conversations[mode])
         human_texts.extend(conversation_human)
 
-        generated_conversation_stats = compute_nrc_stats(
-            conversation_generated, lexicon, lemmatizer
-        )
         human_conversation_stats = compute_nrc_stats(
             conversation_human, lexicon, lemmatizer
         )
-        conversation_dice = {
-            category: sorensen_dice(
-                generated_conversation_stats["freqs"][category],
-                human_conversation_stats["freqs"][category],
+        generated_conversation_stats = {
+            mode: compute_nrc_stats(
+                generated_conversations[mode], lexicon, lemmatizer
             )
-            for category in NRC_CATEGORIES
+            for mode in modes
         }
-        per_conversation.append({
+        conversation_comparisons = {}
+        for mode, generated_stats in generated_conversation_stats.items():
+            per_category_dice = {
+                category: sorensen_dice(
+                    generated_stats["freqs"][category],
+                    human_conversation_stats["freqs"][category],
+                )
+                for category in NRC_CATEGORIES
+            }
+            conversation_comparisons[mode] = {
+                "per_category_dice": per_category_dice,
+                "mean_dice": sum(per_category_dice.values()) / len(NRC_CATEGORIES),
+            }
+        conversation_result = {
             "source_index": source_index,
             "problem": reference.get("problem_type"),
             "situation": reference.get("situation"),
-            "generated_sft": generated_conversation_stats,
             "human_reference": human_conversation_stats,
+            "generated": generated_conversation_stats,
             "nrc": {
-                "per_category_dice": conversation_dice,
-                "mean_dice": sum(conversation_dice.values()) / len(NRC_CATEGORIES),
+                "per_category_dice": conversation_comparisons[
+                    "sft" if "sft" in modes else "base"
+                ]["per_category_dice"],
+                "mean_dice": conversation_comparisons[
+                    "sft" if "sft" in modes else "base"
+                ]["mean_dice"],
+                "comparisons": conversation_comparisons,
             },
-        })
+        }
+        if "sft" in generated_conversation_stats:
+            conversation_result["generated_sft"] = generated_conversation_stats["sft"]
+        if "base" in generated_conversation_stats:
+            conversation_result["generated_base"] = generated_conversation_stats["base"]
+        per_conversation.append(conversation_result)
 
     if not seen_indices:
         raise ValueError("No validation rollout records were provided for comparison")
 
-    generated_stats = compute_nrc_stats(generated_texts, lexicon, lemmatizer)
-    human_stats = compute_nrc_stats(human_texts, lexicon, lemmatizer)
-    per_category_dice = {
-        category: sorensen_dice(
-            generated_stats["freqs"][category], human_stats["freqs"][category]
-        )
-        for category in NRC_CATEGORIES
+    generated_stats = {
+        mode: compute_nrc_stats(texts, lexicon, lemmatizer)
+        for mode, texts in generated_texts.items()
     }
-
-    mean_dice = sum(per_category_dice.values()) / len(NRC_CATEGORIES)
-    print(
-        f"\nValidation reference comparison (n={len(seen_indices)}): "
-        f"mean NRC Dice={mean_dice:.2f}"
-    )
-    return {
-        "n_conversations": len(seen_indices),
-        "n_generated_seeker_turns": generated_stats["total_turns"],
-        "n_human_seeker_turns": human_stats["total_turns"],
-        "nrc": {
-            "generated_sft": generated_stats,
-            "human_reference": human_stats,
+    human_stats = compute_nrc_stats(human_texts, lexicon, lemmatizer)
+    comparisons = {}
+    for mode, stats in generated_stats.items():
+        per_category_dice = {
+            category: sorensen_dice(
+                stats["freqs"][category], human_stats["freqs"][category]
+            )
+            for category in NRC_CATEGORIES
+        }
+        mean_dice = sum(per_category_dice.values()) / len(NRC_CATEGORIES)
+        comparisons[mode] = {
+            "generated": stats,
             "per_category_dice": per_category_dice,
             "mean_dice": mean_dice,
+        }
+        print(
+            f"\nValidation reference comparison ({mode}, n={len(seen_indices)}): "
+            f"mean NRC Dice={mean_dice:.2f}"
+        )
+
+    nrc_report = {
+        "comparisons": comparisons,
+        "human_reference": human_stats,
+    }
+    if "sft" in comparisons:
+        nrc_report["generated_sft"] = generated_stats["sft"]
+        nrc_report["per_category_dice"] = comparisons["sft"]["per_category_dice"]
+        nrc_report["mean_dice"] = comparisons["sft"]["mean_dice"]
+    if "base" in comparisons:
+        nrc_report["generated_base"] = generated_stats["base"]
+        if "sft" not in comparisons:
+            nrc_report["per_category_dice"] = comparisons["base"]["per_category_dice"]
+            nrc_report["mean_dice"] = comparisons["base"]["mean_dice"]
+
+    return {
+        "n_conversations": len(seen_indices),
+        "n_generated_seeker_turns": generated_stats[
+            "sft" if "sft" in modes else "base"
+        ]["total_turns"],
+        "generated_seeker_turns_by_mode": {
+            mode: stats["total_turns"]
+            for mode, stats in generated_stats.items()
         },
+        "n_human_seeker_turns": human_stats["total_turns"],
+        "nrc": nrc_report,
         "per_conversation": per_conversation,
     }
 
