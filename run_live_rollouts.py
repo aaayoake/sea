@@ -181,11 +181,14 @@ def simulate_conversation(
     max_new_tokens: int = 128,
     persona: SeekerPersona | None = None,
     response_style: str = "baseline",
+    persona_paced: bool = False,
 ) -> list[dict]:
     """Runs a complete multi-turn conversation between Seeker and Supporter."""
     seeker_state = persona.initial_state if persona is not None else None
     seeker_system_prompt = (
-        build_seeker_persona_prompt(persona, seeker_state)
+        build_seeker_persona_prompt(
+            persona, seeker_state, include_pacing_rules=persona_paced
+        )
         if persona is not None
         else build_system_prompt(
             seed_info["emotion"],
@@ -231,7 +234,9 @@ def simulate_conversation(
                 persona, seeker_state, interaction_signals
             )
             seeker_messages[0]["content"] = build_seeker_persona_prompt(
-                persona, seeker_state
+                persona,
+                seeker_state,
+                include_pacing_rules=persona_paced,
             )
 
         supporter_messages.append({"role": "assistant", "content": supporter_reply})
@@ -283,9 +288,9 @@ def main():
     )
     parser.add_argument(
         "--seeker-prompt",
-        choices=("vanilla", "persona"),
+        choices=("vanilla", "persona", "persona_paced"),
         default="vanilla",
-        help="Use the unchanged vanilla prompt or add a generated seeker persona",
+        help="Use vanilla, persona, or persona with explicit disclosure pacing rules",
     )
     parser.add_argument(
         "--min-turns",
@@ -354,7 +359,7 @@ def main():
             num_turns = random.randint(args.min_turns, args.max_turns)
             persona = (
                 generate_seeker_persona(seed_info, args.seed + idx)
-                if args.seeker_prompt == "persona"
+                if args.seeker_prompt in ("persona", "persona_paced")
                 else None
             )
 
@@ -374,6 +379,7 @@ def main():
                     num_turns,
                     use_sft_seeker=True,
                     persona=persona,
+                    persona_paced=args.seeker_prompt == "persona_paced",
                 )
             if args.seeker_mode in ("paired", "base"):
                 record["base_seeker_transcript"] = simulate_conversation(
@@ -383,6 +389,7 @@ def main():
                     num_turns,
                     use_sft_seeker=False,
                     persona=persona,
+                    persona_paced=args.seeker_prompt == "persona_paced",
                 )
             out_f.write(json.dumps(record, ensure_ascii=False) + "\n")
 

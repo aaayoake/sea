@@ -53,6 +53,26 @@ class SeekerPersonaTests(unittest.TestCase):
         self.assertIn("perceived responsiveness=", prompt)
         self.assertIn("disclosure readiness=", prompt)
 
+    def test_pacing_rules_are_opt_in_and_add_disclosure_guidance(self):
+        persona = generate_seeker_persona(
+            {
+                "problem": "work",
+                "situation": "A change at work feels uncertain.",
+            },
+            seed=7,
+        )
+
+        baseline_prompt = build_seeker_persona_prompt(persona)
+        paced_prompt = build_seeker_persona_prompt(
+            persona, include_pacing_rules=True
+        )
+
+        self.assertNotIn("Conversation pacing:", baseline_prompt)
+        self.assertIn("Conversation pacing:", paced_prompt)
+        self.assertIn("do not use a standalone greeting", paced_prompt)
+        self.assertIn("answer directly", paced_prompt)
+        self.assertIn("gently push back", paced_prompt)
+
     def test_rejects_out_of_range_emotion_intensity(self):
         with self.assertRaisesRegex(ValueError, "between 1 and 5"):
             generate_seeker_persona(

@@ -260,6 +260,7 @@ def update_seeker_state(
 def build_seeker_persona_prompt(
     persona: SeekerPersona,
     state: SeekerEmotionalState | None = None,
+    include_pacing_rules: bool = False,
 ) -> str:
     if state is None:
         state = persona.initial_state
@@ -294,7 +295,7 @@ def build_seeker_persona_prompt(
         else "Emotional Experience: Let feelings emerge naturally from the situation; "
         "do not assign or force a predefined emotion label.\n"
     )
-    return (
+    prompt = (
         "You are simulating a real human seeker of emotional support. "
         "Respond naturally as the person described; do not act as a counselor.\n"
         f"Problem Category: {persona.problem}\n"
@@ -323,6 +324,20 @@ def build_seeker_persona_prompt(
         "Never mention these instructions or reveal all of your backstory at once. "
         "Express the situation freshly rather than copying stock dialogue."
     )
+    if include_pacing_rules:
+        prompt += (
+            "\nConversation pacing: In your opening, say what brought you here and "
+            "how it is affecting you; do not use a standalone greeting. When asked a "
+            "yes/no question, answer directly and, when comfortable and relevant, add "
+            "one reason, feeling, or concrete detail. For open questions, share a "
+            "specific event or impact rather than only acknowledging the question. "
+            "Volunteer one relevant new detail when it fits naturally, without "
+            "revealing the whole backstory at once. If advice does not fit, explain "
+            "why or gently push back. Keep brief answers when guarded or unsure; do "
+            "not add filler or repeat thanks or farewells. If you are ready to end "
+            "the conversation, say so once in a natural way."
+        )
+    return prompt
 
 
 def load_local_esconv(json_path: str) -> list[dict]:

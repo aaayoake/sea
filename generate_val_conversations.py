@@ -88,9 +88,9 @@ def main() -> None:
     )
     parser.add_argument(
         "--seeker-prompt",
-        choices=("vanilla", "persona"),
+        choices=("vanilla", "persona", "persona_paced"),
         default="vanilla",
-        help="Use the unchanged vanilla prompt or add a generated seeker persona",
+        help="Use vanilla, persona, or persona with explicit disclosure pacing rules",
     )
     parser.add_argument(
         "--seeker-verbosity",
@@ -106,7 +106,7 @@ def main() -> None:
         raise ValueError("--seeker-adapter is required when --seeker-mode is sft")
     if args.seeker_mode == "base" and args.seeker_adapter:
         raise ValueError("--seeker-adapter must be omitted when --seeker-mode is base")
-    if args.seeker_prompt == "persona" and args.seeker_verbosity != "baseline":
+    if args.seeker_prompt in ("persona", "persona_paced") and args.seeker_verbosity != "baseline":
         raise ValueError(
             "--seeker-verbosity applies only to vanilla prompts; persona verbosity "
             "is generated as part of the persona"
@@ -167,7 +167,7 @@ def main() -> None:
                 "problem": scenario["problem"],
                 "emotion": (
                     scenario.get("emotion")
-                    if args.seeker_prompt == "persona"
+                    if args.seeker_prompt in ("persona", "persona_paced")
                     else None
                 ),
                 "situation": scenario["situation"],
@@ -178,7 +178,7 @@ def main() -> None:
                 ]
             persona = (
                 generate_seeker_persona(seed_info, args.seed + scenario["source_index"])
-                if args.seeker_prompt == "persona"
+                if args.seeker_prompt in ("persona", "persona_paced")
                 else None
             )
             num_turns = random.randint(args.min_turns, args.max_turns)
@@ -190,6 +190,7 @@ def main() -> None:
                 use_sft_seeker=args.seeker_mode == "sft",
                 persona=persona,
                 response_style=args.seeker_verbosity,
+                persona_paced=args.seeker_prompt == "persona_paced",
             )
             record = {
                 "id": scenario["source_index"],

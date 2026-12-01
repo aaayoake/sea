@@ -17,8 +17,8 @@ if [[ ! "$SEEKER_JOB_ID" =~ ^[0-9]+$ || ! "$SUPPORTER_JOB_ID" =~ ^[0-9]+$ ]]; th
     echo "Usage: sbatch sbatch/eval_nrc.sbatch SEEKER_TRAIN_JOB_ID SUPPORTER_TRAIN_JOB_ID [vanilla|persona]" >&2
     exit 2
 fi
-if [[ "$SEEKER_PROMPT" != "vanilla" && "$SEEKER_PROMPT" != "persona" ]]; then
-    echo "SEEKER_PROMPT must be vanilla or persona" >&2
+if [[ "$SEEKER_PROMPT" != "vanilla" && "$SEEKER_PROMPT" != "persona" && "$SEEKER_PROMPT" != "persona_paced" ]]; then
+    echo "SEEKER_PROMPT must be vanilla, persona, or persona_paced" >&2
     exit 2
 fi
 
@@ -59,6 +59,8 @@ done
 OUTPUT_SUFFIX=""
 if [[ "$SEEKER_PROMPT" == "persona" ]]; then
     OUTPUT_SUFFIX="_persona"
+elif [[ "$SEEKER_PROMPT" == "persona_paced" ]]; then
+    OUTPUT_SUFFIX="_persona_paced"
 fi
 "$PYTHON" run_live_rollouts.py \
     --model-id "$MODEL_ID" \

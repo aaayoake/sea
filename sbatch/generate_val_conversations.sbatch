@@ -22,15 +22,15 @@ else
     SEEKER_MODE="sft"
 fi
 if [[ ( "$SEEKER_MODE" == "sft" && ! "$SEEKER_JOB_ID" =~ ^[0-9]+$ ) || ! "$SUPPORTER_JOB_ID" =~ ^[0-9]+$ ]]; then
-    echo "Usage: sbatch sbatch/generate_val_conversations.sbatch SEEKER_TRAIN_JOB_ID|base SUPPORTER_TRAIN_JOB_ID [NUM_CONVERSATIONS] [vanilla|persona] [best|final] [baseline|moderate|elaborate]" >&2
+    echo "Usage: sbatch sbatch/generate_val_conversations.sbatch SEEKER_TRAIN_JOB_ID|base SUPPORTER_TRAIN_JOB_ID [NUM_CONVERSATIONS] [vanilla|persona|persona_paced] [best|final] [baseline|moderate|elaborate]" >&2
     exit 2
 fi
 if [[ ! "$NUM_CONVERSATIONS" =~ ^[1-9][0-9]*$ ]]; then
     echo "NUM_CONVERSATIONS must be a positive integer" >&2
     exit 2
 fi
-if [[ "$SEEKER_PROMPT" != "vanilla" && "$SEEKER_PROMPT" != "persona" ]]; then
-    echo "SEEKER_PROMPT must be vanilla or persona" >&2
+if [[ "$SEEKER_PROMPT" != "vanilla" && "$SEEKER_PROMPT" != "persona" && "$SEEKER_PROMPT" != "persona_paced" ]]; then
+    echo "SEEKER_PROMPT must be vanilla, persona, or persona_paced" >&2
     exit 2
 fi
 if [[ "$CHECKPOINT_KIND" != "best" && "$CHECKPOINT_KIND" != "final" ]]; then
@@ -41,7 +41,7 @@ if [[ "$SEEKER_VERBOSITY" != "baseline" && "$SEEKER_VERBOSITY" != "moderate" && 
     echo "SEEKER_VERBOSITY must be baseline, moderate, or elaborate" >&2
     exit 2
 fi
-if [[ "$SEEKER_PROMPT" == "persona" && "$SEEKER_VERBOSITY" != "baseline" ]]; then
+if [[ ( "$SEEKER_PROMPT" == "persona" || "$SEEKER_PROMPT" == "persona_paced" ) && "$SEEKER_VERBOSITY" != "baseline" ]]; then
     echo "Persona prompts use persona-generated verbosity; leave SEEKER_VERBOSITY at baseline" >&2
     exit 2
 fi

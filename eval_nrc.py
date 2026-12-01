@@ -15,6 +15,19 @@ NRC_CATEGORIES = [
     "anger", "anticipation", "disgust", "fear", "joy",
     "sadness", "surprise", "trust", "positive", "negative",
 ]
+_GREETING_ONLY = re.compile(
+    r"^(?:(?:hi|hello|hey)(?:\s+there)?|good\s+(?:morning|afternoon|evening)|"
+    r"how\s+are\s+you(?:\s+doing)?|how'?s\s+it\s+going)"
+    r"(?:[\s,.!?]+(?:(?:hi|hello|hey)|how\s+are\s+you(?:\s+doing)?|"
+    r"how'?s\s+it\s+going))*[.!?]*$",
+    re.IGNORECASE,
+)
+_CLOSING_ENDING = re.compile(
+    r"(?:\b(?:bye|goodbye|good\s+bye|take\s+care|see\s+you(?:\s+later|soon)?|"
+    r"have\s+a\s+(?:good|great|nice)\s+day(?:\s+and\s+good\s+luck)?)\b)"
+    r"[\s,.!?]*$",
+    re.IGNORECASE,
+)
 
 
 def load_nrc_lexicon(lexicon_path: str | None = None) -> dict[str, list[str]]:
@@ -250,7 +263,56 @@ def evaluate_subset(records: list[dict], lexicon: dict, lemmatizer: WordNetLemma
     return report
 
 
-def normalize_live_rollouts(source_records: list[dict]) -> list[dict]:
+def mainbody_seeker_turns(
+    transcript: list[dict],
+    seeker_speakers: set[str],
+    content_key: str,
+) -> tuple[list[dict], dict[str, int]]:
+    closing_start = next(
+        (
+            index
+            for index, turn in enumerate(transcript)
+            if len(str(turn.get(content_key, "")).split()) <= 12
+            and _CLOSING_ENDING.search(str(turn.get(content_key, "")).strip())
+        ),
+        len(transcript),
+    )
+    kept = []
+    excluded = {"greeting_turns": 0, "closing_turns": 0}
+    for index, turn in enumerate(transcript):
+        if turn.get("speaker") not in seeker_speakers:
+            continue
+        text = str(turn.get(content_key, "")).strip()
+        if not text:
+            continue
+        if index >= closing_start:
+            excluded["closing_turns"] += 1
+        elif _GREETING_ONLY.fullmatch(text):
+            excluded["greeting_turns"] += 1
+        else:
+            kept.append(turn)
+    return kept, excluded
+
+
+def _rollout_seeker_turns(
+    record: dict,
+    transcript_key: str,
+    mainbody_only: bool,
+) -> list[dict]:
+    if transcript_key not in record:
+        return []
+    transcript = record[transcript_key]
+    if mainbody_only:
+        return mainbody_seeker_turns(
+            transcript, {"seeker"}, "content"
+        )[0]
+    return [turn for turn in transcript if turn.get("speaker") == "seeker"]
+
+
+def normalize_live_rollouts(
+    source_records: list[dict],
+    mainbody_only: bool = False,
+) -> list[dict]:
     records = []
     for record in source_records:
         has_sft = "sft_seeker_transcript" in record
@@ -259,25 +321,20 @@ def normalize_live_rollouts(source_records: list[dict]) -> list[dict]:
             records.append(record)
             continue
 
-        sft_turns = (
-            [
-                turn for turn in record["sft_seeker_transcript"]
-                if turn.get("speaker") == "seeker"
-            ]
-            if has_sft
-            else []
+        sft_turns = _rollout_seeker_turns(
+            record, "sft_seeker_transcript", mainbody_only
         )
-        base_turns = (
-            [
-                turn for turn in record["base_seeker_transcript"]
-                if turn.get("speaker") == "seeker"
-            ]
-            if has_base
-            else []
+        base_turns = _rollout_seeker_turns(
+            record, "base_seeker_transcript", mainbody_only
         )
         if has_sft and has_base:
             if len(base_turns) != len(sft_turns):
-                raise ValueError(f"Rollout {record.get('id', '?')} has unpaired seeker turns")
+                raise ValueError(
+                    f"Rollout {record.get('id', '?')} has unpaired seeker turns "
+                    "after applying the mainbody filter"
+                    if mainbody_only
+                    else f"Rollout {record.get('id', '?')} has unpaired seeker turns"
+                )
             for base_turn, sft_turn in zip(base_turns, sft_turns):
                 records.append({
                     "base_response": base_turn["content"],
@@ -386,6 +443,7 @@ def evaluate_validation_references(
     reference_file: str,
     lexicon: dict,
     lemmatizer: WordNetLemmatizer,
+    mainbody_only: bool = False,
 ) -> dict:
     with open(reference_file, "r", encoding="utf-8") as file:
         reference_dialogues = [
@@ -410,6 +468,11 @@ def evaluate_validation_references(
         )
 
     generated_texts = {mode: [] for mode in modes}
+    excluded_generated = {
+        mode: {"greeting_turns": 0, "closing_turns": 0}
+        for mode in modes
+    }
+    excluded_human = {"greeting_turns": 0, "closing_turns": 0}
     human_texts = []
     per_conversation = []
     seen_indices = set()
@@ -447,18 +510,49 @@ def evaluate_validation_references(
                 f"Rollout {source_index} situation does not match the validation reference"
             )
 
-        generated_conversations = {
-            mode: [
-                turn["content"]
-                for turn in record[f"{mode}_seeker_transcript"]
-                if turn.get("speaker") == "seeker" and turn.get("content", "").strip()
+        if mainbody_only:
+            generated_turns = {}
+            generated_exclusions = {}
+            for mode in modes:
+                generated_turns[mode], generated_exclusions[mode] = (
+                    mainbody_seeker_turns(
+                        record[f"{mode}_seeker_transcript"],
+                        {"seeker"},
+                        "content",
+                    )
+                )
+                for kind, count in generated_exclusions[mode].items():
+                    excluded_generated[mode][kind] += count
+            human_turns, human_exclusions = mainbody_seeker_turns(
+                reference.get("dialog", []), {"usr"}, "text"
+            )
+            for kind, count in human_exclusions.items():
+                excluded_human[kind] += count
+        else:
+            generated_turns = {
+                mode: [
+                    turn for turn in record[f"{mode}_seeker_transcript"]
+                    if turn.get("speaker") == "seeker"
+                    and turn.get("content", "").strip()
+                ]
+                for mode in modes
+            }
+            generated_exclusions = {
+                mode: {"greeting_turns": 0, "closing_turns": 0}
+                for mode in modes
+            }
+            human_turns = [
+                turn for turn in reference.get("dialog", [])
+                if turn.get("speaker") == "usr" and turn.get("text", "").strip()
             ]
+            human_exclusions = {"greeting_turns": 0, "closing_turns": 0}
+        generated_conversations = {
+            mode: [turn["content"].strip() for turn in generated_turns[mode]]
             for mode in modes
         }
         conversation_human = [
             turn["text"].strip()
-            for turn in reference.get("dialog", [])
-            if turn.get("speaker") == "usr" and turn.get("text", "").strip()
+            for turn in human_turns
         ]
         for mode in modes:
             generated_texts[mode].extend(generated_conversations[mode])
@@ -492,6 +586,10 @@ def evaluate_validation_references(
             "situation": reference.get("situation"),
             "human_reference": human_conversation_stats,
             "generated": generated_conversation_stats,
+            "mainbody_filter": {
+                "generated_excluded": generated_exclusions,
+                "human_excluded": human_exclusions,
+            },
             "nrc": {
                 "per_category_dice": conversation_comparisons[
                     "sft" if "sft" in modes else "base"
@@ -559,6 +657,16 @@ def evaluate_validation_references(
             for mode, stats in generated_stats.items()
         },
         "n_human_seeker_turns": human_stats["total_turns"],
+        "mainbody_filter": {
+            "enabled": mainbody_only,
+            "policy": (
+                "Exclude greeting-only Seeker turns; exclude Seeker turns from the "
+                "first short explicit farewell turn onward. Embedded greetings and "
+                "nonterminal thanks remain."
+            ),
+            "generated_excluded": excluded_generated,
+            "human_excluded": excluded_human,
+        },
         "nrc": nrc_report,
         "per_conversation": per_conversation,
     }
@@ -589,6 +697,14 @@ def main():
         ),
     )
     parser.add_argument("--report-file", type=str, default="eval_outputs/nrc_eval_report.json")
+    parser.add_argument(
+        "--mainbody-only",
+        action="store_true",
+        help=(
+            "Exclude greeting-only Seeker turns and Seeker turns from the first "
+            "short explicit farewell onward"
+        ),
+    )
     args = parser.parse_args()
 
     try:
@@ -611,6 +727,11 @@ def main():
 
     has_ablation_records = any("generated" in record for record in source_records)
     if has_ablation_records:
+        if args.mainbody_only:
+            raise ValueError(
+                "--mainbody-only applies to conversation rollouts, not one-turn "
+                "verbosity ablation records"
+            )
         if args.reference_file:
             raise ValueError(
                 "Ablation records already contain their human_response targets. "
@@ -623,13 +744,28 @@ def main():
             source_records, conditions, lexicon, lemmatizer
         )
     else:
-        records = normalize_live_rollouts(source_records)
+        records = normalize_live_rollouts(
+            source_records,
+            mainbody_only=args.mainbody_only,
+        )
         if not records:
             raise ValueError("The input file contains no evaluation responses")
         report = {"overall": evaluate_subset(records, lexicon, lemmatizer, "OVERALL")}
+        report["mainbody_filter"] = {
+            "enabled": args.mainbody_only,
+            "policy": (
+                "Exclude greeting-only Seeker turns; exclude Seeker turns from the "
+                "first short explicit farewell turn onward. Embedded greetings and "
+                "nonterminal thanks remain."
+            ),
+        }
         if args.reference_file:
             report["validation_reference_comparison"] = evaluate_validation_references(
-                source_records, args.reference_file, lexicon, lemmatizer
+                source_records,
+                args.reference_file,
+                lexicon,
+                lemmatizer,
+                mainbody_only=args.mainbody_only,
             )
 
     # Print Top-25 matched words for manual false-positive audit

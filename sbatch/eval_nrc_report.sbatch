@@ -12,6 +12,7 @@ set -euo pipefail
 INPUT_FILE="${1:-eval_outputs/live_rollouts.jsonl}"
 REPORT_FILE="${2:-eval_outputs/nrc_eval_report_${SLURM_JOB_ID}.json}"
 REFERENCE_FILE="${3:-}"
+MAINBODY_ONLY="${4:-false}"
 
 cd "${SLURM_SUBMIT_DIR:-$PWD}"
 
@@ -29,6 +30,10 @@ if [[ -n "$REFERENCE_FILE" && ! -f "$REFERENCE_FILE" ]]; then
     echo "Validation reference file not found: $(pwd)/$REFERENCE_FILE" >&2
     exit 2
 fi
+if [[ "$MAINBODY_ONLY" != "true" && "$MAINBODY_ONLY" != "false" ]]; then
+    echo "MAINBODY_ONLY must be true or false" >&2
+    exit 2
+fi
 
 mkdir -p "$(dirname "$REPORT_FILE")"
 ARGS=(
@@ -37,6 +42,9 @@ ARGS=(
 )
 if [[ -n "$REFERENCE_FILE" ]]; then
     ARGS+=(--reference-file "$REFERENCE_FILE")
+fi
+if [[ "$MAINBODY_ONLY" == "true" ]]; then
+    ARGS+=(--mainbody-only)
 fi
 "$PYTHON" -u eval_nrc.py "${ARGS[@]}"
 

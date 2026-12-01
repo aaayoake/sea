@@ -8,12 +8,101 @@ from eval_nrc import (
     NRC_CATEGORIES,
     evaluate_validation_references,
     evaluate_verbosity_ablation,
+    mainbody_seeker_turns,
     normalize_live_rollouts,
     normalize_verbosity_ablation,
 )
 
 
 class VerbosityAblationEvaluationTests(unittest.TestCase):
+    def test_mainbody_filter_drops_greeting_and_closing_stage_only(self):
+        transcript = [
+            {"speaker": "seeker", "content": "Hello!"},
+            {"speaker": "supporter", "content": "What brings you here?"},
+            {"speaker": "seeker", "content": "Hi, I am worried about work."},
+            {"speaker": "supporter", "content": "That sounds hard."},
+            {"speaker": "seeker", "content": "Yes, I am afraid I could lose my job."},
+            {"speaker": "seeker", "content": "Thank you for listening."},
+            {"speaker": "supporter", "content": "You are welcome."},
+            {"speaker": "seeker", "content": "Goodbye."},
+        ]
+
+        kept, excluded = mainbody_seeker_turns(
+            transcript, {"seeker"}, "content"
+        )
+
+        self.assertEqual(
+            [turn["content"] for turn in kept],
+            [
+                "Hi, I am worried about work.",
+                "Yes, I am afraid I could lose my job.",
+                "Thank you for listening.",
+            ],
+        )
+        self.assertEqual(
+            excluded,
+            {"greeting_turns": 1, "closing_turns": 1},
+        )
+
+    def test_mainbody_filter_applies_to_validation_reference_comparison(self):
+        source_records = [
+            {
+                "source_index": 0,
+                "problem": "work",
+                "situation": "My job is uncertain.",
+                "sft_seeker_transcript": [
+                    {"speaker": "seeker", "content": "Hello."},
+                    {"speaker": "supporter", "content": "What is happening?"},
+                    {"speaker": "seeker", "content": "I worry I may lose my job."},
+                    {"speaker": "seeker", "content": "Goodbye."},
+                ],
+            }
+        ]
+
+        def fake_stats(texts, _lexicon, _lemmatizer):
+            return {
+                "total_turns": len(texts),
+                "total_words": len(texts),
+                "avg_words_per_turn": 1.0,
+                "freqs": {category: 0.1 for category in NRC_CATEGORIES},
+                "top_matched_words": [],
+            }
+
+        with tempfile.TemporaryDirectory() as temp_dir:
+            reference_path = Path(temp_dir) / "esconv_val.json"
+            reference_path.write_text(
+                json.dumps({
+                    "problem_type": "work",
+                    "situation": "My job is uncertain.",
+                    "dialog": [
+                        {"speaker": "sys", "text": "Hi there."},
+                        {"speaker": "usr", "text": "Hello."},
+                        {"speaker": "sys", "text": "What is happening?"},
+                        {"speaker": "usr", "text": "I worry I may lose my job."},
+                        {"speaker": "usr", "text": "Goodbye."},
+                    ],
+                }) + "\n",
+                encoding="utf-8",
+            )
+            with patch("eval_nrc.compute_nrc_stats", side_effect=fake_stats):
+                report = evaluate_validation_references(
+                    source_records,
+                    str(reference_path),
+                    lexicon={},
+                    lemmatizer=None,
+                    mainbody_only=True,
+                )
+
+        self.assertEqual(report["n_generated_seeker_turns"], 1)
+        self.assertEqual(
+            report["mainbody_filter"]["generated_excluded"]["sft"],
+            {"greeting_turns": 1, "closing_turns": 1},
+        )
+        self.assertEqual(
+            report["mainbody_filter"]["human_excluded"],
+            {"greeting_turns": 1, "closing_turns": 1},
+        )
+
     def test_normalizes_base_only_validation_rollouts(self):
         source_records = [
             {
@@ -32,6 +121,25 @@ class VerbosityAblationEvaluationTests(unittest.TestCase):
                 {"base_response": "Base opening."},
                 {"base_response": "Base reply."},
             ],
+        )
+
+    def test_normalizes_rollouts_using_only_the_mainbody(self):
+        source_records = [
+            {
+                "id": 5,
+                "sft_seeker_transcript": [
+                    {"speaker": "seeker", "content": "Hello."},
+                    {"speaker": "supporter", "content": "What brings you here?"},
+                    {"speaker": "seeker", "content": "I am worried about work."},
+                    {"speaker": "supporter", "content": "Have a good day."},
+                    {"speaker": "seeker", "content": "Goodbye."},
+                ],
+            }
+        ]
+
+        self.assertEqual(
+            normalize_live_rollouts(source_records, mainbody_only=True),
+            [{"sft_response": "I am worried about work."}],
         )
 
     def test_validation_reference_comparison_reports_base_and_sft(self):
