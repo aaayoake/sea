@@ -1,0 +1,68 @@
+{
+  "n": 100,
+  "conditions": {
+    "base_brief": {
+      "avg_words": 23.61,
+      "median_words": 24.0,
+      "share_at_most_3_words": 0.02,
+      "share_at_most_10_words": 0.11
+    },
+    "base_moderate": {
+      "avg_words": 28.71,
+      "median_words": 28.0,
+      "share_at_most_3_words": 0.02,
+      "share_at_most_10_words": 0.1
+    },
+    "base_elaborate": {
+      "avg_words": 42.87,
+      "median_words": 41.5,
+      "share_at_most_3_words": 0.01,
+      "share_at_most_10_words": 0.07
+    },
+    "sft_brief": {
+      "avg_words": 9.39,
+      "median_words": 7.0,
+      "share_at_most_3_words": 0.3,
+      "share_at_most_10_words": 0.59
+    },
+    "sft_moderate": {
+      "avg_words": 9.98,
+      "median_words": 8.0,
+      "share_at_most_3_words": 0.29,
+      "share_at_most_10_words": 0.59
+    },
+    "sft_elaborate": {
+      "avg_words": 10.14,
+      "median_words": 8.0,
+      "share_at_most_3_words": 0.29,
+      "share_at_most_10_words": 0.57
+    }
+  },
+  "human_reference": {
+    "avg_words": 18.27,
+    "median_words": 15.0
+  },
+  "paired_mean_word_differences_vs_sft_moderate": {
+    "base_brief": 13.63,
+    "base_moderate": 18.73,
+    "base_elaborate": 32.89,
+    "sft_brief": -0.59,
+    "sft_moderate": 0,
+    "sft_elaborate": 0.16
+  },
+  "settings": {
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "adapter_dir": "checkpoints/7438659/seeker/final",
+    "validation_file": "data/esconv_sft_val.jsonl",
+    "seed": 42,
+    "max_new_tokens": 128,
+    "do_sample": true,
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "prompt_only_verbosity_guidance": {
+      "brief": "Keep responses brief and conversational, usually 1 concise sentence.",
+      "moderate": "Use a moderate response length, usually 2 concise sentences.",
+      "elaborate": "Use a more detailed response, usually 2-3 concise sentences, adding a relevant feeling or detail when it fits naturally."
+    }
+  }
+}
