@@ -1,0 +1,1312 @@
+{
+  "overall": {
+    "n": 100,
+    "avg_words_per_turn": {
+      "human": 18.61,
+      "base": 28.36,
+      "sft": 11.43
+    },
+    "base_mean_dice_vs_human": 90.01907306732622,
+    "sft_mean_dice_vs_human": 82.18646715562183,
+    "per_category_dice_vs_human": {
+      "base": {
+        "anger": 99.42083391152562,
+        "anticipation": 81.8787379264426,
+        "disgust": 95.52573962836131,
+        "fear": 99.75981224682727,
+        "joy": 74.89397269603442,
+        "sadness": 99.63475996243244,
+        "surprise": 96.90565666985975,
+        "trust": 80.6131507100041,
+        "positive": 85.23809417932713,
+        "negative": 86.31997274244763
+      },
+      "sft": {
+        "anger": 97.42362487379874,
+        "anticipation": 90.44407994654031,
+        "disgust": 70.35916824196596,
+        "fear": 95.60750064217825,
+        "joy": 74.9884872208151,
+        "sadness": 80.09360752088011,
+        "surprise": 85.58868087869278,
+        "trust": 76.0469301313132,
+        "positive": 79.66333082663273,
+        "negative": 71.64926127340104
+      }
+    },
+    "emotion_frequencies": {
+      "base": {
+        "anger": 0.01304654442877292,
+        "anticipation": 0.026445698166431594,
+        "disgust": 0.01234132581100141,
+        "fear": 0.017277856135401976,
+        "joy": 0.018335684062059238,
+        "sadness": 0.02080394922425952,
+        "surprise": 0.01868829337094499,
+        "trust": 0.025035260930888575,
+        "positive": 0.03631875881523272,
+        "negative": 0.028561354019746122
+      },
+      "sft": {
+        "anger": 0.012248468941382326,
+        "anticipation": 0.031496062992125984,
+        "disgust": 0.006124234470691163,
+        "fear": 0.015748031496062992,
+        "joy": 0.01837270341207349,
+        "sadness": 0.01399825021872266,
+        "surprise": 0.014873140857392825,
+        "trust": 0.022747156605424323,
+        "positive": 0.03237095363079615,
+        "negative": 0.02099737532808399
+      },
+      "human": {
+        "anger": 0.012896292315959162,
+        "anticipation": 0.03815153143471252,
+        "disgust": 0.011284255776464266,
+        "fear": 0.017195056421278884,
+        "joy": 0.03062869425040301,
+        "sadness": 0.02095647501343364,
+        "surprise": 0.019881783987103708,
+        "trust": 0.03707684040838259,
+        "positive": 0.04889844169801182,
+        "negative": 0.037614185921547555
+      }
+    },
+    "top_matched_words": {
+      "human": [
+        [
+          "friend",
+          15
+        ],
+        [
+          "good",
+          13
+        ],
+        [
+          "time",
+          9
+        ],
+        [
+          "start",
+          6
+        ],
+        [
+          "break",
+          5
+        ],
+        [
+          "hope",
+          5
+        ],
+        [
+          "job",
+          5
+        ],
+        [
+          "happen",
+          4
+        ],
+        [
+          "wait",
+          4
+        ],
+        [
+          "advice",
+          4
+        ],
+        [
+          "stress",
+          3
+        ],
+        [
+          "school",
+          3
+        ],
+        [
+          "lonely",
+          3
+        ],
+        [
+          "anxious",
+          3
+        ],
+        [
+          "pandemic",
+          3
+        ],
+        [
+          "partner",
+          3
+        ],
+        [
+          "long",
+          3
+        ],
+        [
+          "depression",
+          3
+        ],
+        [
+          "real",
+          3
+        ],
+        [
+          "young",
+          2
+        ],
+        [
+          "continue",
+          2
+        ],
+        [
+          "doubt",
+          2
+        ],
+        [
+          "bother",
+          2
+        ],
+        [
+          "talk",
+          2
+        ],
+        [
+          "feeling",
+          2
+        ]
+      ],
+      "base": [
+        [
+          "good",
+          12
+        ],
+        [
+          "lose",
+          11
+        ],
+        [
+          "time",
+          7
+        ],
+        [
+          "job",
+          6
+        ],
+        [
+          "talk",
+          6
+        ],
+        [
+          "guess",
+          6
+        ],
+        [
+          "start",
+          6
+        ],
+        [
+          "feeling",
+          5
+        ],
+        [
+          "overwhelm",
+          5
+        ],
+        [
+          "long",
+          5
+        ],
+        [
+          "plan",
+          4
+        ],
+        [
+          "school",
+          4
+        ],
+        [
+          "friend",
+          4
+        ],
+        [
+          "weight",
+          3
+        ],
+        [
+          "motion",
+          3
+        ],
+        [
+          "helpful",
+          3
+        ],
+        [
+          "overwhelming",
+          3
+        ],
+        [
+          "trust",
+          3
+        ],
+        [
+          "forward",
+          3
+        ],
+        [
+          "change",
+          3
+        ],
+        [
+          "leave",
+          3
+        ],
+        [
+          "advice",
+          2
+        ],
+        [
+          "pick",
+          2
+        ],
+        [
+          "problem",
+          2
+        ],
+        [
+          "fall",
+          2
+        ]
+      ],
+      "sft": [
+        [
+          "time",
+          6
+        ],
+        [
+          "school",
+          4
+        ],
+        [
+          "break",
+          4
+        ],
+        [
+          "friend",
+          4
+        ],
+        [
+          "job",
+          3
+        ],
+        [
+          "bye",
+          2
+        ],
+        [
+          "talk",
+          2
+        ],
+        [
+          "partner",
+          2
+        ],
+        [
+          "worry",
+          2
+        ],
+        [
+          "nervous",
+          2
+        ],
+        [
+          "money",
+          2
+        ],
+        [
+          "start",
+          2
+        ],
+        [
+          "good",
+          2
+        ],
+        [
+          "plan",
+          2
+        ],
+        [
+          "deal",
+          2
+        ],
+        [
+          "cop",
+          1
+        ],
+        [
+          "wonderful",
+          1
+        ],
+        [
+          "depressed",
+          1
+        ],
+        [
+          "writer",
+          1
+        ],
+        [
+          "medical",
+          1
+        ],
+        [
+          "broken",
+          1
+        ],
+        [
+          "possibility",
+          1
+        ],
+        [
+          "lose",
+          1
+        ],
+        [
+          "terrible",
+          1
+        ],
+        [
+          "scar",
+          1
+        ]
+      ]
+    }
+  },
+  "ablation_comparison": {
+    "n": 100,
+    "human_reference": {
+      "total_turns": 100,
+      "total_words": 1861,
+      "avg_words_per_turn": 18.61,
+      "freqs": {
+        "anger": 0.012896292315959162,
+        "anticipation": 0.03815153143471252,
+        "disgust": 0.011284255776464266,
+        "fear": 0.017195056421278884,
+        "joy": 0.03062869425040301,
+        "sadness": 0.02095647501343364,
+        "surprise": 0.019881783987103708,
+        "trust": 0.03707684040838259,
+        "positive": 0.04889844169801182,
+        "negative": 0.037614185921547555
+      },
+      "top_matched_words": [
+        [
+          "friend",
+          15
+        ],
+        [
+          "good",
+          13
+        ],
+        [
+          "time",
+          9
+        ],
+        [
+          "start",
+          6
+        ],
+        [
+          "break",
+          5
+        ],
+        [
+          "hope",
+          5
+        ],
+        [
+          "job",
+          5
+        ],
+        [
+          "happen",
+          4
+        ],
+        [
+          "wait",
+          4
+        ],
+        [
+          "advice",
+          4
+        ],
+        [
+          "stress",
+          3
+        ],
+        [
+          "school",
+          3
+        ],
+        [
+          "lonely",
+          3
+        ],
+        [
+          "anxious",
+          3
+        ],
+        [
+          "pandemic",
+          3
+        ],
+        [
+          "partner",
+          3
+        ],
+        [
+          "long",
+          3
+        ],
+        [
+          "depression",
+          3
+        ],
+        [
+          "real",
+          3
+        ],
+        [
+          "young",
+          2
+        ],
+        [
+          "continue",
+          2
+        ],
+        [
+          "doubt",
+          2
+        ],
+        [
+          "bother",
+          2
+        ],
+        [
+          "talk",
+          2
+        ],
+        [
+          "feeling",
+          2
+        ]
+      ]
+    },
+    "conditions": {
+      "base_vanilla": {
+        "generated": {
+          "total_turns": 100,
+          "total_words": 2836,
+          "avg_words_per_turn": 28.36,
+          "freqs": {
+            "anger": 0.01304654442877292,
+            "anticipation": 0.026445698166431594,
+            "disgust": 0.01234132581100141,
+            "fear": 0.017277856135401976,
+            "joy": 0.018335684062059238,
+            "sadness": 0.02080394922425952,
+            "surprise": 0.01868829337094499,
+            "trust": 0.025035260930888575,
+            "positive": 0.03631875881523272,
+            "negative": 0.028561354019746122
+          },
+          "top_matched_words": [
+            [
+              "good",
+              12
+            ],
+            [
+              "lose",
+              11
+            ],
+            [
+              "time",
+              7
+            ],
+            [
+              "job",
+              6
+            ],
+            [
+              "talk",
+              6
+            ],
+            [
+              "guess",
+              6
+            ],
+            [
+              "start",
+              6
+            ],
+            [
+              "feeling",
+              5
+            ],
+            [
+              "overwhelm",
+              5
+            ],
+            [
+              "long",
+              5
+            ],
+            [
+              "plan",
+              4
+            ],
+            [
+              "school",
+              4
+            ],
+            [
+              "friend",
+              4
+            ],
+            [
+              "weight",
+              3
+            ],
+            [
+              "motion",
+              3
+            ],
+            [
+              "helpful",
+              3
+            ],
+            [
+              "overwhelming",
+              3
+            ],
+            [
+              "trust",
+              3
+            ],
+            [
+              "forward",
+              3
+            ],
+            [
+              "change",
+              3
+            ],
+            [
+              "leave",
+              3
+            ],
+            [
+              "advice",
+              2
+            ],
+            [
+              "pick",
+              2
+            ],
+            [
+              "problem",
+              2
+            ],
+            [
+              "fall",
+              2
+            ]
+          ]
+        },
+        "per_category_dice_vs_human": {
+          "anger": 99.42083391152562,
+          "anticipation": 81.8787379264426,
+          "disgust": 95.52573962836131,
+          "fear": 99.75981224682727,
+          "joy": 74.89397269603442,
+          "sadness": 99.63475996243244,
+          "surprise": 96.90565666985975,
+          "trust": 80.6131507100041,
+          "positive": 85.23809417932713,
+          "negative": 86.31997274244763
+        },
+        "mean_dice_vs_human": 90.01907306732622
+      },
+      "base_fuller": {
+        "generated": {
+          "total_turns": 100,
+          "total_words": 3338,
+          "avg_words_per_turn": 33.38,
+          "freqs": {
+            "anger": 0.01078490113840623,
+            "anticipation": 0.030856800479328938,
+            "disgust": 0.009886159376872379,
+            "fear": 0.012282804074295986,
+            "joy": 0.02156980227681246,
+            "sadness": 0.015578190533253445,
+            "surprise": 0.02037147992810066,
+            "trust": 0.02726183343319353,
+            "positive": 0.041042540443379266,
+            "negative": 0.02456560814859197
+          },
+          "top_matched_words": [
+            [
+              "good",
+              19
+            ],
+            [
+              "time",
+              13
+            ],
+            [
+              "talk",
+              12
+            ],
+            [
+              "guess",
+              9
+            ],
+            [
+              "friend",
+              9
+            ],
+            [
+              "job",
+              8
+            ],
+            [
+              "start",
+              8
+            ],
+            [
+              "feeling",
+              8
+            ],
+            [
+              "lose",
+              6
+            ],
+            [
+              "overwhelm",
+              6
+            ],
+            [
+              "happen",
+              5
+            ],
+            [
+              "focus",
+              4
+            ],
+            [
+              "plan",
+              4
+            ],
+            [
+              "pretty",
+              4
+            ],
+            [
+              "deal",
+              4
+            ],
+            [
+              "trust",
+              4
+            ],
+            [
+              "small",
+              3
+            ],
+            [
+              "pay",
+              3
+            ],
+            [
+              "wrong",
+              3
+            ],
+            [
+              "long",
+              3
+            ],
+            [
+              "break",
+              3
+            ],
+            [
+              "worth",
+              3
+            ],
+            [
+              "worried",
+              3
+            ],
+            [
+              "change",
+              3
+            ],
+            [
+              "struggle",
+              2
+            ]
+          ]
+        },
+        "per_category_dice_vs_human": {
+          "anger": 91.08410147646626,
+          "anticipation": 89.42920260053513,
+          "disgust": 93.39598968907544,
+          "fear": 83.33579077857326,
+          "joy": 82.64530096404714,
+          "sadness": 85.27895520678199,
+          "surprise": 98.78346277204125,
+          "trust": 84.74477885671536,
+          "positive": 91.26549314050992,
+          "negative": 79.01476200092165
+        },
+        "mean_dice_vs_human": 87.89778374856674
+      },
+      "sft_vanilla": {
+        "generated": {
+          "total_turns": 100,
+          "total_words": 1143,
+          "avg_words_per_turn": 11.43,
+          "freqs": {
+            "anger": 0.012248468941382326,
+            "anticipation": 0.031496062992125984,
+            "disgust": 0.006124234470691163,
+            "fear": 0.015748031496062992,
+            "joy": 0.01837270341207349,
+            "sadness": 0.01399825021872266,
+            "surprise": 0.014873140857392825,
+            "trust": 0.022747156605424323,
+            "positive": 0.03237095363079615,
+            "negative": 0.02099737532808399
+          },
+          "top_matched_words": [
+            [
+              "time",
+              6
+            ],
+            [
+              "school",
+              4
+            ],
+            [
+              "break",
+              4
+            ],
+            [
+              "friend",
+              4
+            ],
+            [
+              "job",
+              3
+            ],
+            [
+              "bye",
+              2
+            ],
+            [
+              "talk",
+              2
+            ],
+            [
+              "partner",
+              2
+            ],
+            [
+              "worry",
+              2
+            ],
+            [
+              "nervous",
+              2
+            ],
+            [
+              "money",
+              2
+            ],
+            [
+              "start",
+              2
+            ],
+            [
+              "good",
+              2
+            ],
+            [
+              "plan",
+              2
+            ],
+            [
+              "deal",
+              2
+            ],
+            [
+              "cop",
+              1
+            ],
+            [
+              "wonderful",
+              1
+            ],
+            [
+              "depressed",
+              1
+            ],
+            [
+              "writer",
+              1
+            ],
+            [
+              "medical",
+              1
+            ],
+            [
+              "broken",
+              1
+            ],
+            [
+              "possibility",
+              1
+            ],
+            [
+              "lose",
+              1
+            ],
+            [
+              "terrible",
+              1
+            ],
+            [
+              "scar",
+              1
+            ]
+          ]
+        },
+        "per_category_dice_vs_human": {
+          "anger": 97.42362487379874,
+          "anticipation": 90.44407994654031,
+          "disgust": 70.35916824196596,
+          "fear": 95.60750064217825,
+          "joy": 74.9884872208151,
+          "sadness": 80.09360752088011,
+          "surprise": 85.58868087869278,
+          "trust": 76.0469301313132,
+          "positive": 79.66333082663273,
+          "negative": 71.64926127340104
+        },
+        "mean_dice_vs_human": 82.18646715562183
+      },
+      "sft_fuller": {
+        "generated": {
+          "total_turns": 100,
+          "total_words": 1110,
+          "avg_words_per_turn": 11.1,
+          "freqs": {
+            "anger": 0.012612612612612612,
+            "anticipation": 0.03063063063063063,
+            "disgust": 0.007207207207207207,
+            "fear": 0.015315315315315315,
+            "joy": 0.017117117117117116,
+            "sadness": 0.014414414414414415,
+            "surprise": 0.016216216216216217,
+            "trust": 0.021621621621621623,
+            "positive": 0.032432432432432434,
+            "negative": 0.02252252252252252
+          },
+          "top_matched_words": [
+            [
+              "school",
+              5
+            ],
+            [
+              "time",
+              4
+            ],
+            [
+              "break",
+              4
+            ],
+            [
+              "friend",
+              4
+            ],
+            [
+              "bye",
+              3
+            ],
+            [
+              "good",
+              3
+            ],
+            [
+              "talk",
+              2
+            ],
+            [
+              "lose",
+              2
+            ],
+            [
+              "worry",
+              2
+            ],
+            [
+              "partner",
+              2
+            ],
+            [
+              "nervous",
+              2
+            ],
+            [
+              "start",
+              2
+            ],
+            [
+              "job",
+              2
+            ],
+            [
+              "plan",
+              2
+            ],
+            [
+              "cop",
+              1
+            ],
+            [
+              "wonderful",
+              1
+            ],
+            [
+              "depressed",
+              1
+            ],
+            [
+              "writer",
+              1
+            ],
+            [
+              "medical",
+              1
+            ],
+            [
+              "broken",
+              1
+            ],
+            [
+              "possibility",
+              1
+            ],
+            [
+              "scar",
+              1
+            ],
+            [
+              "mad",
+              1
+            ],
+            [
+              "interested",
+              1
+            ],
+            [
+              "upset",
+              1
+            ]
+          ]
+        },
+        "per_category_dice_vs_human": {
+          "anger": 98.88791892815121,
+          "anticipation": 89.06562315250133,
+          "disgust": 77.95172522121577,
+          "fear": 94.21802641571243,
+          "joy": 71.70102099788095,
+          "sadness": 81.50439328825993,
+          "surprise": 89.84551013839717,
+          "trust": 73.67014696422386,
+          "positive": 79.75429448948252,
+          "negative": 74.9044073254176
+        },
+        "mean_dice_vs_human": 83.15030669212427
+      },
+      "retrained_vanilla": {
+        "generated": {
+          "total_turns": 100,
+          "total_words": 1061,
+          "avg_words_per_turn": 10.61,
+          "freqs": {
+            "anger": 0.013195098963242224,
+            "anticipation": 0.03581526861451461,
+            "disgust": 0.010367577756833177,
+            "fear": 0.019792648444863337,
+            "joy": 0.020735155513666354,
+            "sadness": 0.017907634307257305,
+            "surprise": 0.015080113100848256,
+            "trust": 0.02827521206409048,
+            "positive": 0.03298774740810556,
+            "negative": 0.0235626767200754
+          },
+          "top_matched_words": [
+            [
+              "time",
+              6
+            ],
+            [
+              "bye",
+              4
+            ],
+            [
+              "school",
+              4
+            ],
+            [
+              "friend",
+              4
+            ],
+            [
+              "good",
+              4
+            ],
+            [
+              "nervous",
+              3
+            ],
+            [
+              "pay",
+              3
+            ],
+            [
+              "break",
+              3
+            ],
+            [
+              "disappointed",
+              2
+            ],
+            [
+              "worry",
+              2
+            ],
+            [
+              "guess",
+              2
+            ],
+            [
+              "partner",
+              2
+            ],
+            [
+              "job",
+              2
+            ],
+            [
+              "agree",
+              2
+            ],
+            [
+              "bad",
+              2
+            ],
+            [
+              "kennel",
+              1
+            ],
+            [
+              "medical",
+              1
+            ],
+            [
+              "await",
+              1
+            ],
+            [
+              "appeal",
+              1
+            ],
+            [
+              "lose",
+              1
+            ],
+            [
+              "pandemic",
+              1
+            ],
+            [
+              "change",
+              1
+            ],
+            [
+              "terrible",
+              1
+            ],
+            [
+              "hire",
+              1
+            ],
+            [
+              "money",
+              1
+            ]
+          ]
+        },
+        "per_category_dice_vs_human": {
+          "anger": 98.85476920687914,
+          "anticipation": 96.84147101315314,
+          "disgust": 95.76627994011977,
+          "fear": 92.9771473169663,
+          "joy": 80.73832319387886,
+          "sadness": 92.15512523130653,
+          "surprise": 86.26598873002766,
+          "trust": 86.53197870411272,
+          "positive": 80.5697462983808,
+          "negative": 77.03133407839728
+        },
+        "mean_dice_vs_human": 88.77321637132222
+      },
+      "retrained_fuller": {
+        "generated": {
+          "total_turns": 100,
+          "total_words": 961,
+          "avg_words_per_turn": 9.61,
+          "freqs": {
+            "anger": 0.01664932362122789,
+            "anticipation": 0.030176899063475548,
+            "disgust": 0.012486992715920915,
+            "fear": 0.019771071800208116,
+            "joy": 0.01768990634755463,
+            "sadness": 0.02081165452653486,
+            "surprise": 0.011446409989594173,
+            "trust": 0.02497398543184183,
+            "positive": 0.03225806451612903,
+            "negative": 0.02809573361082206
+          },
+          "top_matched_words": [
+            [
+              "time",
+              5
+            ],
+            [
+              "bye",
+              3
+            ],
+            [
+              "friend",
+              3
+            ],
+            [
+              "school",
+              2
+            ],
+            [
+              "disappointed",
+              2
+            ],
+            [
+              "worry",
+              2
+            ],
+            [
+              "partner",
+              2
+            ],
+            [
+              "hate",
+              2
+            ],
+            [
+              "good",
+              2
+            ],
+            [
+              "agree",
+              2
+            ],
+            [
+              "break",
+              2
+            ],
+            [
+              "bad",
+              2
+            ],
+            [
+              "public",
+              2
+            ],
+            [
+              "cop",
+              1
+            ],
+            [
+              "kennel",
+              1
+            ],
+            [
+              "writer",
+              1
+            ],
+            [
+              "medical",
+              1
+            ],
+            [
+              "await",
+              1
+            ],
+            [
+              "appeal",
+              1
+            ],
+            [
+              "advice",
+              1
+            ],
+            [
+              "save",
+              1
+            ],
+            [
+              "money",
+              1
+            ],
+            [
+              "guess",
+              1
+            ],
+            [
+              "pandemic",
+              1
+            ],
+            [
+              "change",
+              1
+            ]
+          ]
+        },
+        "per_category_dice_vs_human": {
+          "anger": 87.29750189250566,
+          "anticipation": 88.32896890343699,
+          "disgust": 94.94037118058006,
+          "fear": 93.03141685952416,
+          "joy": 73.2219316314486,
+          "sadness": 99.65327514424557,
+          "surprise": 73.07417719711573,
+          "trust": 80.49525560271417,
+          "positive": 79.49594190516872,
+          "negative": 85.5144362092293
+        },
+        "mean_dice_vs_human": 85.50532765259689
+      }
+    }
+  }
+}
