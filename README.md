@@ -1,6 +1,6 @@
 # ESConv Dual-Adapter Training and Fresh Conversation Rollouts
 
-This project fine-tunes two LoRA adapters on ESConv using one shared LLaMA base model:
+This project fine-tunes role-specific LoRA adapters on ESConv using one shared LLaMA base model:
 
 - **Seeker adapter:** simulates a person seeking emotional support.
 - **Supporter adapter:** responds as a compassionate peer supporter.
@@ -22,7 +22,15 @@ python prepare_datasets.py
 python prepare_esconv_supporter.py
 ```
 
-Both preprocessors use the same deterministic dialogue-level train/validation split. The seeker dataset targets `usr` turns; the supporter dataset targets `sys` turns. The prompts contain role instructions and prior conversation context, but no conversation-stage labels.
+The baseline preprocessors use the same deterministic dialogue-level train/validation split. The seeker dataset targets `usr` turns; the baseline supporter dataset targets `sys` turns. These baseline prompts contain role instructions and prior conversation context, but no conversation-stage labels.
+
+The original Supporter data and adapter remain the unconditioned baseline. To create a separate Supporter dataset conditioned on all eight ESConv strategy labels and a derived conversation stage, run:
+
+```bash
+python prepare_esconv_supporter.py --strategy-conditioned
+```
+
+This writes `data/esconv_supporter_strategy_sft_{train,val}.jsonl`. Each raw labeled Supporter turn is a distinct target, including adjacent Supporter turns that the baseline preprocessing merges. The first Supporter turn is `opening`; subsequent Supporter turns are assigned to `early`, `middle`, or `late` by their relative position. ESConv has no explicit stage annotation, so these stage labels are derived. The six generation strategies are Restatement or Paraphrasing, Reflection of feelings, Affirmation and Reassurance, Providing Suggestions, Information, and Self-disclosure; Question and Others are retained during training.
 
 ## Train adapters
 
@@ -45,6 +53,52 @@ The seeker and supporter jobs read separate prepared datasets and write to separ
 |---|---|---|
 | `seeker` | `data/esconv_sft_train.jsonl`, `data/esconv_sft_val.jsonl` | `checkpoints/<seeker-job-id>/seeker/` |
 | `supporter` | `data/esconv_supporter_sft_train.jsonl`, `data/esconv_supporter_sft_val.jsonl` | `checkpoints/<supporter-job-id>/supporter/` |
+| `supporter strategy` | `data/esconv_supporter_strategy_sft_train.jsonl`, `data/esconv_supporter_strategy_sft_val.jsonl` | `checkpoints/<supporter-job-id>/supporter/` |
+
+Submit the conditioned Supporter run separately so the baseline Supporter adapter is untouched:
+
+```bash
+STRATEGY_SUPPORTER_JOB=$(sbatch --parsable sbatch/train_sft.sbatch supporter strategy)
+echo "Strategy-conditioned Supporter job: $STRATEGY_SUPPORTER_JOB"
+```
+
+### Compare strategy-conditioned Supporter turns with validation
+
+After training, generate responses from the exact pre-turn context of held-out validation Supporter turns. Each generated response is paired with its human target and grouped by the target's derived stage and ESConv strategy. By default, generation samples up to 25 turns per stage/strategy cell; pass `0` to use every eligible turn.
+
+```bash
+python generate_supporter_strategy_eval.py \
+  --adapter-dir "checkpoints/${STRATEGY_SUPPORTER_JOB}/supporter/best" \
+  --val-file esconv_val.json \
+  --output-file "eval_outputs/supporter_strategy_val_${STRATEGY_SUPPORTER_JOB}.jsonl" \
+  --max-per-cell 25
+```
+
+To generate one specific strategy only, pass its exact label instead of `all`, for example:
+
+```bash
+python generate_supporter_strategy_eval.py \
+  --adapter-dir "checkpoints/${STRATEGY_SUPPORTER_JOB}/supporter/best" \
+  --val-file esconv_val.json \
+  --output-file "eval_outputs/supporter_reflection_val_${STRATEGY_SUPPORTER_JOB}.jsonl" \
+  --strategy "Reflection of feelings" \
+  --max-per-cell 25
+```
+
+The JSONL output contains the source dialogue/turn indices, stage, strategy, context, generated response, and exact human response. A companion `.summary.json` reports overall, per-strategy, and per-stage/strategy word-count distributions; these length summaries are not a semantic-quality or strategy-adherence score. Validation opening-stage examples for several strategies are very sparse, so treat those cells as descriptive and rely more on the strategy-level aggregates.
+
+For a Slurm-managed generation run, the equivalent wrapper is `sbatch/generate_supporter_strategy_eval.sbatch`.
+
+### Generate stage-aware full conversations
+
+Use the strategy-conditioned Supporter job ID with the validation rollout script's final `stage` option. The selected six strategies are sampled at each Supporter turn according to their stage-specific frequencies in `esconv_train.json`. The strategy and derived stage are recorded on every generated Supporter transcript turn. The default `native` mode leaves existing rollouts unchanged; direct stage-mode runs also use a separate default output filename.
+
+```bash
+sbatch sbatch/generate_val_conversations.sbatch \
+  "$SEEKER_JOB" "$STRATEGY_SUPPORTER_JOB" 50 vanilla best baseline stage
+```
+
+Or run `generate_val_conversations.py` directly in a GPU-enabled session with `--supporter-strategy-mode stage` and the same strategy-conditioned Supporter adapter path.
 
 ### Retrain Seeker with fuller-response guidance
 

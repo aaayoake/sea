@@ -13,16 +13,19 @@ set -euo pipefail
 ROLE="${1:-}"
 PROMPT_VARIANT="${2:-baseline}"
 if [[ "$ROLE" != "seeker" && "$ROLE" != "supporter" ]]; then
-    echo "Usage: sbatch sbatch/train_sft.sbatch seeker|supporter [baseline|fuller]" >&2
+    echo "Usage: sbatch sbatch/train_sft.sbatch seeker [baseline|fuller] | supporter [baseline|strategy]" >&2
     exit 2
 fi
-if [[ "$PROMPT_VARIANT" != "baseline" && "$PROMPT_VARIANT" != "fuller" ]]; then
-    echo "PROMPT_VARIANT must be baseline or fuller" >&2
-    exit 2
-fi
-if [[ "$ROLE" == "supporter" && "$PROMPT_VARIANT" != "baseline" ]]; then
-    echo "The fuller prompt variant is only available for the seeker role" >&2
-    exit 2
+if [[ "$ROLE" == "seeker" ]]; then
+    if [[ "$PROMPT_VARIANT" != "baseline" && "$PROMPT_VARIANT" != "fuller" ]]; then
+        echo "Seeker PROMPT_VARIANT must be baseline or fuller" >&2
+        exit 2
+    fi
+else
+    if [[ "$PROMPT_VARIANT" != "baseline" && "$PROMPT_VARIANT" != "strategy" ]]; then
+        echo "Supporter PROMPT_VARIANT must be baseline or strategy" >&2
+        exit 2
+    fi
 fi
 
 cd "${SLURM_SUBMIT_DIR:-$PWD}"
@@ -57,6 +60,9 @@ if [[ "$ROLE" == "seeker" && "$PROMPT_VARIANT" == "fuller" ]]; then
 elif [[ "$ROLE" == "seeker" ]]; then
     TRAIN_FILE="data/esconv_sft_train.jsonl"
     VAL_FILE="data/esconv_sft_val.jsonl"
+elif [[ "$PROMPT_VARIANT" == "strategy" ]]; then
+    TRAIN_FILE="data/esconv_supporter_strategy_sft_train.jsonl"
+    VAL_FILE="data/esconv_supporter_strategy_sft_val.jsonl"
 else
     TRAIN_FILE="data/esconv_supporter_sft_train.jsonl"
     VAL_FILE="data/esconv_supporter_sft_val.jsonl"

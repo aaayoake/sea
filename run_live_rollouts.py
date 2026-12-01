@@ -14,11 +14,16 @@ from generation_utils import llama3_eos_token_ids
 from prepare_esconv import (
     SEEKER_OPENING_PROMPT,
     SeekerPersona,
+    build_supporter_strategy_prompt,
     build_seeker_persona_prompt,
     build_supporter_system_prompt,
     build_system_prompt,
     estimate_interaction_signals,
     generate_seeker_persona,
+    load_local_esconv,
+    sample_supporter_strategy,
+    supporter_strategy_priors,
+    supporter_stage,
     update_seeker_state,
 )
 
@@ -182,6 +187,8 @@ def simulate_conversation(
     persona: SeekerPersona | None = None,
     response_style: str = "baseline",
     persona_paced: bool = False,
+    stage_strategy_priors: dict[str, dict[str, int]] | None = None,
+    strategy_seed: int = 0,
 ) -> list[dict]:
     """Runs a complete multi-turn conversation between Seeker and Supporter."""
     seeker_state = persona.initial_state if persona is not None else None
@@ -206,6 +213,7 @@ def simulate_conversation(
     ]
     supporter_messages = [{"role": "system", "content": build_supporter_system_prompt()}]
     transcript = []
+    strategy_rng = random.Random(strategy_seed)
 
     if use_sft_seeker:
         model.set_adapter("seeker")
@@ -220,9 +228,19 @@ def simulate_conversation(
         opening_turn["state"] = asdict(seeker_state)
     transcript.append(opening_turn)
 
-    for _ in range(num_turns):
+    for turn_index in range(num_turns):
         # Each role receives only the scenario instructions and generated conversation so far.
         model.set_adapter("supporter")
+        strategy_metadata = {}
+        if stage_strategy_priors is not None:
+            stage = supporter_stage(turn_index, num_turns)
+            strategy = sample_supporter_strategy(
+                stage, stage_strategy_priors, strategy_rng
+            )
+            supporter_messages[0]["content"] = build_supporter_strategy_prompt(
+                stage, strategy
+            )
+            strategy_metadata = {"stage": stage, "strategy": strategy}
         supporter_reply = generate_reply(model, tokenizer, supporter_messages, max_new_tokens)
 
         interaction_signals = None
@@ -241,7 +259,9 @@ def simulate_conversation(
 
         supporter_messages.append({"role": "assistant", "content": supporter_reply})
         seeker_messages.append({"role": "user", "content": supporter_reply})
-        transcript.append({"speaker": "supporter", "content": supporter_reply})
+        transcript.append(
+            {"speaker": "supporter", "content": supporter_reply, **strategy_metadata}
+        )
 
         # --- 2. Seeker Turn (Either Fine-tuned Seeker LoRA or Base Llama) ---
         if use_sft_seeker:
@@ -278,8 +298,22 @@ def main():
         type=str,
         help="Optional JSONL of fresh scenarios with problem, emotion, and situation fields",
     )
-    parser.add_argument("--output-file", type=str, default="eval_outputs/live_rollouts.jsonl")
+    parser.add_argument("--output-file", type=str)
     parser.add_argument("--num-conversations", type=int, default=50)
+    parser.add_argument(
+        "--supporter-strategy-mode",
+        choices=("native", "stage"),
+        default="native",
+        help=(
+            "Use the adapter's default behavior, or condition each Supporter turn "
+            "on a derived stage and a strategy sampled from ESConv train frequencies."
+        ),
+    )
+    parser.add_argument(
+        "--supporter-strategy-reference-file",
+        default="esconv_train.json",
+        help="Training dialogues used to derive stage-specific strategy frequencies.",
+    )
     parser.add_argument(
         "--seeker-mode",
         choices=("paired", "sft", "base"),
@@ -307,6 +341,12 @@ def main():
     parser.add_argument("--seed", type=int, default=42)
     args = parser.parse_args()
 
+    if args.output_file is None:
+        args.output_file = (
+            "eval_outputs/live_rollouts_supporter_strategy.jsonl"
+            if args.supporter_strategy_mode == "stage"
+            else "eval_outputs/live_rollouts.jsonl"
+        )
     random.seed(args.seed)
     torch.manual_seed(args.seed)
     Path(args.output_file).parent.mkdir(parents=True, exist_ok=True)
@@ -317,6 +357,11 @@ def main():
         raise ValueError("num-conversations must be positive")
 
     scenarios = load_scenarios(args.scenario_file, args.seed)
+    strategy_priors = None
+    if args.supporter_strategy_mode == "stage":
+        strategy_priors = supporter_strategy_priors(
+            load_local_esconv(args.supporter_strategy_reference_file)
+        )
     if not scenarios:
         raise ValueError("No scenarios were provided or generated")
     if len(scenarios) < args.num_conversations:
@@ -369,6 +414,8 @@ def main():
                 "seed": seed_info,
                 "seeker_prompt": args.seeker_prompt,
             }
+            if args.supporter_strategy_mode == "stage":
+                record["supporter_strategy_mode"] = "stage"
             if persona is not None:
                 record["seeker_persona"] = asdict(persona)
             if args.seeker_mode in ("paired", "sft"):
@@ -380,6 +427,8 @@ def main():
                     use_sft_seeker=True,
                     persona=persona,
                     persona_paced=args.seeker_prompt == "persona_paced",
+                    stage_strategy_priors=strategy_priors,
+                    strategy_seed=args.seed + idx,
                 )
             if args.seeker_mode in ("paired", "base"):
                 record["base_seeker_transcript"] = simulate_conversation(
@@ -390,6 +439,8 @@ def main():
                     use_sft_seeker=False,
                     persona=persona,
                     persona_paced=args.seeker_prompt == "persona_paced",
+                    stage_strategy_priors=strategy_priors,
+                    strategy_seed=args.seed + idx,
                 )
             out_f.write(json.dumps(record, ensure_ascii=False) + "\n")
 

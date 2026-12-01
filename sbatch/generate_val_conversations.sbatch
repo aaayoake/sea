@@ -16,13 +16,14 @@ NUM_CONVERSATIONS="${3:-50}"
 SEEKER_PROMPT="${4:-vanilla}"
 CHECKPOINT_KIND="${5:-final}"
 SEEKER_VERBOSITY="${6:-baseline}"
+SUPPORTER_STRATEGY_MODE="${7:-native}"
 if [[ "$SEEKER_JOB_ID" == "base" ]]; then
     SEEKER_MODE="base"
 else
     SEEKER_MODE="sft"
 fi
 if [[ ( "$SEEKER_MODE" == "sft" && ! "$SEEKER_JOB_ID" =~ ^[0-9]+$ ) || ! "$SUPPORTER_JOB_ID" =~ ^[0-9]+$ ]]; then
-    echo "Usage: sbatch sbatch/generate_val_conversations.sbatch SEEKER_TRAIN_JOB_ID|base SUPPORTER_TRAIN_JOB_ID [NUM_CONVERSATIONS] [vanilla|persona|persona_paced] [best|final] [baseline|moderate|elaborate]" >&2
+    echo "Usage: sbatch sbatch/generate_val_conversations.sbatch SEEKER_TRAIN_JOB_ID|base SUPPORTER_TRAIN_JOB_ID [NUM_CONVERSATIONS] [vanilla|persona|persona_paced] [best|final] [baseline|moderate|elaborate] [native|stage]" >&2
     exit 2
 fi
 if [[ ! "$NUM_CONVERSATIONS" =~ ^[1-9][0-9]*$ ]]; then
@@ -39,6 +40,10 @@ if [[ "$CHECKPOINT_KIND" != "best" && "$CHECKPOINT_KIND" != "final" ]]; then
 fi
 if [[ "$SEEKER_VERBOSITY" != "baseline" && "$SEEKER_VERBOSITY" != "moderate" && "$SEEKER_VERBOSITY" != "elaborate" ]]; then
     echo "SEEKER_VERBOSITY must be baseline, moderate, or elaborate" >&2
+    exit 2
+fi
+if [[ "$SUPPORTER_STRATEGY_MODE" != "native" && "$SUPPORTER_STRATEGY_MODE" != "stage" ]]; then
+    echo "SUPPORTER_STRATEGY_MODE must be native or stage" >&2
     exit 2
 fi
 if [[ ( "$SEEKER_PROMPT" == "persona" || "$SEEKER_PROMPT" == "persona_paced" ) && "$SEEKER_VERBOSITY" != "baseline" ]]; then
@@ -102,6 +107,9 @@ if [[ "$SEEKER_MODE" == "sft" && "$SEEKER_VERBOSITY" == "baseline" ]]; then
 else
     OUTPUT_TAG="${SEEKER_PROMPT}_${SEEKER_MODE}_${SEEKER_VERBOSITY}"
 fi
+if [[ "$SUPPORTER_STRATEGY_MODE" == "stage" ]]; then
+    OUTPUT_TAG="${OUTPUT_TAG}_supporter_strategy"
+fi
 OUTPUT_FILE="eval_outputs/val_live_rollouts_${OUTPUT_TAG}_${SLURM_JOB_ID}.jsonl"
 GENERATION_ARGS=(
     --model-id "$MODEL_ID" \
@@ -114,6 +122,7 @@ GENERATION_ARGS=(
     --seeker-mode "$SEEKER_MODE" \
     --seeker-prompt "$SEEKER_PROMPT" \
     --seeker-verbosity "$SEEKER_VERBOSITY" \
+    --supporter-strategy-mode "$SUPPORTER_STRATEGY_MODE" \
     --seed 42
 )
 if [[ "$SEEKER_MODE" == "sft" ]]; then
@@ -121,4 +130,4 @@ if [[ "$SEEKER_MODE" == "sft" ]]; then
 fi
 "$PYTHON" -u generate_val_conversations.py "${GENERATION_ARGS[@]}"
 
-echo "Generated $NUM_CONVERSATIONS $SEEKER_MODE-Seeker $SEEKER_PROMPT validation-seeded conversations ($SEEKER_VERBOSITY verbosity) in $OUTPUT_FILE"
+echo "Generated $NUM_CONVERSATIONS $SEEKER_MODE-Seeker $SEEKER_PROMPT validation-seeded conversations ($SEEKER_VERBOSITY verbosity, $SUPPORTER_STRATEGY_MODE Supporter strategy mode) in $OUTPUT_FILE"

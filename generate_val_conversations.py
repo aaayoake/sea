@@ -4,8 +4,13 @@ import random
 from dataclasses import asdict
 from pathlib import Path
 
-from prepare_esconv import generate_seeker_persona, load_local_esconv
+from prepare_esconv import (
+    generate_seeker_persona,
+    load_local_esconv,
+    supporter_strategy_priors,
+)
 from run_live_rollouts import simulate_conversation
+
 
 def select_validation_scenarios(
     input_file: str, num_conversations: int, seed: int
@@ -75,11 +80,25 @@ def main() -> None:
     parser.add_argument("--seeker-adapter")
     parser.add_argument("--supporter-adapter", required=True)
     parser.add_argument("--input-file", default="esconv_val.json")
-    parser.add_argument("--output-file", default="eval_outputs/val_live_rollouts.jsonl")
+    parser.add_argument("--output-file")
     parser.add_argument("--num-conversations", type=int, default=50)
     parser.add_argument("--min-turns", type=int, default=16)
     parser.add_argument("--max-turns", type=int, default=24)
     parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument(
+        "--supporter-strategy-mode",
+        choices=("native", "stage"),
+        default="native",
+        help=(
+            "Use the adapter's default behavior, or condition each Supporter turn "
+            "on a derived stage and a strategy sampled from ESConv train frequencies."
+        ),
+    )
+    parser.add_argument(
+        "--supporter-strategy-reference-file",
+        default="esconv_train.json",
+        help="Training dialogues used to derive stage-specific strategy frequencies.",
+    )
     parser.add_argument(
         "--seeker-mode",
         choices=("sft", "base"),
@@ -100,6 +119,12 @@ def main() -> None:
     )
     args = parser.parse_args()
 
+    if args.output_file is None:
+        args.output_file = (
+            "eval_outputs/val_live_rollouts_supporter_strategy.jsonl"
+            if args.supporter_strategy_mode == "stage"
+            else "eval_outputs/val_live_rollouts.jsonl"
+        )
     if args.min_turns < 1 or args.max_turns < args.min_turns:
         raise ValueError("Turn counts must satisfy 1 <= min-turns <= max-turns")
     if args.seeker_mode == "sft" and not args.seeker_adapter:
@@ -114,6 +139,11 @@ def main() -> None:
     scenarios = select_validation_scenarios(
         args.input_file, args.num_conversations, args.seed
     )
+    strategy_priors = None
+    if args.supporter_strategy_mode == "stage":
+        strategy_priors = supporter_strategy_priors(
+            load_local_esconv(args.supporter_strategy_reference_file)
+        )
     if args.seeker_adapter and not Path(args.seeker_adapter).is_dir():
         raise FileNotFoundError(f"Seeker adapter directory does not exist: {args.seeker_adapter}")
     if not Path(args.supporter_adapter).is_dir():
@@ -191,6 +221,8 @@ def main() -> None:
                 persona=persona,
                 response_style=args.seeker_verbosity,
                 persona_paced=args.seeker_prompt == "persona_paced",
+                stage_strategy_priors=strategy_priors,
+                strategy_seed=args.seed + scenario["source_index"],
             )
             record = {
                 "id": scenario["source_index"],
@@ -205,6 +237,8 @@ def main() -> None:
                 ),
                 f"{args.seeker_mode}_seeker_transcript": transcript,
             }
+            if args.supporter_strategy_mode == "stage":
+                record["supporter_strategy_mode"] = "stage"
             if persona is not None:
                 record["seeker_persona"] = asdict(persona)
             output_file.write(json.dumps(record, ensure_ascii=False) + "\n")

@@ -8,6 +8,76 @@ SEEKER_OPENING_PROMPT = (
     "Do not quote these instructions or reveal all of your backstory at once."
 )
 
+SUPPORTER_STRATEGY_LABELS = (
+    "Question",
+    "Restatement or Paraphrasing",
+    "Reflection of feelings",
+    "Affirmation and Reassurance",
+    "Providing Suggestions",
+    "Information",
+    "Self-disclosure",
+    "Others",
+)
+GENERATED_SUPPORTER_STRATEGIES = (
+    "Restatement or Paraphrasing",
+    "Reflection of feelings",
+    "Affirmation and Reassurance",
+    "Providing Suggestions",
+    "Information",
+    "Self-disclosure",
+)
+SUPPORTER_STAGES = ("opening", "early", "middle", "late")
+SUPPORTER_STAGE_GUIDANCE = {
+    "opening": (
+        "Build rapport, focus on the concern raised, and invite the Seeker to share "
+        "more without jumping to solutions."
+    ),
+    "early": (
+        "Learn more about the situation and feelings while responding to what the "
+        "Seeker has already shared."
+    ),
+    "middle": (
+        "Build on the shared context and continue support or explore helpful options "
+        "without repeating earlier turns."
+    ),
+    "late": (
+        "Acknowledge what has emerged and offer a useful next step or open invitation "
+        "without forcing a conversation ending."
+    ),
+}
+SUPPORTER_STRATEGY_GUIDANCE = {
+    "Question": (
+        "Ask a relevant, natural question that helps understand the concern or the "
+        "Seeker's needs."
+    ),
+    "Restatement or Paraphrasing": (
+        "Briefly restate a salient detail in your own words without adding "
+        "unsupported assumptions."
+    ),
+    "Reflection of feelings": (
+        "Reflect an emotion the Seeker has expressed or clearly implied."
+    ),
+    "Affirmation and Reassurance": (
+        "Validate the Seeker's feelings or effort and offer reassurance without "
+        "minimizing the problem."
+    ),
+    "Providing Suggestions": (
+        "Offer a gentle, relevant, practical option while leaving the choice with "
+        "the Seeker."
+    ),
+    "Information": (
+        "Share concise, relevant information without making unsupported factual claims."
+    ),
+    "Self-disclosure": (
+        "Use a brief, relevant peer-style self-disclosure only when it supports the "
+        "Seeker rather than shifting focus."
+    ),
+    "Others": (
+        "Use another supportive response that fits the Seeker's message and the "
+        "conversation."
+    ),
+}
+
 
 @dataclass(frozen=True)
 class SeekerEmotionalState:
@@ -435,3 +505,71 @@ def build_supporter_system_prompt() -> str:
         "Listen carefully, validate the seeker's feelings, ask natural follow-up questions, "
         "and offer gentle support only when appropriate. Keep responses conversational and concise."
     )
+
+
+def supporter_stage(turn_index: int, total_turns: int) -> str:
+    if total_turns < 1 or not 0 <= turn_index < total_turns:
+        raise ValueError("turn_index must identify a turn in a non-empty conversation")
+    if turn_index == 0:
+        return "opening"
+    progress = (turn_index - 1) / max(total_turns - 2, 1)
+    if progress < 1 / 3:
+        return "early"
+    if progress < 2 / 3:
+        return "middle"
+    return "late"
+
+
+def build_supporter_strategy_prompt(stage: str, strategy: str) -> str:
+    if stage not in SUPPORTER_STAGES:
+        raise ValueError(f"Unknown Supporter conversation stage: {stage}")
+    if strategy not in SUPPORTER_STRATEGY_LABELS:
+        raise ValueError(f"Unknown Supporter strategy: {strategy}")
+    return (
+        f"{build_supporter_system_prompt()}\n"
+        f"Conversation stage: {stage}. {SUPPORTER_STAGE_GUIDANCE[stage]}\n"
+        f"Strategy focus: {strategy}. {SUPPORTER_STRATEGY_GUIDANCE[strategy]} "
+        "Use this strategy naturally in the response; "
+        "do not name or explain the label. Stay relevant to what the Seeker just said "
+        "and avoid forcing advice or personal details."
+    )
+
+
+def supporter_strategy_priors(
+    dialogues: list[dict],
+    strategies: tuple[str, ...] = GENERATED_SUPPORTER_STRATEGIES,
+) -> dict[str, dict[str, int]]:
+    priors = {
+        stage: {strategy: 0 for strategy in strategies}
+        for stage in SUPPORTER_STAGES
+    }
+    for dialogue in dialogues:
+        turns = [
+            turn for turn in dialogue.get("dialog", [])
+            if turn.get("speaker") == "sys" and turn.get("text", "").strip()
+        ]
+        for turn_index, turn in enumerate(turns):
+            strategy = turn.get("strategy")
+            if strategy in strategies:
+                stage = supporter_stage(turn_index, len(turns))
+                priors[stage][strategy] += 1
+    for stage, counts in priors.items():
+        if not any(counts.values()):
+            raise ValueError(
+                f"No training examples found for generated strategies in stage {stage}"
+            )
+    return priors
+
+
+def sample_supporter_strategy(
+    stage: str,
+    priors: dict[str, dict[str, int]],
+    rng: random.Random,
+) -> str:
+    if stage not in SUPPORTER_STAGES or stage not in priors:
+        raise ValueError(f"No strategy prior is available for rollout stage {stage}")
+    counts = priors[stage]
+    weights = [counts.get(strategy, 0) for strategy in GENERATED_SUPPORTER_STRATEGIES]
+    if any(weight < 0 for weight in weights) or not any(weights):
+        raise ValueError(f"Invalid strategy frequencies for rollout stage {stage}")
+    return rng.choices(GENERATED_SUPPORTER_STRATEGIES, weights=weights, k=1)[0]
