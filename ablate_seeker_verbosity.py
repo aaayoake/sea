@@ -1,31 +1,25 @@
 import argparse
 import json
 import random
-import re
-from dataclasses import asdict, replace
 from pathlib import Path
 from statistics import mean, median
 
-from prepare_esconv import (
-    SeekerPersona,
-    build_seeker_persona_prompt,
-    generate_seeker_persona,
-)
 from generation_utils import llama3_eos_token_ids
 
 
 SHORT_GUIDANCE = "Keep responses conversational, usually 1-2 short sentences."
-NO_SHORT_GUIDANCE = "Keep responses conversational."
-BACKSTORY_PREFIX = (
-    "Backstory (reveal gradually, do NOT dump all at once): "
-)
-BACKSTORY_SUFFIX = "\nOnly share specific backstory details when directly prompted or relevant."
-
-CONDITIONS = (
-    "base_vanilla",
-    "sft_vanilla",
-    "sft_no_short",
-    "sft_persona_elaborate",
+VERBOSITY_GUIDANCE = {
+    "brief": "Keep responses brief and conversational, usually 1 concise sentence.",
+    "moderate": "Use a moderate response length, usually 2 concise sentences.",
+    "elaborate": (
+        "Use a more detailed response, usually 2-3 concise sentences, adding a "
+        "relevant feeling or detail when it fits naturally."
+    ),
+}
+CONDITIONS = tuple(
+    f"{model}_{style}"
+    for model in ("base", "sft")
+    for style in VERBOSITY_GUIDANCE
 )
 
 
@@ -33,64 +27,25 @@ def _copy_messages(messages: list[dict]) -> list[dict]:
     return [dict(message) for message in messages]
 
 
-def _extract_persona_scenario(system_prompt: str) -> dict:
-    problem_match = re.search(r"^Problem Category: (.+)$", system_prompt, re.MULTILINE)
-    if problem_match is None:
-        raise ValueError("Could not extract Problem Category from validation prompt")
-
-    backstory_start = system_prompt.find(BACKSTORY_PREFIX)
-    if backstory_start < 0:
-        raise ValueError("Could not extract Backstory from validation prompt")
-    backstory_start += len(BACKSTORY_PREFIX)
-    backstory_end = system_prompt.find(BACKSTORY_SUFFIX, backstory_start)
-    if backstory_end < 0:
-        raise ValueError("Could not find the end of Backstory in validation prompt")
-
-    scenario = {
-        "problem": problem_match.group(1).strip(),
-        "situation": system_prompt[backstory_start:backstory_end].strip(),
-    }
-    emotion_match = re.search(r"^Primary Emotion: (.+)$", system_prompt, re.MULTILINE)
-    if emotion_match is not None:
-        scenario["emotion"] = emotion_match.group(1).strip()
-    if not scenario["situation"]:
-        raise ValueError("Validation prompt contains an empty Backstory")
-    return scenario
-
-
-def build_prompt_variants(
-    messages: list[dict], record_seed: int
-) -> tuple[dict[str, list[dict]], SeekerPersona]:
+def build_prompt_variants(messages: list[dict]) -> dict[str, list[dict]]:
     if not messages or messages[0].get("role") != "system":
         raise ValueError("Validation messages must start with a system message")
 
-    vanilla_messages = _copy_messages(messages)
-    system_prompt = vanilla_messages[0]["content"]
-    if SHORT_GUIDANCE not in system_prompt:
+    system_prompt = messages[0]["content"]
+    if system_prompt.count(SHORT_GUIDANCE) != 1:
         raise ValueError(
-            "Expected short-response guidance was not found in validation prompt"
+            "Expected exactly one short-response instruction in validation prompt"
         )
 
-    no_short_messages = _copy_messages(messages)
-    no_short_messages[0]["content"] = system_prompt.replace(
-        SHORT_GUIDANCE, NO_SHORT_GUIDANCE, 1
-    )
-
-    scenario = _extract_persona_scenario(system_prompt)
-    persona = generate_seeker_persona(scenario, seed=record_seed)
-    persona = replace(persona, verbosity="elaborate")
-    persona_messages = _copy_messages(messages)
-    persona_messages[0]["content"] = build_seeker_persona_prompt(persona)
-
-    return (
-        {
-            "base_vanilla": vanilla_messages,
-            "sft_vanilla": vanilla_messages,
-            "sft_no_short": no_short_messages,
-            "sft_persona_elaborate": persona_messages,
-        },
-        persona,
-    )
+    variants = {}
+    for style, guidance in VERBOSITY_GUIDANCE.items():
+        styled_messages = _copy_messages(messages)
+        styled_messages[0]["content"] = system_prompt.replace(
+            SHORT_GUIDANCE, guidance, 1
+        )
+        variants[f"base_{style}"] = styled_messages
+        variants[f"sft_{style}"] = _copy_messages(styled_messages)
+    return variants
 
 
 def summarize_lengths(records: list[dict]) -> dict:
@@ -117,9 +72,9 @@ def summarize_lengths(records: list[dict]) -> dict:
         "avg_words": mean(human_lengths) if human_lengths else None,
         "median_words": median(human_lengths) if human_lengths else None,
     }
-    summary["paired_mean_word_differences_vs_sft_vanilla"] = {
+    summary["paired_mean_word_differences_vs_sft_moderate"] = {
         condition: mean(
-            record["word_counts"][condition] - record["word_counts"]["sft_vanilla"]
+            record["word_counts"][condition] - record["word_counts"]["sft_moderate"]
             for record in records
         )
         if records
@@ -245,13 +200,11 @@ def main() -> None:
                     f"Validation record {record_index} has no assistant target"
                 )
             prompt_messages = full_messages[:-1]
-            prompt_variants, persona = build_prompt_variants(
-                prompt_messages, record_seed=args.seed + record_index
-            )
+            prompt_variants = build_prompt_variants(prompt_messages)
             output_seed = args.seed + record_index
             generated = {}
             for condition in CONDITIONS:
-                if condition == "base_vanilla":
+                if condition.startswith("base_"):
                     with model.disable_adapter():
                         reply = _generate_reply(
                             model,
@@ -275,7 +228,6 @@ def main() -> None:
                 "emotion": record.get("emotion"),
                 "human_response": target["content"],
                 "human_word_count": len(target["content"].split()),
-                "seeker_persona": asdict(persona),
                 "generated": generated,
                 "word_counts": {
                     condition: len(reply.split())
@@ -296,7 +248,7 @@ def main() -> None:
         "do_sample": True,
         "temperature": 0.7,
         "top_p": 0.9,
-        "persona_verbosity": "elaborate",
+        "prompt_only_verbosity_guidance": VERBOSITY_GUIDANCE,
     }
     with summary_path.open("w", encoding="utf-8") as summary_file:
         json.dump(summary, summary_file, indent=2, ensure_ascii=False)

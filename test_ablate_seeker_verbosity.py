@@ -2,6 +2,7 @@ import unittest
 
 from ablate_seeker_verbosity import (
     CONDITIONS,
+    VERBOSITY_GUIDANCE,
     build_prompt_variants,
     summarize_lengths,
 )
@@ -26,23 +27,25 @@ class SeekerVerbosityAblationTests(unittest.TestCase):
             {"role": "user", "content": "What has been going on?"},
         ]
 
-    def test_builds_paired_prompt_conditions_and_fixed_elaborate_persona(self):
-        variants, persona = build_prompt_variants(self.messages, record_seed=17)
+    def test_builds_paired_brief_moderate_and_elaborate_prompts(self):
+        variants = build_prompt_variants(self.messages)
 
         self.assertEqual(set(variants), set(CONDITIONS))
-        self.assertEqual(variants["base_vanilla"], variants["sft_vanilla"])
-        self.assertEqual(persona.verbosity, "elaborate")
-        self.assertIn(
-            "Keep responses conversational.",
-            variants["sft_no_short"][0]["content"],
+        for style in ("brief", "moderate", "elaborate"):
+            self.assertEqual(
+                variants[f"base_{style}"], variants[f"sft_{style}"]
+            )
+            self.assertIn(
+                VERBOSITY_GUIDANCE[style],
+                variants[f"sft_{style}"][0]["content"],
+            )
+        self.assertNotEqual(
+            variants["sft_brief"][0]["content"],
+            variants["sft_moderate"][0]["content"],
         )
-        self.assertNotIn(
-            "usually 1-2 short sentences",
-            variants["sft_no_short"][0]["content"],
-        )
-        self.assertIn(
-            "Use elaborate responses: 2-3 concise sentences.",
-            variants["sft_persona_elaborate"][0]["content"],
+        self.assertNotEqual(
+            variants["sft_moderate"][0]["content"],
+            variants["sft_elaborate"][0]["content"],
         )
         self.assertTrue(self.messages[0]["content"].endswith("sentences."))
         self.assertIn("usually 1-2 short sentences", self.messages[0]["content"])
@@ -52,19 +55,23 @@ class SeekerVerbosityAblationTests(unittest.TestCase):
             {
                 "human_word_count": 12,
                 "word_counts": {
-                    "base_vanilla": 20,
-                    "sft_vanilla": 6,
-                    "sft_no_short": 10,
-                    "sft_persona_elaborate": 8,
+                    "base_brief": 8,
+                    "base_moderate": 12,
+                    "base_elaborate": 20,
+                    "sft_brief": 4,
+                    "sft_moderate": 6,
+                    "sft_elaborate": 10,
                 },
             },
             {
                 "human_word_count": 16,
                 "word_counts": {
-                    "base_vanilla": 18,
-                    "sft_vanilla": 4,
-                    "sft_no_short": 12,
-                    "sft_persona_elaborate": 6,
+                    "base_brief": 10,
+                    "base_moderate": 14,
+                    "base_elaborate": 22,
+                    "sft_brief": 5,
+                    "sft_moderate": 8,
+                    "sft_elaborate": 12,
                 },
             },
         ]
@@ -72,13 +79,19 @@ class SeekerVerbosityAblationTests(unittest.TestCase):
         summary = summarize_lengths(records)
 
         self.assertEqual(summary["n"], 2)
-        self.assertEqual(summary["conditions"]["sft_vanilla"]["avg_words"], 5)
+        self.assertEqual(summary["conditions"]["sft_moderate"]["avg_words"], 7)
         self.assertEqual(
-            summary["paired_mean_word_differences_vs_sft_vanilla"]["sft_no_short"],
-            6,
+            summary["paired_mean_word_differences_vs_sft_moderate"]["sft_brief"],
+            -2.5,
         )
         self.assertEqual(
-            summary["conditions"]["sft_vanilla"]["share_at_most_3_words"], 0
+            summary["paired_mean_word_differences_vs_sft_moderate"][
+                "sft_elaborate"
+            ],
+            4,
+        )
+        self.assertEqual(
+            summary["conditions"]["sft_moderate"]["share_at_most_3_words"], 0
         )
 
 

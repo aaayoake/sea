@@ -289,9 +289,15 @@ def normalize_verbosity_ablation(source_records: list[dict]) -> tuple[list[dict]
     if not isinstance(first_generated, dict) or not first_generated:
         raise ValueError("Ablation records must contain a non-empty generated mapping")
     conditions = list(first_generated)
-    if not {"base_vanilla", "sft_vanilla"}.issubset(conditions):
+    base_condition = (
+        "base_moderate" if "base_moderate" in conditions else "base_vanilla"
+    )
+    sft_condition = (
+        "sft_moderate" if "sft_moderate" in conditions else "sft_vanilla"
+    )
+    if base_condition not in conditions or sft_condition not in conditions:
         raise ValueError(
-            "Ablation records must include base_vanilla and sft_vanilla conditions"
+            "Ablation records must include base/sft moderate or vanilla conditions"
         )
 
     records = []
@@ -311,8 +317,8 @@ def normalize_verbosity_ablation(source_records: list[dict]) -> tuple[list[dict]
 
         records.append({
             "human_response": human_response,
-            "base_response": generated["base_vanilla"],
-            "sft_response": generated["sft_vanilla"],
+            "base_response": generated[base_condition],
+            "sft_response": generated[sft_condition],
         })
     return records, conditions
 

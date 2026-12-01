@@ -125,7 +125,7 @@ To isolate the effect of SFT and prompt wording on response length, submit a pai
 sbatch sbatch/ablate_seeker_verbosity.sbatch <SEEKER_JOB_ID> [MAX_SAMPLES] [best|final]
 ```
 
-The default is 100 held-out Seeker contexts, using the `final` adapter. Each context is evaluated with the same decoding settings under four conditions: base with the vanilla prompt, SFT with the vanilla prompt, SFT with the vanilla short-response wording removed, and SFT with a fixed elaborate persona. The script writes paired raw generations and word counts to `eval_outputs/seeker_verbosity_ablation_<job-id>.jsonl`, plus average/median lengths and short-response rates to a summary JSON. Set `MAX_SAMPLES` to `0` to use the full validation file. This is a one-turn diagnostic on held-out human conversation histories, not a multi-turn rollout.
+The default is 100 held-out Seeker contexts, using the `final` adapter. Each context is evaluated with the same decoding settings under six prompt-only conditions: base and SFT, each with brief, moderate, or elaborate response guidance. Only the verbosity instruction changes between styles; the original vanilla prompt and training data are not changed. The script writes paired raw generations and word counts to `eval_outputs/seeker_verbosity_ablation_<job-id>.jsonl`, plus average/median lengths, short-response rates, and paired differences from SFT-moderate to a summary JSON. Set `MAX_SAMPLES` to `0` to use the full validation file. This is a one-turn diagnostic on held-out human conversation histories, not a multi-turn rollout.
 
 The ablation JSONL includes its human response targets and all four generated variants, so evaluate it without `--reference-file`:
 
@@ -136,7 +136,7 @@ python eval_nrc.py \
   --lexicon-path /path/to/NRC-Emotion-Lexicon-Wordlevel-v0.92.txt
 ```
 
-The report includes the standard base-vs-SFT summary plus NRC statistics for every ablation condition. The ablation's record indices do not refer to `esconv_val.json`.
+The report includes the standard base-vs-SFT summary using the moderate conditions, plus NRC statistics for every verbosity condition. The ablation's record indices do not refer to `esconv_val.json`.
 
 After the fuller-response adapter finishes training, compare it with the original adapter on the same held-out contexts:
 

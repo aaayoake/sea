@@ -62,6 +62,31 @@ class VerbosityAblationEvaluationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "inconsistent generated conditions"):
             normalize_verbosity_ablation(source_records)
 
+    def test_uses_moderate_conditions_as_overall_baseline_when_available(self):
+        source_records = [
+            {
+                "human_response": "Human target.",
+                "generated": {
+                    "base_brief": "Brief base.",
+                    "base_moderate": "Moderate base.",
+                    "base_elaborate": "Elaborate base.",
+                    "sft_brief": "Brief SFT.",
+                    "sft_moderate": "Moderate SFT.",
+                    "sft_elaborate": "Elaborate SFT.",
+                },
+            }
+        ]
+
+        records, conditions = normalize_verbosity_ablation(source_records)
+
+        self.assertEqual(len(conditions), 6)
+        self.assertEqual(
+            records[0]["base_response"], "Moderate base."
+        )
+        self.assertEqual(
+            records[0]["sft_response"], "Moderate SFT."
+        )
+
     def test_evaluates_every_ablation_condition_against_inline_human_targets(self):
         source_records = [
             {
