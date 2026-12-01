@@ -1,0 +1,614 @@
+{
+  "comparison": "Generated Supporter turns and their exact held-out human targets, grouped by derived stage and ESConv strategy label.",
+  "note": "Length profiles describe distributional similarity, not semantic quality or strategy adherence.",
+  "overall": {
+    "human": {
+      "n": 465,
+      "mean_words": 20.8,
+      "median_words": 18,
+      "p10_words": 8.0,
+      "p90_words": 35.60000000000002,
+      "share_at_most_5_words": 0.0495
+    },
+    "generated": {
+      "n": 465,
+      "mean_words": 12.89,
+      "median_words": 11,
+      "p10_words": 4.0,
+      "p90_words": 23.600000000000023,
+      "share_at_most_5_words": 0.1742
+    }
+  },
+  "by_strategy": {
+    "Affirmation and Reassurance": {
+      "human": {
+        "n": 81,
+        "mean_words": 20.07,
+        "median_words": 19,
+        "p10_words": 8.0,
+        "p90_words": 31.0,
+        "share_at_most_5_words": 0.037
+      },
+      "generated": {
+        "n": 81,
+        "mean_words": 13.11,
+        "median_words": 13,
+        "p10_words": 3.0,
+        "p90_words": 23.0,
+        "share_at_most_5_words": 0.2222
+      }
+    },
+    "Information": {
+      "human": {
+        "n": 77,
+        "mean_words": 21.86,
+        "median_words": 20,
+        "p10_words": 8.0,
+        "p90_words": 39.80000000000001,
+        "share_at_most_5_words": 0.0649
+      },
+      "generated": {
+        "n": 77,
+        "mean_words": 12.58,
+        "median_words": 11,
+        "p10_words": 5.6000000000000005,
+        "p90_words": 20.0,
+        "share_at_most_5_words": 0.1039
+      }
+    },
+    "Providing Suggestions": {
+      "human": {
+        "n": 78,
+        "mean_words": 21.82,
+        "median_words": 19.0,
+        "p10_words": 8.7,
+        "p90_words": 35.0,
+        "share_at_most_5_words": 0.0256
+      },
+      "generated": {
+        "n": 78,
+        "mean_words": 14.47,
+        "median_words": 11.0,
+        "p10_words": 6.0,
+        "p90_words": 28.89999999999999,
+        "share_at_most_5_words": 0.0897
+      }
+    },
+    "Reflection of feelings": {
+      "human": {
+        "n": 79,
+        "mean_words": 19.62,
+        "median_words": 17,
+        "p10_words": 6.0,
+        "p90_words": 36.0,
+        "share_at_most_5_words": 0.0759
+      },
+      "generated": {
+        "n": 79,
+        "mean_words": 10.95,
+        "median_words": 9,
+        "p10_words": 3.0,
+        "p90_words": 19.200000000000003,
+        "share_at_most_5_words": 0.2278
+      }
+    },
+    "Restatement or Paraphrasing": {
+      "human": {
+        "n": 74,
+        "mean_words": 15.57,
+        "median_words": 15.0,
+        "p10_words": 7.300000000000001,
+        "p90_words": 24.0,
+        "share_at_most_5_words": 0.0541
+      },
+      "generated": {
+        "n": 74,
+        "mean_words": 10.35,
+        "median_words": 9.5,
+        "p10_words": 2.0,
+        "p90_words": 19.0,
+        "share_at_most_5_words": 0.2297
+      }
+    },
+    "Self-disclosure": {
+      "human": {
+        "n": 76,
+        "mean_words": 25.79,
+        "median_words": 24.0,
+        "p10_words": 10.0,
+        "p90_words": 43.5,
+        "share_at_most_5_words": 0.0395
+      },
+      "generated": {
+        "n": 76,
+        "mean_words": 15.83,
+        "median_words": 14.0,
+        "p10_words": 4.0,
+        "p90_words": 28.5,
+        "share_at_most_5_words": 0.1711
+      }
+    }
+  },
+  "by_stage_strategy": {
+    "early|Affirmation and Reassurance": {
+      "stage": "early",
+      "strategy": "Affirmation and Reassurance",
+      "human": {
+        "n": 25,
+        "mean_words": 21.48,
+        "median_words": 18,
+        "p10_words": 13.0,
+        "p90_words": 30.400000000000006,
+        "share_at_most_5_words": 0.0
+      },
+      "generated": {
+        "n": 25,
+        "mean_words": 13.28,
+        "median_words": 13,
+        "p10_words": 4.4,
+        "p90_words": 21.6,
+        "share_at_most_5_words": 0.16
+      }
+    },
+    "early|Information": {
+      "stage": "early",
+      "strategy": "Information",
+      "human": {
+        "n": 25,
+        "mean_words": 21.72,
+        "median_words": 22,
+        "p10_words": 9.8,
+        "p90_words": 33.800000000000004,
+        "share_at_most_5_words": 0.0
+      },
+      "generated": {
+        "n": 25,
+        "mean_words": 13.08,
+        "median_words": 11,
+        "p10_words": 7.0,
+        "p90_words": 20.0,
+        "share_at_most_5_words": 0.04
+      }
+    },
+    "early|Providing Suggestions": {
+      "stage": "early",
+      "strategy": "Providing Suggestions",
+      "human": {
+        "n": 25,
+        "mean_words": 19,
+        "median_words": 14,
+        "p10_words": 6.0,
+        "p90_words": 32.6,
+        "share_at_most_5_words": 0.0
+      },
+      "generated": {
+        "n": 25,
+        "mean_words": 16.04,
+        "median_words": 12,
+        "p10_words": 8.0,
+        "p90_words": 31.6,
+        "share_at_most_5_words": 0.08
+      }
+    },
+    "early|Reflection of feelings": {
+      "stage": "early",
+      "strategy": "Reflection of feelings",
+      "human": {
+        "n": 25,
+        "mean_words": 18.16,
+        "median_words": 17,
+        "p10_words": 7.200000000000001,
+        "p90_words": 31.800000000000004,
+        "share_at_most_5_words": 0.04
+      },
+      "generated": {
+        "n": 25,
+        "mean_words": 11.8,
+        "median_words": 10,
+        "p10_words": 3.0,
+        "p90_words": 23.800000000000004,
+        "share_at_most_5_words": 0.24
+      }
+    },
+    "early|Restatement or Paraphrasing": {
+      "stage": "early",
+      "strategy": "Restatement or Paraphrasing",
+      "human": {
+        "n": 25,
+        "mean_words": 15.72,
+        "median_words": 15,
+        "p10_words": 10.0,
+        "p90_words": 22.0,
+        "share_at_most_5_words": 0.0
+      },
+      "generated": {
+        "n": 25,
+        "mean_words": 11.6,
+        "median_words": 10,
+        "p10_words": 5.0,
+        "p90_words": 19.6,
+        "share_at_most_5_words": 0.16
+      }
+    },
+    "early|Self-disclosure": {
+      "stage": "early",
+      "strategy": "Self-disclosure",
+      "human": {
+        "n": 25,
+        "mean_words": 21.84,
+        "median_words": 20,
+        "p10_words": 8.8,
+        "p90_words": 37.2,
+        "share_at_most_5_words": 0.08
+      },
+      "generated": {
+        "n": 25,
+        "mean_words": 17.36,
+        "median_words": 14,
+        "p10_words": 4.4,
+        "p90_words": 31.400000000000006,
+        "share_at_most_5_words": 0.16
+      }
+    },
+    "late|Affirmation and Reassurance": {
+      "stage": "late",
+      "strategy": "Affirmation and Reassurance",
+      "human": {
+        "n": 25,
+        "mean_words": 16.56,
+        "median_words": 17,
+        "p10_words": 6.4,
+        "p90_words": 26.6,
+        "share_at_most_5_words": 0.08
+      },
+      "generated": {
+        "n": 25,
+        "mean_words": 12.52,
+        "median_words": 13,
+        "p10_words": 2.0,
+        "p90_words": 23.0,
+        "share_at_most_5_words": 0.32
+      }
+    },
+    "late|Information": {
+      "stage": "late",
+      "strategy": "Information",
+      "human": {
+        "n": 25,
+        "mean_words": 21.88,
+        "median_words": 18,
+        "p10_words": 5.4,
+        "p90_words": 41.0,
+        "share_at_most_5_words": 0.12
+      },
+      "generated": {
+        "n": 25,
+        "mean_words": 12.56,
+        "median_words": 12,
+        "p10_words": 6.0,
+        "p90_words": 18.6,
+        "share_at_most_5_words": 0.08
+      }
+    },
+    "late|Providing Suggestions": {
+      "stage": "late",
+      "strategy": "Providing Suggestions",
+      "human": {
+        "n": 25,
+        "mean_words": 23.56,
+        "median_words": 20,
+        "p10_words": 12.4,
+        "p90_words": 40.40000000000001,
+        "share_at_most_5_words": 0.0
+      },
+      "generated": {
+        "n": 25,
+        "mean_words": 13.8,
+        "median_words": 11,
+        "p10_words": 7.0,
+        "p90_words": 24.80000000000001,
+        "share_at_most_5_words": 0.0
+      }
+    },
+    "late|Reflection of feelings": {
+      "stage": "late",
+      "strategy": "Reflection of feelings",
+      "human": {
+        "n": 25,
+        "mean_words": 18.6,
+        "median_words": 17,
+        "p10_words": 4.4,
+        "p90_words": 37.2,
+        "share_at_most_5_words": 0.16
+      },
+      "generated": {
+        "n": 25,
+        "mean_words": 10.2,
+        "median_words": 8,
+        "p10_words": 3.0,
+        "p90_words": 18.0,
+        "share_at_most_5_words": 0.28
+      }
+    },
+    "late|Restatement or Paraphrasing": {
+      "stage": "late",
+      "strategy": "Restatement or Paraphrasing",
+      "human": {
+        "n": 21,
+        "mean_words": 14.57,
+        "median_words": 13,
+        "p10_words": 4.0,
+        "p90_words": 27.0,
+        "share_at_most_5_words": 0.1905
+      },
+      "generated": {
+        "n": 21,
+        "mean_words": 8.81,
+        "median_words": 7,
+        "p10_words": 1.0,
+        "p90_words": 20.0,
+        "share_at_most_5_words": 0.4286
+      }
+    },
+    "late|Self-disclosure": {
+      "stage": "late",
+      "strategy": "Self-disclosure",
+      "human": {
+        "n": 25,
+        "mean_words": 28.16,
+        "median_words": 24,
+        "p10_words": 7.600000000000001,
+        "p90_words": 47.800000000000004,
+        "share_at_most_5_words": 0.04
+      },
+      "generated": {
+        "n": 25,
+        "mean_words": 14.44,
+        "median_words": 10,
+        "p10_words": 4.0,
+        "p90_words": 25.80000000000001,
+        "share_at_most_5_words": 0.28
+      }
+    },
+    "middle|Affirmation and Reassurance": {
+      "stage": "middle",
+      "strategy": "Affirmation and Reassurance",
+      "human": {
+        "n": 25,
+        "mean_words": 23.96,
+        "median_words": 24,
+        "p10_words": 7.800000000000001,
+        "p90_words": 34.2,
+        "share_at_most_5_words": 0.0
+      },
+      "generated": {
+        "n": 25,
+        "mean_words": 15.52,
+        "median_words": 15,
+        "p10_words": 6.4,
+        "p90_words": 27.200000000000003,
+        "share_at_most_5_words": 0.08
+      }
+    },
+    "middle|Information": {
+      "stage": "middle",
+      "strategy": "Information",
+      "human": {
+        "n": 25,
+        "mean_words": 23.32,
+        "median_words": 21,
+        "p10_words": 8.8,
+        "p90_words": 39.0,
+        "share_at_most_5_words": 0.0
+      },
+      "generated": {
+        "n": 25,
+        "mean_words": 13.04,
+        "median_words": 11,
+        "p10_words": 4.800000000000001,
+        "p90_words": 21.800000000000004,
+        "share_at_most_5_words": 0.12
+      }
+    },
+    "middle|Providing Suggestions": {
+      "stage": "middle",
+      "strategy": "Providing Suggestions",
+      "human": {
+        "n": 25,
+        "mean_words": 24.84,
+        "median_words": 20,
+        "p10_words": 10.4,
+        "p90_words": 33.800000000000004,
+        "share_at_most_5_words": 0.0
+      },
+      "generated": {
+        "n": 25,
+        "mean_words": 15.2,
+        "median_words": 11,
+        "p10_words": 6.0,
+        "p90_words": 27.0,
+        "share_at_most_5_words": 0.08
+      }
+    },
+    "middle|Reflection of feelings": {
+      "stage": "middle",
+      "strategy": "Reflection of feelings",
+      "human": {
+        "n": 25,
+        "mean_words": 23.64,
+        "median_words": 18,
+        "p10_words": 9.8,
+        "p90_words": 34.800000000000004,
+        "share_at_most_5_words": 0.0
+      },
+      "generated": {
+        "n": 25,
+        "mean_words": 11.52,
+        "median_words": 10,
+        "p10_words": 5.200000000000001,
+        "p90_words": 19.6,
+        "share_at_most_5_words": 0.12
+      }
+    },
+    "middle|Restatement or Paraphrasing": {
+      "stage": "middle",
+      "strategy": "Restatement or Paraphrasing",
+      "human": {
+        "n": 24,
+        "mean_words": 16.58,
+        "median_words": 15.0,
+        "p10_words": 10.600000000000001,
+        "p90_words": 25.099999999999998,
+        "share_at_most_5_words": 0.0
+      },
+      "generated": {
+        "n": 24,
+        "mean_words": 11.25,
+        "median_words": 11.0,
+        "p10_words": 7.0,
+        "p90_words": 17.4,
+        "share_at_most_5_words": 0.0833
+      }
+    },
+    "middle|Self-disclosure": {
+      "stage": "middle",
+      "strategy": "Self-disclosure",
+      "human": {
+        "n": 25,
+        "mean_words": 28,
+        "median_words": 24,
+        "p10_words": 15.200000000000001,
+        "p90_words": 42.800000000000004,
+        "share_at_most_5_words": 0.0
+      },
+      "generated": {
+        "n": 25,
+        "mean_words": 16.28,
+        "median_words": 14,
+        "p10_words": 8.0,
+        "p90_words": 26.6,
+        "share_at_most_5_words": 0.04
+      }
+    },
+    "opening|Affirmation and Reassurance": {
+      "stage": "opening",
+      "strategy": "Affirmation and Reassurance",
+      "human": {
+        "n": 6,
+        "mean_words": 12.67,
+        "median_words": 14.5,
+        "p10_words": 5.5,
+        "p90_words": 18.0,
+        "share_at_most_5_words": 0.1667
+      },
+      "generated": {
+        "n": 6,
+        "mean_words": 4.83,
+        "median_words": 4.5,
+        "p10_words": 1.0,
+        "p90_words": 9.0,
+        "share_at_most_5_words": 0.6667
+      }
+    },
+    "opening|Information": {
+      "stage": "opening",
+      "strategy": "Information",
+      "human": {
+        "n": 2,
+        "mean_words": 5,
+        "median_words": 5.0,
+        "p10_words": 5.0,
+        "p90_words": 5.0,
+        "share_at_most_5_words": 1.0
+      },
+      "generated": {
+        "n": 2,
+        "mean_words": 1,
+        "median_words": 1.0,
+        "p10_words": 1.0,
+        "p90_words": 1.0,
+        "share_at_most_5_words": 1.0
+      }
+    },
+    "opening|Providing Suggestions": {
+      "stage": "opening",
+      "strategy": "Providing Suggestions",
+      "human": {
+        "n": 3,
+        "mean_words": 5.67,
+        "median_words": 5,
+        "p10_words": 3.4000000000000004,
+        "p90_words": 8.2,
+        "share_at_most_5_words": 0.6667
+      },
+      "generated": {
+        "n": 3,
+        "mean_words": 1,
+        "median_words": 1,
+        "p10_words": 1.0,
+        "p90_words": 1.0,
+        "share_at_most_5_words": 1.0
+      }
+    },
+    "opening|Reflection of feelings": {
+      "stage": "opening",
+      "strategy": "Reflection of feelings",
+      "human": {
+        "n": 4,
+        "mean_words": 10,
+        "median_words": 12.0,
+        "p10_words": 3.7,
+        "p90_words": 14.700000000000001,
+        "share_at_most_5_words": 0.25
+      },
+      "generated": {
+        "n": 4,
+        "mean_words": 6.75,
+        "median_words": 5.0,
+        "p10_words": 1.3,
+        "p90_words": 13.600000000000001,
+        "share_at_most_5_words": 0.5
+      }
+    },
+    "opening|Restatement or Paraphrasing": {
+      "stage": "opening",
+      "strategy": "Restatement or Paraphrasing",
+      "human": {
+        "n": 4,
+        "mean_words": 13.75,
+        "median_words": 12.5,
+        "p10_words": 6.6,
+        "p90_words": 21.900000000000002,
+        "share_at_most_5_words": 0.0
+      },
+      "generated": {
+        "n": 4,
+        "mean_words": 5.25,
+        "median_words": 4.0,
+        "p10_words": 1.0,
+        "p90_words": 10.5,
+        "share_at_most_5_words": 0.5
+      }
+    },
+    "opening|Self-disclosure": {
+      "stage": "opening",
+      "strategy": "Self-disclosure",
+      "human": {
+        "n": 1,
+        "mean_words": 10,
+        "median_words": 10,
+        "p10_words": 10.0,
+        "p90_words": 10.0,
+        "share_at_most_5_words": 0.0
+      },
+      "generated": {
+        "n": 1,
+        "mean_words": 1,
+        "median_words": 1,
+        "p10_words": 1.0,
+        "p90_words": 1.0,
+        "share_at_most_5_words": 1.0
+      }
+    }
+  }
+}
