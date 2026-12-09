@@ -9,17 +9,20 @@ ESConv is used as role-specific SFT data. The training examples include precedin
 
 ## Prepare training data
 
-The cluster jobs expect the already-downloaded `esconv_train.json` file in the project directory. `download_datasets.py` is only for obtaining that file on a machine that can access Hugging Face; it is not run by the Slurm jobs.
+The cluster jobs expect `esconv_train.json` and `esconv_val.json` in the project directory. The legacy `download_datasets.py` does not download ESConv; it reads a separate `mental_health_dataset.json` file and is not used by the experiments below. Obtain ESConv from the [Hugging Face dataset](https://huggingface.co/datasets/thu-coai/esconv) and export its train and validation splits as JSON Lines:
 
 ```bash
-python download_datasets.py
+python -c "from datasets import load_dataset; d=load_dataset('thu-coai/esconv'); d['train'].to_json('esconv_train.json'); d['validation'].to_json('esconv_val.json')"
 ```
+
+On the cluster, use the `sea` environment's interpreter for preprocessing and direct generation commands; the login shell's unqualified `python` may be too old for the project's annotation syntax. The examples below set `PYTHON` to `$HOME/.conda/envs/sea/bin/python` by default; set `ENV_PREFIX` if your environment is elsewhere.
 
 Generate both role-specific datasets:
 
 ```bash
-python prepare_datasets.py
-python prepare_esconv_supporter.py
+PYTHON="${ENV_PREFIX:-$HOME/.conda/envs/sea}/bin/python"
+"$PYTHON" prepare_datasets.py
+"$PYTHON" prepare_esconv_supporter.py
 ```
 
 The baseline preprocessors use the same deterministic dialogue-level train/validation split. The seeker dataset targets `usr` turns; the baseline supporter dataset targets `sys` turns. These baseline prompts contain role instructions and prior conversation context, but no conversation-stage labels.
@@ -27,7 +30,8 @@ The baseline preprocessors use the same deterministic dialogue-level train/valid
 The original Supporter data and adapter remain the unconditioned baseline. To create a separate Supporter dataset conditioned on all eight ESConv strategy labels and a derived conversation stage, run:
 
 ```bash
-python prepare_esconv_supporter.py --strategy-conditioned
+PYTHON="${ENV_PREFIX:-$HOME/.conda/envs/sea}/bin/python"
+"$PYTHON" prepare_esconv_supporter.py --strategy-conditioned
 ```
 
 This writes `data/esconv_supporter_strategy_sft_{train,val}.jsonl`. Each raw labeled Supporter turn is a distinct target, including adjacent Supporter turns that the baseline preprocessing merges. The first Supporter turn is `opening`; subsequent Supporter turns are assigned to `early`, `middle`, or `late` by their relative position. ESConv has no explicit stage annotation, so these stage labels are derived. The six generation strategies are Restatement or Paraphrasing, Reflection of feelings, Affirmation and Reassurance, Providing Suggestions, Information, and Self-disclosure; Question and Others are retained during training.
@@ -45,7 +49,7 @@ echo "Seeker job: $SEEKER_JOB"
 echo "Supporter job: $SUPPORTER_JOB"
 ```
 
-Submit the jobs from the project directory (the directory containing `data/`). They use Slurm's `SLURM_SUBMIT_DIR` as the working directory. The scripts set `CONDA_PKGS_DIRS` to scratch and set `HF_HOME` to the course's shared, read-only model cache (`/storage/ice1/0/4/lheck6/CS6604_ECE6256/hf_cache`). They run Python directly from `$HOME/.conda/envs/sea/bin/python`, avoiding Conda activation in the batch shell. If the environment is elsewhere, set `ENV_PREFIX` when submitting. The cached model ID is `meta-llama/Llama-3.1-8B-Instruct` by default; override it with `MODEL_ID` if needed. Hugging Face/Transformers are in offline mode. Training uses SDPA attention, gradient checkpointing, a micro-batch of 1, and accumulation over 16 batches to reduce GPU memory use.
+Submit the jobs from the project directory (the directory containing `data/`). They use Slurm's `SLURM_SUBMIT_DIR` as the working directory and set `HF_HOME` to the course's shared, read-only model cache (`/storage/ice1/0/4/lheck6/CS6604_ECE6256/hf_cache`). They run Python directly from `$HOME/.conda/envs/sea/bin/python`, avoiding Conda activation and package-cache writes in the batch shell. If the environment is elsewhere, set `ENV_PREFIX` when submitting. The cached model ID is `meta-llama/Llama-3.1-8B-Instruct` by default; override it with `MODEL_ID` if needed. Hugging Face/Transformers are in offline mode. Training uses SDPA attention, gradient checkpointing, a micro-batch of 1, and accumulation over 16 batches to reduce GPU memory use.
 
 The seeker and supporter jobs read separate prepared datasets and write to separate checkpoint directories: `checkpoints/<job-id>/seeker/` and `checkpoints/<job-id>/supporter/`. This prevents a new training run from overwriting previous adapters, and the jobs can be submitted at the same time. Slurm may queue one if there is not another available GPU. Save the two job IDs printed above.
 
@@ -67,7 +71,8 @@ echo "Strategy-conditioned Supporter job: $STRATEGY_SUPPORTER_JOB"
 After training, generate responses from the exact pre-turn context of held-out validation Supporter turns. Each generated response is paired with its human target and grouped by the target's derived stage and ESConv strategy. By default, generation samples up to 25 turns per stage/strategy cell; pass `0` to use every eligible turn.
 
 ```bash
-python generate_supporter_strategy_eval.py \
+PYTHON="${ENV_PREFIX:-$HOME/.conda/envs/sea}/bin/python"
+"$PYTHON" generate_supporter_strategy_eval.py \
   --adapter-dir "checkpoints/${STRATEGY_SUPPORTER_JOB}/supporter/best" \
   --val-file esconv_val.json \
   --output-file "eval_outputs/supporter_strategy_val_${STRATEGY_SUPPORTER_JOB}.jsonl" \
@@ -77,7 +82,8 @@ python generate_supporter_strategy_eval.py \
 To generate one specific strategy only, pass its exact label instead of `all`, for example:
 
 ```bash
-python generate_supporter_strategy_eval.py \
+PYTHON="${ENV_PREFIX:-$HOME/.conda/envs/sea}/bin/python"
+"$PYTHON" generate_supporter_strategy_eval.py \
   --adapter-dir "checkpoints/${STRATEGY_SUPPORTER_JOB}/supporter/best" \
   --val-file esconv_val.json \
   --output-file "eval_outputs/supporter_reflection_val_${STRATEGY_SUPPORTER_JOB}.jsonl" \
@@ -98,14 +104,15 @@ sbatch sbatch/generate_val_conversations.sbatch \
   "$SEEKER_JOB" "$STRATEGY_SUPPORTER_JOB" 50 vanilla best baseline stage
 ```
 
-Or run `generate_val_conversations.py` directly in a GPU-enabled session with `--supporter-strategy-mode stage` and the same strategy-conditioned Supporter adapter path.
+Or run `generate_val_conversations.py` directly in a GPU-enabled session using `"$PYTHON"`, `--supporter-strategy-mode stage`, and the same strategy-conditioned Supporter adapter path.
 
 ### Retrain Seeker with fuller-response guidance
 
 To test the soft fuller-response instruction without overwriting the baseline data or adapter, prepare a separate Seeker dataset and submit a separate training job:
 
 ```bash
-python prepare_datasets.py --response-style fuller
+PYTHON="${ENV_PREFIX:-$HOME/.conda/envs/sea}/bin/python"
+"$PYTHON" prepare_datasets.py --response-style fuller
 NEW_SEEKER_JOB=$(sbatch --parsable sbatch/train_sft.sbatch seeker fuller)
 echo "Fuller-response Seeker job: $NEW_SEEKER_JOB"
 ```
@@ -285,6 +292,156 @@ The comparison matches by `source_index`, checks that the problem and situation 
 
 ## Dependencies and runtime
 
-Install packages from `requirements.txt` in the cluster environment. The Slurm scripts assume jobs are submitted from the project directory, the local dataset and model directory are present, and training/rollout have a CUDA-capable GPU.
+Use Python 3.10 or later. In a CUDA-compatible cluster environment, install the project dependencies with:
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+The Slurm scripts assume jobs are submitted from the project directory, the local dataset files and cached model are available, and training/rollout have a CUDA-capable GPU. The base model is `meta-llama/Llama-3.1-8B-Instruct`; access and use are subject to Meta's model terms.
+
+`requirements.txt` currently specifies minimum versions (`>=`), not exact pins, and this repository has no verified Conda or pip lockfile. Therefore the dependency environment is **not yet fully pinned**. To capture the actual Linux cluster environment used for a run, save both exports and include them with the run record:
+
+```bash
+ENV_PREFIX="${ENV_PREFIX:-$HOME/.conda/envs/sea}"
+"$ENV_PREFIX/bin/python" -m pip freeze > requirements-linux.txt
+conda list --explicit -p "$ENV_PREFIX" > environment-linux-64.lock
+```
+
+Do not treat the minimum versions in `requirements.txt` as an exact reproduction of the original training environment.
+
+## Reproducing tables and figures
+
+The scripts below create the machine-readable reports underlying the main results. Substitute the original trained adapter job IDs (or retrain using the commands above). Slurm job IDs are part of the output filenames.
+
+| Result | Reproduction command |
+|---|---|
+| Validation NRC comparison (Base/SFT, vanilla/persona) | Run the four condition commands below, then score each completed JSONL with `sbatch sbatch/eval_nrc_report.sbatch <INPUT_JSONL> <REPORT_JSON> esconv_val.json true`. |
+| Prompt-length ablation table | `sbatch sbatch/ablate_seeker_verbosity.sbatch <SEEKER_JOB_ID> 100 final`, followed by `python eval_nrc.py --input-file eval_outputs/seeker_verbosity_ablation_<ABLATION_JOB_ID>.jsonl --report-file eval_outputs/nrc_verbosity_ablation_<ABLATION_JOB_ID>.json --lexicon-path /path/to/NRC-Emotion-Lexicon-Wordlevel-v0.92.txt` |
+| Supporter strategy/stage analysis | Use `generate_supporter_strategy_eval.py` as shown in [Compare strategy-conditioned Supporter turns with validation](#compare-strategy-conditioned-supporter-turns-with-validation); it writes paired turn data and a summary JSON. |
+| Introductory simulated-conversation figure | The checked-in SVG is the figure source; include it in LaTeX with `\includesvg[width=\linewidth]{simulated_user_conversation_illustrative.svg}`. There is no separate figure-generation script. |
+| Blind LLM-as-a-Judge table | **Not fully reproducible from this repository yet.** The answer/order files are in `eval_outputs/`, but the exact judge prompts, provider model/version identifiers, request parameters, and a scoring script are not archived. Preserve those inputs and the analysis script before reporting this table as independently reproducible. |
+
+The four validation NRC generation commands are:
+
+```bash
+sbatch sbatch/generate_val_conversations.sbatch base "$SUPPORTER_JOB_ID" 100 vanilla best baseline stage
+sbatch sbatch/generate_val_conversations.sbatch base "$SUPPORTER_JOB_ID" 100 persona best baseline stage
+sbatch sbatch/generate_val_conversations.sbatch "$SEEKER_JOB_ID" "$SUPPORTER_JOB_ID" 100 vanilla best moderate stage
+sbatch sbatch/generate_val_conversations.sbatch "$SEEKER_JOB_ID" "$SUPPORTER_JOB_ID" 100 persona best baseline stage
+```
+
+Each generation job prints its output path. Score each output with:
+
+```bash
+sbatch sbatch/eval_nrc_report.sbatch <INPUT_JSONL> <REPORT_JSON> esconv_val.json true
+```
+
+For the NRC comparison, preserve the same scenario count, prompt mode, verbosity, checkpoint kind, Supporter strategy mode, and `--mainbody-only` setting. The report command's final `true` enables the mainbody filter used in the saved persona-comparison reports. For verbosity, the ablation job uses seed 42 and its JSONL includes the human response targets, so do not pass `--reference-file`.
+
+### Seeds and generation settings
+
+| Stage | Setting |
+|---|---|
+| ESConv dialogue train/validation split | Seed `42`; 10% validation by default |
+| SFT training | Seed `42` in `sbatch/train_sft.sbatch`; 2 epochs, micro-batch 1, gradient accumulation 16, learning rate `1e-4`, max sequence length 1024 |
+| Validation-seeded conversation generation | Seed `42`; 16–24 Supporter/Seeker rounds; `max_new_tokens=128`, sampling temperature `0.7`, top-p `0.9` |
+| Prompt-length ablation | Seed `42` for context sampling and per-context Torch generation; `max_new_tokens=128`, temperature `0.7`, top-p `0.9` |
+| NRC report | Deterministic scoring; no sampling seed |
+| External LLM judge | Seed/request ordering metadata is not archived in this repository |
+
+Persona sampling and stage-strategy selection use the rollout seed and are recorded in the generated transcript metadata where applicable. These seeds make the selection and decoding repeatable within a fixed software/model environment; they do not guarantee bit-identical GPU outputs across different hardware or library versions.
+
+## Prompt inventory
+
+The message contents below are the literal project-authored prompts, with braces denoting runtime values. The tokenizer then wraps messages using the Llama 3 chat template. The canonical implementations are `build_system_prompt`, `build_seeker_persona_prompt`, `build_supporter_system_prompt`, and `build_supporter_strategy_prompt` in `prepare_esconv.py`; update this inventory whenever those functions change.
+
+**Seeker opening message** (also used in Seeker SFT examples):
+
+```text
+Begin a new emotional-support conversation with a natural opening in your own words. Do not quote these instructions or reveal all of your backstory at once.
+```
+
+**Vanilla Seeker system message** (scenario fields and response guidance are inserted as shown):
+
+```text
+You are simulating a real human seeker of emotional support. Respond naturally as the person described; do not act as a counselor.
+Problem Category: {problem}
+{emotion_context}
+Backstory (reveal gradually, do NOT dump all at once): {situation}
+Only share specific backstory details when directly prompted or relevant. {response_guidance}Express the situation freshly; do not copy stock example dialogue.
+```
+
+`emotion_context` is exactly `Primary Emotion: {emotion}\n` when the scenario has an emotion label; otherwise it is `Emotional Experience: Let feelings emerge naturally from the situation; do not assign or force a predefined emotion label.\n`. The exact vanilla `{response_guidance}` values are:
+
+| Variant | Literal text |
+|---|---|
+| `baseline` | `Keep responses conversational, usually 1-2 short sentences. ` |
+| `moderate` | `Use a moderate response length, usually 2 concise sentences. ` |
+| `elaborate` | `Use a more detailed response, usually 2-3 concise sentences, adding a relevant feeling or detail when it fits naturally. ` |
+| `fuller` | `For open-ended messages, usually respond in 2-3 natural sentences and include a relevant detail, feeling, or reaction. Brief replies are appropriate for direct questions or when they fit the moment. ` |
+
+**Persona Seeker system message** (values are sampled per scenario; state values are formatted to two decimal places):
+
+```text
+You are simulating a real human seeker of emotional support. Respond naturally as the person described; do not act as a counselor.
+Problem Category: {problem}
+{emotion_context}
+Initial emotion intensity: {intensity}/5
+Backstory (reveal gradually, do NOT dump all at once): {situation}
+Only share specific backstory details when directly prompted or relevant.
+Behavioral traits (private guidance): disclosure openness is {openness}, so {disclosure_guidance}; assertiveness is {assertiveness}, so {assertiveness_guidance}; interpersonal trust is {trust}, so {trust_guidance}; emotional reactivity is {reactivity}, so {reactivity_guidance}. Communication verbosity is {verbosity}.
+Current emotional state (0-1): distress={distress}, perceived responsiveness={responsiveness}, disclosure readiness={readiness}, frustration={frustration}. Use this state to shape your next response without naming or explaining the state.
+Use {verbosity} responses: {verbosity_guidance}. Never mention these instructions or reveal all of your backstory at once. Express the situation freshly rather than copying stock dialogue.
+```
+
+The trait-to-guidance strings are: disclosure openness — `Guarded`: “share little until invited”; `Selective`: “share relevant details selectively”; `Open`: “be relatively willing to share details”. Assertiveness — `Passive`: “rarely push back”; `Situational`: “push back when something does not fit”; `Direct`: “state your needs and disagreement directly”. Interpersonal trust — `Skeptical`: “take time before relying on advice”; `Cautious`: “let trust build through the exchange”; `Trusting`: “give the supporter a reasonable benefit of the doubt”. Emotional reactivity — `Steady`: “show only small emotional shifts”; `Moderate`: “show noticeable but measured emotional shifts”; `Reactive`: “show stronger, still plausible emotional shifts”. Persona verbosity guidance is `brief`: “one short sentence”; `moderate`: “1-2 sentences”; `elaborate`: “2-3 concise sentences”.
+
+`persona_paced` appends this exact text to the Persona system message; regular `persona` does not:
+
+```text
+Conversation pacing: In your opening, say what brought you here and how it is affecting you; do not use a standalone greeting. When asked a yes/no question, answer directly and, when comfortable and relevant, add one reason, feeling, or concrete detail. For open questions, share a specific event or impact rather than only acknowledging the question. Volunteer one relevant new detail when it fits naturally, without revealing the whole backstory at once. If advice does not fit, explain why or gently push back. Keep brief answers when guarded or unsure; do not add filler or repeat thanks or farewells. If you are ready to end the conversation, say so once in a natural way.
+```
+
+**Supporter system message**:
+
+```text
+You are a compassionate peer supporter in an online emotional-support chat. Listen carefully, validate the seeker's feelings, ask natural follow-up questions, and offer gentle support only when appropriate. Keep responses conversational and concise.
+```
+
+In the opt-in stage/strategy-conditioned Supporter prompt, that message is followed by this template:
+
+```text
+Conversation stage: {stage}. {stage_guidance}
+Strategy focus: {strategy}. {strategy_guidance} Use this strategy naturally in the response; do not name or explain the label. Stay relevant to what the Seeker just said and avoid forcing advice or personal details.
+```
+
+The stage-guidance strings are `opening`: `Build rapport, focus on the concern raised, and invite the Seeker to share more without jumping to solutions.`; `early`: `Learn more about the situation and feelings while responding to what the Seeker has already shared.`; `middle`: `Build on the shared context and continue support or explore helpful options without repeating earlier turns.`; `late`: `Acknowledge what has emerged and offer a useful next step or open invitation without forcing a conversation ending.` The strategy-guidance strings are `Question`: `Ask a relevant, natural question that helps understand the concern or the Seeker's needs.`; `Restatement or Paraphrasing`: `Briefly restate a salient detail in your own words without adding unsupported assumptions.`; `Reflection of feelings`: `Reflect an emotion the Seeker has expressed or clearly implied.`; `Affirmation and Reassurance`: `Validate the Seeker's feelings or effort and offer reassurance without minimizing the problem.`; `Providing Suggestions`: `Offer a gentle, relevant, practical option while leaving the choice with the Seeker.`; `Information`: `Share concise, relevant information without making unsupported factual claims.`; `Self-disclosure`: `Use a brief, relevant peer-style self-disclosure only when it supports the Seeker rather than shifting focus.`; `Others`: `Use another supportive response that fits the Seeker's message and the conversation.`
+
+The one-turn prompt-control ablation replaces the vanilla short-response instruction with exactly one of these strings:
+
+```text
+brief: Keep responses brief and conversational, usually 1 concise sentence.
+moderate: Use a moderate response length, usually 2 concise sentences.
+elaborate: Use a more detailed response, usually 2-3 concise sentences, adding a relevant feeling or detail when it fits naturally.
+```
+
+The exact external Meta/Claude judge instructions are not present in the repository or in the saved answer files. They must be added verbatim, alongside provider model/version and request settings, before the judge experiment can be fully reproduced.
+
+## Data statement
+
+| Resource | Source and license/status | Use and handling |
+|---|---|---|
+| ESConv | [`thu-coai/esconv` on Hugging Face](https://huggingface.co/datasets/thu-coai/esconv); its dataset card declares CC BY-NC 4.0. The [upstream repository](https://github.com/thu-coai/Emotional-Support-Conversation) says the data and code are for academic research use only. Check both terms before reuse or redistribution. | The project uses ESConv train dialogues for SFT and held-out validation dialogues for scenario-seeded rollouts and reference evaluation. Conversations contain sensitive free-text disclosures about emotional, family, relationship, work, and mental-health experiences. |
+| NRC Emotion Lexicon v0.92 | External lexicon; the repository does not include its terms or a copy. | Used for word-level emotion frequency/Dice evaluation. Obtain it from its provider and follow the provider's license/terms. |
+| Llama 3.1 8B Instruct | Gated model; weights are not included. Use is subject to Meta's license and access requirements. | Local model for adapter training and generation; no prompt or dataset content is sent to a model API by these local scripts. |
+
+The project does not claim that ESConv is free of personal or identifying information. This pipeline does not run a PII detector or redact source conversations. Raw examples and generated outputs should be access-controlled, and should not be redistributed without checking dataset and model terms. In persona rollouts, private scenario backstory is provided to the Seeker only; the Supporter receives the generated conversation, not that backstory. The legacy `mental_health_dataset.json` script is not part of the documented ESConv experiments.
+
+## Compute and external services
+
+The Slurm scripts request one H100 GPU for training and GPU generation jobs; for example, SFT requests 8 CPUs, 48 GB RAM, and up to 3 hours, validation rollouts request 8 CPUs, 32 GB RAM, and up to 4 hours, and the verbosity ablation requests 8 CPUs, 32 GB RAM, and up to 3 hours. These are resource requests and wall-time limits, **not measured run durations**. NRC scoring is CPU-only.
+
+Actual aggregate GPU-hours and API spend were not preserved in the repository. To obtain GPU-hours for a run, query the cluster accounting records for its job IDs and sum elapsed time multiplied by allocated GPUs (for example, `sacct -j <JOB_IDS> --format=JobID,Elapsed,AllocTRES`). Local training, rollout generation, and NRC evaluation use the cached model and do not incur hosted-model API charges. The external Meta/Claude judge calls were not accompanied by provider usage or billing records, so their API spend is unknown.
 # sea
 # sea
